@@ -2,6 +2,11 @@ name: Make Video
 on:
   workflow_dispatch:
     inputs:
+      film:
+        description: Choose original film or custom JSON story
+        type: choice
+        options: ['one-more', 'keyframe']
+        default: 'one-more'
       story_path:
         description: JSON story file already in the repository (don't include personal data)
         type: string
@@ -10,7 +15,7 @@ on:
         description: Frames per second
         type: choice
         options: ['24', '30']
-        default: '24'
+        default: '30'
   push:
     branches: [main]
     paths: ['scripts/**', 'assets/**', '.github/workflows/make-video.yml']
@@ -32,7 +37,8 @@ jobs:
       - name: Render original animation
         env:
           STORY: ${{ inputs.story_path || 'assets/runaway-spark.json' }}
-          FPS: ${{ inputs.fps || '24' }}
+          FPS: ${{ inputs.fps || '30' }}
+          FILM: ${{ inputs.film || 'one-more' }}
         run: |
           python - <<'PY'
           import pathlib, os
@@ -42,7 +48,11 @@ jobs:
               raise SystemExit("Choose an existing JSON file under assets/")
           PY
           mkdir -p output
-          python scripts/render.py "$STORY" --output output/ASP-Motion-Lab.mp4 --fps "$FPS" --scale 2
+          if [ "$FILM" = "one-more" ]; then
+            python scripts/one_more.py --output output/ASP-Motion-Lab.mp4 --fps "$FPS"
+          else
+            python scripts/render.py "$STORY" --output output/ASP-Motion-Lab.mp4 --fps "$FPS" --scale 2
+          fi
           ffprobe -v error -show_streams -show_format -of json output/ASP-Motion-Lab.mp4 > output/qa.json
           ffmpeg -v error -i output/ASP-Motion-Lab.mp4 -f null -
       - name: Save render

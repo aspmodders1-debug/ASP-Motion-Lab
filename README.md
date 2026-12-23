@@ -12,3 +12,6 @@ python scripts/render.py assets/runaway-spark.json --output output/demo.mp4 --fp
 ```
 For a fast preview add --scale 1 --preview-seconds 5.
 See SKILL.md and references/ for plan schema and quality checklist. This starter has keyframed movement, not general physics; advanced rig/contact and automatic storyline logic remain development goals.
+
+## One More! (original silent short)
+The Make Video workflow now defaults to this 28-second original comedy. Select keyframe for a custom JSON story. Local: `python scripts/one_more.py --output output/one-more.mp4 --fps 30`.
