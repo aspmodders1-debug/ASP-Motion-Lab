@@ -1,1 +1,14 @@
-# ASP-Motion-Lab
+# ASP Motion Lab
+Original API-free 2D/2.5D stick-figure animation engine, made for short vertical stories. Current starter draws original procedural tile environments, rig poses, tracked props, camera movement, particles and synthesized sound. It is a starter, not an autonomous prompt-to-video generator. It does not contain external footage or credentials.
+
+## Mobile workflow
+Give Himi your story/prompt, which can be translated to a timed JSON plan and original motion code. Commit the JSON (under assets/) or new renderer work and use Actions → Make Video → Run workflow with your JSON path. Download the artifact after it succeeds. The workflow also tests/renders the default original story when the main engine is updated. Public repository contents and public job logs/artifacts are visible; do not put private stories, secrets or copyrighted files here.
+
+## Local render
+Python 3, Pillow, NumPy, FFmpeg and FFprobe. Install only dependencies, no external AI service.
+```
+python -m pip install -r requirements.txt
+python scripts/render.py assets/runaway-spark.json --output output/demo.mp4 --fps 24
+```
+For a fast preview add --scale 1 --preview-seconds 5.
+See SKILL.md and references/ for plan schema and quality checklist. This starter has keyframed movement, not general physics; advanced rig/contact and automatic storyline logic remain development goals.

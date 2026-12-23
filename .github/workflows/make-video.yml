@@ -1,0 +1,53 @@
+name: Make Video
+on:
+  workflow_dispatch:
+    inputs:
+      story_path:
+        description: JSON story file already in the repository (don't include personal data)
+        type: string
+        default: assets/runaway-spark.json
+      fps:
+        description: Frames per second
+        type: choice
+        options: ['24', '30']
+        default: '24'
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'assets/**', '.github/workflows/make-video.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free renderer dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Render original animation
+        env:
+          STORY: ${{ inputs.story_path || 'assets/runaway-spark.json' }}
+          FPS: ${{ inputs.fps || '24' }}
+        run: |
+          python - <<'PY'
+          import pathlib, os
+          p=pathlib.Path(os.environ["STORY"]).resolve()
+          root=pathlib.Path("assets").resolve()
+          if root not in p.parents or p.suffix!=".json" or not p.is_file():
+              raise SystemExit("Choose an existing JSON file under assets/")
+          PY
+          mkdir -p output
+          python scripts/render.py "$STORY" --output output/ASP-Motion-Lab.mp4 --fps "$FPS" --scale 2
+          ffprobe -v error -show_streams -show_format -of json output/ASP-Motion-Lab.mp4 > output/qa.json
+          ffmpeg -v error -i output/ASP-Motion-Lab.mp4 -f null -
+      - name: Save render
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASP-Motion-Lab-Video
+          path: output/
+          retention-days: 7
