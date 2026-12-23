@@ -7,17 +7,31 @@ from render import pose, line, rgb, shade, lerp, smooth, segment, make_audio
 
 W,H=360,640; G=485; DUR=28
 C1='#ffc152'; C2='#65e0cb'
+USE_IK=False
 PRESS=[.35,4.55,5.25,6.07,7.15,7.55,7.95,8.35,8.75,9.15,26.9]
 STOP=16.4
 A=[[0,163,G,'reach',1],[.35,163,G,'reach',1],[.65,158,G,'surprise',1],[1.0,147,G,'crouch',-1],[1.7,110,G,'crouch',-1],[2.4,110,G,'hold',1],[3.0,110,G,'cheer',1],[3.6,115,G,'idle',1],[4.05,163,G,'walk',1],[4.35,163,G,'reach',1],[7.05,163,G,'reach',1],[9.22,163,G,'reach',1],[9.55,145,G,'surprise',1],[10.3,105,G,'run',-1],[11.1,75,G,'crouch',1],[12.2,68,G-8,'surprise',1],[13.3,56,G,'fall',1],[14.5,56,G,'fall',1],[15.3,83,G,'crouch',1],[16.4,90,G,'surprise',1],[17.3,116,G,'crouch',-1],[18.3,147,G,'crouch',-1],[19.1,121,G,'surprise',1],[20.2,126,G,'idle',1],[21.0,126,G,'cheer',1],[21.6,126,G,'surprise',1],[22.4,101,G,'jump',-1],[23,80,G,'crouch',1],[24,81,G,'surprise',1],[25.0,90,G,'idle',1],[25.7,123,G,'walk',1],[26.45,163,G,'reach',1],[27.0,163,G,'reach',1],[27.5,163,G,'surprise',1],[28,163,G,'reach',1]]
 B=[[0,-30,G,'idle',1],[8,-30,G,'idle',1],[9.2,40,G,'walk',1],[10,56,G,'surprise',1],[11.2,49,G,'crouch',1],[12,42,G,'jump',1],[12.6,94,G-72,'jump',1],[13.3,135,G,'crouch',1],[14,141,G,'idle',1],[15.2,163,G,'walk',1],[15.75,163,G,'reach',1],[16.5,163,G,'reach',1],[17,162,G,'crouch',-1],[18.0,166,G,'crouch',-1],[19.1,163,G,'idle',-1],[20.2,169,G,'cheer',1],[21.2,169,G,'surprise',1],[22.1,148,G-50,'jump',-1],[22.6,56,G,'crouch',1],[23.7,50,G,'surprise',1],[24.7,50,G,'idle',1],[25.5,85,G,'walk',1],[26.2,118,G,'reach',1],[27.2,118,G,'surprise',1],[28,118,G,'surprise',1]]
 # Friend pulls red emergency switch; proprietary characters are not used.
-def kactor(track,t,color,accent,head,d,pressed=False,pull=False):
+def kactor(track,t,color,accent,head,d,pressed=False,pull=False,phase_origin=0):
     a,b,u=segment(track,t); x=lerp(a[1],b[1],smooth(u) if abs(b[1]-a[1])<40 else u); y=lerp(a[2],b[2],u)
     p0,p1=pose(a[3],t),pose(b[3],t); w=min(.3,max(.04,b[0]-a[0])); q=smooth(max(0,min(1,(t-(b[0]-w))/w))) if b[0]!=a[0] else 0
     f=a[4] if u<.9 else b[4]
     pts=[(x+f*lerp(i[0],j[0],q)*1.1,y+lerp(i[1],j[1],q)*1.1) for i,j in zip(p0,p1)]
     hip,s,h,e1,hand1,e2,hand2,k1,f1,k2,f2=pts
+    if USE_IK and a[3] in ('walk','run') and y>=G-1:
+        stride=27 if a[3]=='walk' else 38
+        phase=((x+phase_origin)*f/(2*stride))%1
+        def foot(ph):
+            ph=ph%1
+            if ph<.5:return (x+f*(stride/2-2*stride*ph),G)
+            u=(ph-.5)*2
+            return (x+f*(-stride/2+stride*smooth(u)),G-math.sin(math.pi*u)*(9 if a[3]=='walk' else 14))
+        def knee(ft):
+            dx=ft[0]-hip[0];dy=ft[1]-hip[1];length=max(.1,math.hypot(dx,dy));distance=min(50,length)
+            mid=(hip[0]+dx*.50,hip[1]+dy*.50); bend=math.sqrt(max(0,26*26-(distance*.5)**2))
+            return (mid[0]+f*bend*dy/length,mid[1]-f*bend*dx/length)
+        f1,f2=foot(phase),foot(phase+.5);k1,k2=knee(f1),knee(f2)
     if pressed:
         hand2=(210,428);e2=((s[0]+hand2[0])/2+5,(s[1]+hand2[1])/2-3)
     elif track is A and a[3]=='reach' and any(abs(t-p)<.35 for p in PRESS):

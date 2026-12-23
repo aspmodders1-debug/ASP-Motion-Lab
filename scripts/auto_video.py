@@ -4,10 +4,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageColor
 import numpy as np
 import one_more as om
+import block_adventure as adventure
+from voxel_world import PROFILES, build_world, frame_world
 from render import lerp, smooth, segment, make_audio, rgb, shade, pose
 W,H,G=360,640,485
 FPS=30
-MODES=('portal','lift','machine','chase')
+MODES=('block-adventure','portal','lift','machine','chase')
 WORLDS=('moon garden','copper ruins','ice cavern','neon workshop','forest shrine','coral station')
 PALETTES=[
  ('#172538','#334c63','#557c84','#83c6ac','#ffba59','#6ce3d3'),
@@ -129,9 +131,12 @@ def local_audio(plan,dur,speed,seed,path):
     y=np.clip(base[:n]+lead[:len(base),None],-.95,.95)
     with wave.open(str(path),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(sr);f.writeframes((y*32767).astype('<i2').tobytes())
 def render(seed,mode,output,manifest,preview=None,episode=1):
-    r=random.Random(seed);world=WORLDS[(episode-1)%len(WORLDS)];palette=PALETTES[(episode-1)%len(PALETTES)];role=r.choice([False,True]);speed=r.uniform(.91,1.075)
-    base=scene_world(seed,world,palette);c1,c2=palette[4:6];head1,head2=('diamond','round') if role else ('round','diamond')
-    if mode=='machine':
+    r=random.Random(seed);om.USE_IK=True;profile=(episode-1)%len(PROFILES);world=PROFILES[profile][0];palette=PALETTES[(episode-1)%len(PALETTES)];role=r.choice([False,True]);speed=r.uniform(.83,.91)
+    world,worldbg,worldfg=build_world(seed,profile);base=frame_world(worldbg,worldfg);c1,c2=palette[4:6];head1,head2=('diamond','round') if role else ('round','diamond')
+    length=28
+    if mode=='block-adventure':
+        plan,getframe=adventure.make(seed,profile,c1,c2);length=adventure.LENGTH;speed=r.uniform(.91,1.03);head1,head2='diamond','round'
+    elif mode=='machine':
         # approved machine story has a new encounter setting, different palette and burst count.
         om.BG=base;om.C1=c1;om.C2=c2;head1,head2='diamond','round'
         # New burst size and individually varied travel arc; preserve authored payoff timing.
@@ -182,7 +187,7 @@ def render(seed,mode,output,manifest,preview=None,episode=1):
                 top=round((H-ch)*.72)
                 im=im.crop((left,top,left+cw,top+ch)).resize((W,H),Image.Resampling.NEAREST)
             return im
-    duration=28/speed;frames=int(round(duration*FPS))
+    duration=length/speed;frames=int(round(duration*FPS))
     if preview:frames=min(frames,max(1,int(preview*FPS)))
     duration=frames/FPS
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -191,12 +196,12 @@ def render(seed,mode,output,manifest,preview=None,episode=1):
         cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','360x640','-r',str(FPS),'-i','pipe:0','-i',str(wav),'-vf','scale=720:1280:flags=neighbor','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','144k','-shortest','-movflags','+faststart',str(output)]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         try:
-            for i in range(frames):proc.stdin.write(getframe(min(27.999,i/FPS*speed)).tobytes())
+            for i in range(frames):proc.stdin.write(getframe(min(length-.001,i/FPS*speed)).tobytes())
             proc.stdin.close()
             if proc.wait()!=0:raise RuntimeError('render failed')
         except BaseException:proc.kill();proc.wait();raise
     data={k:v for k,v in plan.items() if k not in ('A','B','prop','events','sounds','lift')}
-    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='original synthesized score and synchronized action cues',generator='seeded procedural story grammar')
+    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='original synthesized score and synchronized action cues',generator='seeded procedural story grammar v2, original textured voxel-inspired worlds')
     manifest.write_text(json.dumps(data,indent=2))
     print(json.dumps(data,indent=2))
 def main():

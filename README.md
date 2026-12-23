@@ -18,3 +18,8 @@ The Make Video workflow now defaults to this 28-second original comedy. Select k
 
 ## Automatic New Video (no prompt)
 Open Actions > New Video > Run workflow. No inputs, API key or Claude are needed. Each run cycles through four distinct story archetypes (portal, lift, machine, chase) and six different procedural worlds, with seeded story branches, cast, prop trajectories, timing, audio variation and titles. A seed reproduces a particular generated episode. The workflow encodes 720x1280 at 30 FPS with synthesized sound effects and an original procedural music bed. Download the artifact's MP4 and Story.json. It is a procedural system, not unlimited open-ended AI; patterns may recur over time and subjective entertainment requires review. No automatic posting.
+
+## V2: original block worlds and daily 3-video production
+The generator now uses 15 procedural voxel-inspired worlds (original block textures, foliage, terrain and structures), a fifth continuous side-scrolling adventure story family with moving camera and bridge/spring obstacle, 30–50-second output validation, and an optional foot-plant rig. No commercial Minecraft assets or AI keys. The current library still uses a finite number of authored mechanics and seeded story variants, rather than infinite distinct fully authored plots.
+
+**Daily 3 Videos**: automatically starts each day at 06:40 India time (01:10 UTC; actual starts can be delayed by GitHub). Three parallel jobs select different story families, different world indices and unique deterministic seeds. Each artifact contains a video, story manifest and validated technical report. No automatic social publishing. Runs can also be started manually from Actions > Daily 3 Videos > Run workflow. New Video still makes one video on demand.
