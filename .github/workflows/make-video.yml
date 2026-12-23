@@ -18,7 +18,7 @@ on:
         default: '30'
   push:
     branches: [main]
-    paths: ['scripts/**', 'assets/**', '.github/workflows/make-video.yml']
+    paths: ['scripts/render.py', 'scripts/one_more.py', 'assets/**']
 permissions:
   contents: read
 jobs:

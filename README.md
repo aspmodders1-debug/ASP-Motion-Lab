@@ -15,3 +15,6 @@ See SKILL.md and references/ for plan schema and quality checklist. This starter
 
 ## One More! (original silent short)
 The Make Video workflow now defaults to this 28-second original comedy. Select keyframe for a custom JSON story. Local: `python scripts/one_more.py --output output/one-more.mp4 --fps 30`.
+
+## Automatic New Video (no prompt)
+Open Actions > New Video > Run workflow. No inputs, API key or Claude are needed. Each run cycles through four distinct story archetypes (portal, lift, machine, chase) and six different procedural worlds, with seeded story branches, cast, prop trajectories, timing, audio variation and titles. A seed reproduces a particular generated episode. The workflow encodes 720x1280 at 30 FPS with synthesized sound effects and an original procedural music bed. Download the artifact's MP4 and Story.json. It is a procedural system, not unlimited open-ended AI; patterns may recur over time and subjective entertainment requires review. No automatic posting.
