@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/v4_*.py', 'scripts/v6_*.py', 'scripts/test_v6.py', 'scripts/mix_user_pack.py', 'scripts/test_v4.py', '.github/workflows/new-video.yml', 'assets/v4-sfx.zip']
+    paths: ['scripts/v4_*.py', 'scripts/v6_*.py', 'scripts/test_v6.py', 'scripts/test_v6_character_catalog.py', 'scripts/mix_user_pack.py', 'scripts/test_v4.py', '.github/workflows/new-video.yml', 'assets/v4-sfx.zip']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,9 @@ jobs:
           python -m pip install -r requirements.txt
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
       - name: Test story library coverage and scene rendering
-        run: python scripts/test_v6.py
+        run: |
+          python scripts/test_v6.py
+          python scripts/test_v6_character_catalog.py --out "$RUNNER_TEMP/asset-qa"
       - name: Load private user sound bank if configured
         env:
           SFX_TOKEN: ${{ secrets.USER_SFX_REPO_TOKEN }}

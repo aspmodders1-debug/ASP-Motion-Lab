@@ -1,6 +1,6 @@
 """Continuous, causally linked original shorts. No music, no generated audio.
 Existing CC0 Foley only. Episodic variations change world, companion and palette;
-three individually choreographed stories, not arbitrary stage permutations.
+six individually choreographed stories, not arbitrary stage permutations.
 """
 import argparse, json, math, random, subprocess, tempfile, os
 from pathlib import Path
@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from v4_assets import WORLDS, tile, tint, blend, cube, creature, gem
 from v4_rig import actor, xy
 from render import segment, smooth, lerp
-from v4_foley import mix
+from v6_foley_fallback import mix
 
 W,H,G,FPS,WW,DUR=720,1280,800,30,1640,38
 TEMPLATES=[
@@ -22,6 +22,8 @@ TEMPLATES=[
   'Amber tries one pressure plate, but the gate stays locked. Teal holds the other plate to open the gate; both receive the prize.',
   'Two switches must be held simultaneously; no individual shortcut opens the gate.',(4,7,9,11)),
 ]
+from v6_story_extra import EXTRA_TEMPLATES,build as build_extra
+TEMPLATES += EXTRA_TEMPLATES
 PALETTES=[((252,182,76),(80,210,204)),((244,137,101),(114,191,226)),((229,198,97),(144,178,237)),((240,151,193),(117,215,172))]
 def unit(t,a,b):return smooth(max(0,min(1,(t-a)/(b-a))))
 def track(points):return [(t,x,G+y,s,f) for t,x,y,s,f in points]
@@ -77,24 +79,26 @@ def plate(d,x,on):
 def heart(d,x,y):
  d.polygon([(x,y+11),(x-13,y-2),(x-13,y-11),(x-6,y-15),(x,y-8),(x+6,y-15),(x+13,y-11),(x+13,y-2)],fill='#ef987c',outline='#6f4652',width=2)
 def make(seed,episode,stream):
- k=(episode-1)%3; title,moral,subtitle,plot,cause,worlds=TEMPLATES[k]
- cycle=(episode-1)//3;profile=worlds[(cycle+(stream=='manual'))%len(worlds)]
+ k=(episode-1)%len(TEMPLATES); title,moral,subtitle,plot,cause,worlds=TEMPLATES[k]
+ cycle=(episode-1)//len(TEMPLATES)
+ if k>=3:return build_extra(seed,episode,stream,k,title,moral,subtitle,plot,cause,worlds,cycle)
+ profile=worlds[(cycle+(stream=='manual'))%len(worlds)]
  c1,c2=PALETTES[(cycle+k)%4];pet=(cycle%4)*2
  if k==0:
   a=track([(0,100,0,'run',1),(2,260,0,'surprise',1),(4,260,0,'idle',1),(6,253,0,'reach',1),(7.2,253,0,'hold',1),(9,253,0,'cheer',1),(11,253,0,'walk',1),(16,720,0,'walk',1),(17.5,840,0,'idle',1),(19,840,0,'surprise',1),(22,840,0,'crouch',1),(23,840,0,'idle',-1),(26,840,-190,'idle',-1),(27,840,-190,'cheer',-1),(28,840,-190,'jump',1),(29,995,-190,'crouch',1),(30,995,-190,'reach',1),(32,995,-190,'hold',-1),(34,995,-190,'cheer',-1),(38,995,-190,'idle',-1)])
   b=track([(0,385,0,'idle',-1),(6.8,385,0,'surprise',-1),(8.2,425,0,'cheer',-1),(10,425,0,'walk',1),(16,655,0,'walk',1),(17.5,739,0,'surprise',1),(20,739,0,'walk',-1),(22,672,0,'reach',-1),(23,672,0,'cheer',1),(26,672,0,'walk',1),(28,753,0,'idle',1),(29,753,0,'cheer',1),(34,753,0,'idle',1),(38,753,0,'idle',1)])
   cam=[(0,225,740,1.65),(3,300,739,1.85),(9,345,735,1.85),(15,680,740,1.55),(17.5,790,740,1.57),(21,740,740,1.55),(25,775,665,1.55),(29,880,665,1.32),(38,880,665,1.32)]
-  events=[(2,'gasp_amber',-16),(6.6,'latch',-11),(7,'gate',-13),(8.4,'yay_teal',-15),(17.5,'gear',-13),(18.6,'metal',-10),(19,'gasp_amber',-14),(22.7,'latch',-12),(23.1,'gear',-15),(26,'landing',-9),(27,'yay_amber',-14),(29,'landing',-12),(30.4,'latch',-12),(32,'catch',-10)]
+  events=[(2,'gasp_amber',-16),(6.6,'latch',-11),(7,'gate',-13),(8.4,'yay_teal',-15),(17.5,'gear',-13),(18.6,'metal',-10),(19,'gasp_amber',-14),(22.7,'latch',-12),(23.1,'gear',-15),(26,'landing',-9),(27,'yay_amber',-14),(29,'landing',-12),(30.5,'chest',-15),(32,'reward',-16)]
  elif k==1:
   a=track([(0,95,0,'run',1),(2,243,0,'reach',1),(3.5,264,0,'hold',1),(5.5,360,0,'walk',1),(7,484,0,'crouch',1),(8,484,0,'reach',1),(10,484,0,'surprise',1),(12,484,0,'idle',-1),(13,484,0,'walk',-1),(17,186,0,'reach',-1),(18.6,186,0,'hold',1),(19,186,0,'walk',1),(23,484,0,'reach',1),(24.4,484,0,'crouch',1),(26,484,0,'idle',1),(28,484,0,'hold',1),(31,484,0,'reach',1),(32,484,0,'hold',1),(33,484,0,'reach',1),(34,484,0,'cheer',1),(38,484,0,'idle',1)])
   b=track([(0,675,0,'idle',-1),(12,675,0,'idle',-1),(24,675,0,'walk',-1),(26.5,615,0,'idle',-1),(32,615,0,'reach',-1),(33.5,615,0,'hold',-1),(35,615,0,'cheer',-1),(38,615,0,'idle',-1)])
   cam=[(0,200,740,1.73),(3.5,285,740,1.95),(7,495,740,1.92),(12,495,740,1.68),(17.5,220,740,1.82),(23.1,505,740,1.78),(27,520,705,1.65),(32,550,700,1.57),(38,550,700,1.57)]
-  events=[(2,'latch',-11),(3.4,'catch',-14),(7.5,'wood',-16),(10,'hmm_amber',-16),(17.6,'water',-13),(18.3,'catch',-15),(23.7,'water',-11),(26.6,'growth',-14),(29.5,'wood',-17),(31,'catch',-13),(33,'catch',-14),(34,'yay_amber',-14),(35,'yay_teal',-18)]
+  events=[(2.5,'chest',-15),(7.5,'wood',-16),(10,'hmm_amber',-16),(17.6,'water',-13),(18.3,'catch',-15),(23.7,'water',-11),(26.6,'growth',-14),(29.5,'wood',-17),(30.2,'reward',-16),(34,'yay_amber',-14),(35,'yay_teal',-18)]
  else:
   a=track([(0,95,0,'run',1),(2,280,0,'surprise',1),(5,280,0,'crouch',1),(6.5,280,0,'idle',1),(9,280,0,'surprise',1),(11,280,0,'walk',1),(15,470,0,'idle',1),(16.7,470,0,'crouch',1),(18,470,0,'surprise',1),(19,470,0,'walk',-1),(22,280,0,'idle',1),(23.7,280,0,'cheer',1),(26,280,0,'idle',1),(27,280,0,'run',1),(31,710,0,'reach',1),(32,710,0,'hold',1),(34,710,0,'reach',-1),(35,710,0,'cheer',-1),(38,710,0,'idle',-1)])
   b=track([(0,105,0,'idle',1),(16,105,0,'surprise',1),(17,105,0,'walk',1),(22.7,470,0,'idle',1),(24.1,470,0,'cheer',1),(26,470,0,'idle',1),(27,470,0,'run',1),(31.5,625,0,'reach',1),(34,625,0,'hold',1),(35,625,0,'cheer',1),(38,625,0,'idle',1)])
   cam=[(0,225,740,1.7),(3,380,740,1.34),(8,380,740,1.34),(15,390,740,1.38),(20,300,740,1.42),(24,400,735,1.34),(28,560,740,1.46),(32,680,740,1.82),(38,680,740,1.82)]
-  events=[(2,'gasp_amber',-17),(5.4,'tap',-11),(6,'metal',-13),(9,'hmm_amber',-15),(16.7,'tap',-12),(18,'metal',-12),(22.5,'tap',-10),(23,'tap',-10),(23.2,'gate',-9),(24.2,'yay_teal',-15),(31.2,'latch',-10),(32,'catch',-12),(34,'catch',-12),(35,'yay_amber',-15)]
+  events=[(2,'gasp_amber',-17),(5.4,'tap',-11),(9,'hmm_amber',-15),(16.7,'tap',-12),(22.5,'tap',-10),(23,'tap',-10),(23.2,'gate',-11),(24,'unlock_success',-18),(24.2,'yay_teal',-15),(31.2,'chest',-15),(32,'reward',-17),(35,'yay_amber',-15)]
  base=draw_world(seed,profile)
  rng=random.Random(seed+72);floaters=[(rng.randrange(WW),rng.randrange(G-340,G-80),rng.random()*6,rng.choice((2,3,4))) for _ in range(24)]
  def frame(i):
@@ -167,7 +171,7 @@ def make(seed,episode,stream):
    for ii in range(n):
     cues.append({'time':p[0]+(q[0]-p[0])*(ii+.2)/n,'name':'stone'+str(j%4),'gain':-20 if p[3]=='run' else -23,'pan':-.2 if tr is a else .2});j+=1
  ambience='room' if WORLDS[profile][5] in ('chamber','moon') else 'wind'
- manifest={'version':'6.1','visuals':'Original textured voxel perspective, layered scenery, cast/contact shadows','title':title,'lesson':moral,'plot':plot,'cause_and_effect':cause,'template':k,'world':WORLDS[profile][0],'seed':seed,'episode':episode,'stream':stream,'frames':FPS*DUR,'duration_seconds':DUR,'width':W,'height':H,'fps':FPS,'dialogue':False,'audio':'Previously recorded CC0 Foley only; no music or synthesized effects','scene_timing':[{'start':t,'end':min(t+3,DUR),'ambience':ambience} for t in range(0,DUR,3)],'sound_cues':sorted(cues,key=lambda x:x['time'])}
+ manifest={'version':'6.2','visuals':'Original textured voxel perspective, layered scenery, cast/contact shadows','title':title,'lesson':moral,'plot':plot,'plot_id':('little-rescuer-v1','patient-gardener-v1','two-keys-v1')[k],'genre':('action','learning','learning')[k],'cause_and_effect':cause,'template':k,'world':WORLDS[profile][0],'seed':seed,'episode':episode,'stream':stream,'frames':FPS*DUR,'duration_seconds':DUR,'width':W,'height':H,'fps':FPS,'dialogue':False,'audio':'Previously recorded CC0 Foley only; no music or synthesized effects','scene_timing':[{'start':t,'end':min(t+3,DUR),'ambience':ambience} for t in range(0,DUR,3)],'sound_cues':sorted(cues,key=lambda x:x['time'])}
  return manifest,frame
 def main():
  p=argparse.ArgumentParser();p.add_argument('--seed',required=True,type=int);p.add_argument('--episode',required=True,type=int);p.add_argument('--stream',default='daily',choices=('daily','manual'));p.add_argument('--output',required=True,type=Path);p.add_argument('--manifest',required=True,type=Path);p.add_argument('--foley',type=Path,help='Optional locally edited, rights-cleared full-length Foley audio instead of bundled sounds.');a=p.parse_args()

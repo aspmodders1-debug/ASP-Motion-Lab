@@ -35,7 +35,9 @@ jobs:
           python -m pip install -r requirements.txt
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
       - name: Verify V6 story coverage
-        run: python scripts/test_v6.py
+        run: |
+          python scripts/test_v6.py
+          python scripts/test_v6_character_catalog.py --out "$RUNNER_TEMP/asset-qa"
       - name: Load private user sound bank if configured
         env:
           SFX_TOKEN: ${{ secrets.USER_SFX_REPO_TOKEN }}
