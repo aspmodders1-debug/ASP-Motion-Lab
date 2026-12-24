@@ -52,3 +52,23 @@ events add impacts, water, switches, magic/growth and payoff cues. FFmpeg
 mixes these existing clips without generating a soundtrack. The workflow
 requires AAC audio, and the manifest retains every time-coded cue.
 See assets/sfx/README.md for sources and individual-sound license provenance.
+
+## V4: layered chamber adventures + multi-world speedruns
+The default one-click and daily workflows now run `scripts/v4_adventure.py`.
+Seven action stages per video, native 720×1280 with 30 fps, 15 original
+biome palettes, 10 original creature silhouettes, block-textured props, tools,
+chests, workshop, traps, portal, vehicle, climbing, bridge and other authored
+mechanics. The accepted Crystal Vault rig and textured chamber design inform
+the new chamber stages. Compact progress icons show stage completion.
+The reference art is design inspiration only; no Minecraft textures,
+logos, commercial characters or uploaded reference sound files are bundled.
+
+There are 10 story families, 5 twist-stage choices, 5 visually distinct ending
+sequences and 15 starting world profiles: 250 story combinations, 3750 full
+combination IDs per sequence. Separate daily and manual sequences; motifs can
+recur, and these are not individually authored independent scripts. Each film
+visits seven distinct worlds. Automatic outputs use matching recorded Foley,
+environment ambience and occasional expressive voice reactions, with no
+background music and no AI API. See assets/V4-SFX-LICENSE.md and the archive
+provenance. V3 remains available locally as an older renderer. Visual quality
+and viewer retention still require review.

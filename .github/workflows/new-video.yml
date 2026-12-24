@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/auto_video.py', '.github/workflows/new-video.yml']
+    paths: ['scripts/v4_*.py', 'scripts/test_v4.py', '.github/workflows/new-video.yml', 'assets/v4-sfx.zip']
 permissions:
   contents: read
 jobs:
@@ -21,14 +21,14 @@ jobs:
           python -m pip install -r requirements.txt
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
       - name: Test story library coverage and scene rendering
-        run: python scripts/test_story_library.py
+        run: python scripts/test_v4.py
       - name: Automatically create new story and render
         env:
           SEED: ${{ github.run_id }}
           EPISODE: ${{ github.run_number }}
         run: |
           mkdir -p output
-          python scripts/auto_video.py --seed "$SEED" --episode "$EPISODE" --output output/New-Video.mp4 --manifest output/Story.json
+          python scripts/v4_adventure.py --seed "$SEED" --episode "$EPISODE" --stream manual --output output/New-Video.mp4 --manifest output/Story.json
       - name: Verify video
         run: |
           ffprobe -v error -show_streams -show_format -of json output/New-Video.mp4 > output/QA.json
