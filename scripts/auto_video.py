@@ -118,16 +118,22 @@ def build_chase(r):
     return dict(title=r.choice(['The Uncatchable Spark','Catch It If You Can','Not Again!']),plot='A bouncy spark keeps slipping away. Two friends chase across a spring hurdle and coordinate a final catch, with a seed-selected twist.',A=flip(A),B=flip(B),prop=flip(o),events=ev,hurdle_height=height,ending=ending,direction=direction,sounds=[[s,'pop' if i%2==0 else 'thunk'] for i,(s,x,y) in enumerate(ev)]+[[4.7,'jump'],[12.5,'jump'],[19.7,'jump'],[23,'catch'],[26.5,'chime']])
 def mix_existing_sfx(video,cues,duration):
     bank=Path(__file__).resolve().parents[1]/'assets'/'sfx'
-    events=[(float(c['time']), bank/(c['effect']+'.wav')) for c in cues if (bank/(c['effect']+'.wav')).is_file()]
+    events=[]
+    for c in cues:
+        for ext in ('.ogg','.wav'):
+            path=bank/(c['effect']+ext)
+            if path.is_file():
+                events.append((float(c['time']),path));break
     if not events:return False
     # Mix only existing WAV samples from the licensed/provided bank.
     output=video.with_name(video.stem+'.sfx.mp4')
     cmd=['ffmpeg','-y','-v','error','-i',str(video)]
     for _,path in events:cmd.extend(['-i',str(path)])
     filters=[]
-    for index,(time,_) in enumerate(events,1):
+    for index,(time,path) in enumerate(events,1):
         delay=max(0,round(time*1000))
-        filters.append(f'[{index}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.5,adelay={delay}|{delay}[s{index}]')
+        gain=.22 if path.stem.startswith('step') else .65 if path.stem=='water' else .40 if path.stem in ('thunk','growth','whoosh') else .35
+        filters.append(f'[{index}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={gain},adelay={delay}|{delay}[s{index}]')
     filters.append(''.join(f'[s{i}]' for i in range(1,len(events)+1))+f'amix=inputs={len(events)}:normalize=0,alimiter=limit=0.9,apad,atrim=duration={duration}[mix]')
     cmd += ['-filter_complex',';'.join(filters),'-map','0:v:0','-map','[mix]','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart',str(output)]
     subprocess.run(cmd,check=True);output.replace(video);return True
@@ -204,8 +210,9 @@ def render(seed,mode,output,manifest,preview=None,episode=1,stream="manual"):
         if proc.wait()!=0:raise RuntimeError('render failed')
     except BaseException:proc.kill();proc.wait();raise
     data={k:v for k,v in plan.items() if k not in ('A','B','prop','events','sounds','lift')}
-    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='silent; SFX cue sheet included',sound_cues=[{'time':round(t/speed,3),'effect':kind} for t,kind in plan['sounds'] if t/speed<duration],generator='V3 deterministic mechanical story library and original voxel worlds',stream=stream)
-    if mix_existing_sfx(output,data['sound_cues'],duration):data['audio']='authorized existing SFX samples; no generated music'
+    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='SFX bank missing; silent',sound_cues=[{'time':round(t/speed,3),'effect':kind} for t,kind in plan['sounds'] if t/speed<duration],generator='V3 deterministic mechanical story library and original voxel worlds',stream=stream)
+    if mix_existing_sfx(output,data['sound_cues'],duration):data['audio']='timed CC0 recorded effects; no generated music'
+    else:raise RuntimeError('SFX bank missing or no matching effects')
     manifest.write_text(json.dumps(data,indent=2))
     print(json.dumps(data,indent=2))
 def main():

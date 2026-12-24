@@ -117,6 +117,27 @@ def mk(seed,episode,stream,c1,c2,forced=None):
     B.extend([(26,bX,G,pb,-1),(28,bX,G,pb,-1),(32,bX,G,pb,-1)])
     events=[(.8,110,y),(5.5,tx,high),(10.4,tx,high),(14,bx-15,G-15),(18,tx,y),(26,mid,y),(28,mid,y)]
     sounds=[[t,['pop','thunk','whoosh','tap','catch','chime','pop'][i]] for i,(t,x,v) in enumerate(events)]
+    specific={
+      'magnet':[(2,'buzz'),(15.8,'buzz')],'conveyor':[(1.2,'wood'),(4.7,'thunk'),(15.2,'metal')],
+      'crane':[(1.0,'metal'),(7,'metal'),(16.4,'metal')],'balloon':[(1,'whoosh'),(17,'whoosh')],
+      'water':[(2,'water'),(5,'water'),(9,'water'),(16.1,'water'),(17.1,'water')],
+      'mirror':[(2,'chime'),(15,'whoosh')],'bridge':[(3.8,'thunk'),(14,'wood'),(14.6,'wood'),(15.2,'wood'),(15.8,'wood')],
+      'plant':[(2,'growth'),(5,'wood'),(17,'growth')],'gate':[(7,'tap'),(16,'metal'),(17,'whoosh')],
+      'boulder':[(1,'thunk'),(4,'thunk'),(7,'thunk'),(10,'thunk'),(16.5,'wood'),(17,'thunk')],
+    }
+    sounds.extend(specific[mode])
+    step_i=0
+    for tr in (A,B):
+        for a,b in zip(tr,tr[1:]):
+            t,x,y,pose,f=a;tt,xx,yy,_,_=b
+            if pose not in ('run','walk') or abs(xx-x)<10:continue
+            stride=27 if pose=='walk' else 38
+            count=max(1,round(abs(xx-x)/stride))
+            for i in range(count):
+                sounds.append((t+(tt-t)*(i+.28)/count,'step'+str(step_i%3+1)))
+                step_i+=1
+    sounds.sort(key=lambda cue:cue[0])
+
     def frame(t):
         im=base.copy();d=ImageDraw.Draw(im);x,q=at(O,t)
         active=t<24; solved=t>=16

@@ -44,3 +44,11 @@ extra daily batch on push. New Video still supports one-click manual renders.
 V3 ships without newly generated music/sounds; it provides scene-timed SFX cues
 in Story.json and mixes reusable authorized WAV effects if supplied in
 `assets/sfx/`. Without those recordings the video is silent.
+
+### V3.1: sound effects restored without AI APIs
+Daily and on-demand videos now use a bundled 15-clip bank of existing CC0
+nonmusical sound effects. Actual actor travel generates step timing; object
+events add impacts, water, switches, magic/growth and payoff cues. FFmpeg
+mixes these existing clips without generating a soundtrack. The workflow
+requires AAC audio, and the manifest retains every time-coded cue.
+See assets/sfx/README.md for sources and individual-sound license provenance.

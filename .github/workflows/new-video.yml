@@ -38,6 +38,7 @@ jobs:
           q=json.load(open("output/QA.json")); m=json.load(open("output/Story.json"))
           v=next(s for s in q["streams"] if s["codec_type"]=="video")
           assert (v["width"],v["height"],v["avg_frame_rate"])==(720,1280,"30/1")
+          assert any(a["codec_type"]=="audio" and a["codec_name"]=="aac" for a in q["streams"])
           assert int(v["nb_frames"])==m["frames"]
           assert abs(float(q["format"]["duration"])-m["duration_seconds"])<0.2
           assert 30 <= m["duration_seconds"] <= 50
