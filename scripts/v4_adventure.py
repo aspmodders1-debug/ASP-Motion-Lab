@@ -45,6 +45,9 @@ def track_generic(kind,twist):
  elif kind in ('lift','climb'):
   a=tr([(0,100,G,'run',1),(1.25,330,G,'crouch',1),(2.1,330,G,'reach',1),(3.7,330,G-200,'climb' if kind=='climb' else 'idle',1),(4.4,373,G-200,'reach',1),(5.1,410,G-200,'hold',1),(6,410,G-200,'cheer',1)])
   b=tr([(0,530,G-200,'idle',-1),(2,530,G-200,'surprise',-1),(3.5,530,G-200,'reach',-1),(5,528,G-200,'cheer',-1),(6,528,G-200,'idle',-1)])
+  if kind=='lift' and twist==0: # mechanically jam and reverse, then friend operates override
+   a=tr([(0,100,G,'run',1),(1.05,330,G,'crouch',1),(1.4,330,G,'reach',1),(2.15,330,G-82,'idle',1),(2.50,330,G-82,'surprise',1),(2.8,330,G-42,'crouch',1),(3.25,330,G-42,'surprise',1),(3.55,330,G-42,'crouch',1),(4.35,330,G-200,'idle',1),(4.8,390,G-200,'reach',1),(5.25,410,G-200,'hold',1),(6,410,G-200,'cheer',1)])
+   b=tr([(0,530,G-200,'idle',-1),(2.3,530,G-200,'surprise',-1),(2.9,460,G-200,'walk',-1),(3.5,450,G-200,'reach',-1),(4.1,450,G-200,'cheer',-1),(5.1,520,G-200,'walk',1),(6,528,G-200,'cheer',-1)])
   o=[[0,450,G-260],[4,450,G-260],[6,432,G-250]]
  elif kind in ('cart','chase'):
   a=tr([(0,75,G,'run',1),(.9,170,G,'crouch',1),(1.5,205,G-48,'jump',1),(2,240,G,'crouch',1),(3.1,400,G,'run',1),(3.6,450,G-74,'jump',1),(4.2,510,G,'crouch',1),(5,565,G,'reach',1),(6,565,G,'hold',1)])
@@ -114,6 +117,7 @@ def frame_stage(seed,kind,profile,twist,creature_id,stage_i,final,ending,colors)
  'creature':[(1.3,'pop'),(3.3,'hmm_teal'),(4.4,'catch')],
  'collect':[(1.4,'catch'),(3.6,'pop'),(4.3,'crystal')]}
  for t,e in action.get(kind,[]):cue(t,e,-15 if e!='gear' else -20,350)
+ if kind=='lift' and twist==0:cue(2.15,'metal',-13,330);cue(2.8,'landing',-15,330);cue(3.5,'latch',-14,408);cue(3.65,'gear',-18,330)
  if final:cue(2.15,'crystal',-12,350);cue(4.1,'whoosh' if ending==3 else 'pop',-13,350)
  def draw(t):
   im=base.copy();d=ImageDraw.Draw(im);x,y=prop(o,t);solved=t>=3.4
@@ -152,7 +156,15 @@ def frame_stage(seed,kind,profile,twist,creature_id,stage_i,final,ending,colors)
    for yy in range(G-250,G,32):d.rectangle((308,yy,352,yy+6),fill='#ad9672')
    d.line((308,G-250,308,G),fill='#ad9672',width=6);d.line((352,G-250,352,G),fill='#ad9672',width=6)
    ly=xy(a,t)[1] if t>=2 else G
-   if kind=='lift':d.rectangle((290,ly,370,ly+15),fill='#b9a974',outline='#ece0be',width=2)
+   if kind=='lift':
+    d.rectangle((290,ly,370,ly+15),fill='#b9a974',outline='#ece0be',width=2)
+    if twist==0:
+     d.rectangle((390,G-250,416,G-212),fill='#374a54',outline='#c7b994',width=2)
+     d.ellipse((395,G-245,411,G-229),fill='#d97a66' if 2.15<t<3.6 else '#6dc9b5')
+     if 2.1<t<3.5:
+      for i in range(6):
+       pp=(t*5+i/6)%1;xx=330+math.sin(i*3+t*4)*25;yy=ly+2+pp*45
+       d.rectangle((xx,yy,xx+3,yy+3),fill='#f3bb76')
    d.rectangle((385,G-200,630,G-185),fill='#7b8c91',outline='#b1c3b9',width=3)
    gem(d,450,G-260,15)
   elif kind in ('cart','chase'):
