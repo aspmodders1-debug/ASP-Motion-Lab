@@ -1,0 +1,5 @@
+# V6 meaningful shorts
+
+The New Video manual workflow and Daily 3 Videos schedule now use V6's three original continuous-world choreographies: kindness/releasing a trapped friend, patience/growing a garden, and teamwork/two plates unlock a gate. Each has 38 seconds of causal action, a closing lesson, 720×1280 portrait at 30 fps, and timed Foley from the already-recorded CC0 assets. Four environments/palettes per story produce 12 variants before repetition; these are visual variants of three stories, not twelve different plots. No music or sound synthesis. The optional manual Daily 3 Videos `engine=ai` input and existing Studio preserve V5 AI plan rendering. No API key is necessary for V6. Local operators may supply an edited rights-cleared audio track via `--foley`; raw user SFX files are not committed to this public repository.
+
+The automatic schedule remains 06:40 IST. Test via `python scripts/test_v6.py`; render via `python scripts/v6_meaningful.py --seed 42 --episode 1 --output output.mp4 --manifest Story.json`.
