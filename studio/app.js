@@ -17,7 +17,36 @@ function linkResult(label,url){$("result").replaceChildren(safeLink(label,url))}
 function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 function modeSet(m){mode=m;document.querySelectorAll("[data-mode]").forEach(b=>{b.classList.toggle("active",b.dataset.mode===m);b.setAttribute("aria-selected",String(b.dataset.mode===m))});$("reference-box").hidden=m!=="reference";$("mode-info").textContent=m==="auto"?"हर बार नई original कहानी, environment और twist। Prompt optional है।":m==="story"?"अपनी कहानी हिंदी या English में लिखें। AI उपलब्ध actions के अनुसार इसे adapt करेगा।":"अपनी reference video चुनें। AI sampled frames की timing, action और framing से एक नया original plot बनाएगा।";}
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>modeSet(b.dataset.mode)));
-function providerSet(){const p=PROVIDERS[$("provider").value];$("model").value=p.model;$("endpoint").value=p.url;$("endpoint-box").hidden=$("provider").value==="gemini";$("key").value="";$("provider-hint").textContent=p.hint;$("key-link").hidden=!p.keyUrl;if(p.keyUrl)$("key-link").href=p.keyUrl;status("Provider changed. Enter its key and model.");}
+let profiles=Object.create(null),activeProvider="gemini",lastEndpoint="",vaultLoading=true,saveRevision=0;
+function vaultStatus(message,error=false){$("vault-status").textContent=message;$("vault-status").classList.toggle("vault-error",error)}
+function captureProfile(){profiles[activeProvider]={key:$("key").value.trim(),model:$("model").value.trim(),endpoint:$("endpoint").value.trim()}}
+function restoreProvider(id){if(!Object.hasOwn(PROVIDERS,id))id="gemini";activeProvider=id;$("provider").value=id;
+ const p=PROVIDERS[id],stored=profiles[id]||{};$("model").value=typeof stored.model==="string"?stored.model:p.model;
+ $("endpoint").value=typeof stored.endpoint==="string"?stored.endpoint:p.url;lastEndpoint=$("endpoint").value.trim();
+ $("endpoint-box").hidden=id==="gemini";$("key").value=typeof stored.key==="string"?stored.key:"";$("provider-hint").textContent=p.hint;$("key-link").hidden=!p.keyUrl;if(p.keyUrl)$("key-link").href=p.keyUrl;
+}
+function vaultState(){captureProfile();return{version:1,provider:activeProvider,profiles,token:$("token").value.trim()}}
+function rememberFlag(on){try{localStorage.setItem("asp-studio-remember-v1",on?"yes":"no")}catch{}}
+function saveConnections(){if(vaultLoading||!$("remember").checked)return Promise.resolve(false);const revision=++saveRevision;rememberFlag(true);vaultStatus("Saving encrypted keys…");
+ return StudioVault.save(vaultState()).then(()=>{if(revision===saveRevision)vaultStatus("✓ Saved on this device. Safe to refresh.");return true}).catch(()=>{if(revision===saveRevision)vaultStatus("Could not save in this browser. Open Studio in normal Chrome (not incognito).",true);return false});
+}
+function providerSet(){captureProfile();restoreProvider($("provider").value);saveConnections();status("Provider changed. Saved credentials restored if available.");}
+const vaultReady=(async()=>{
+ for(const id of ["provider","model","endpoint","key","token","remember","save-keys","forget-keys"])$(id).disabled=true;
+ try{let remember=true;try{remember=localStorage.getItem("asp-studio-remember-v1")!=="no"}catch{}$("remember").checked=remember;
+  const saved=remember?await StudioVault.load():null;
+  if(saved?.version===1 && saved.profiles&&typeof saved.profiles==="object"){for(const id of Object.keys(PROVIDERS)){const v=saved.profiles[id];if(v&&typeof v==="object")profiles[id]={key:typeof v.key==="string"?v.key:"",model:typeof v.model==="string"?v.model:PROVIDERS[id].model,endpoint:typeof v.endpoint==="string"?v.endpoint:PROVIDERS[id].url}}
+   restoreProvider(saved.provider);$("token").value=typeof saved.token==="string"?saved.token:"";vaultStatus("✓ Saved connections restored from this device.");
+  }else{restoreProvider("gemini");vaultStatus(remember?"Enter your keys once; they will save here automatically.":"Remember is off. Keys will not be saved.");}
+ }catch{restoreProvider("gemini");vaultStatus("Saved connections could not be opened. You can enter and save them again.",true)}
+ finally{vaultLoading=false;for(const id of ["provider","model","endpoint","key","token","remember","save-keys","forget-keys"])$(id).disabled=false}
+})();
+for(const id of ["key","model","token"])$(id).addEventListener("input",()=>{saveConnections()});
+$("endpoint").addEventListener("input",()=>{const current=$("endpoint").value.trim();if(current!==lastEndpoint){if($("key").value){$("key").value="";vaultStatus("Endpoint changed; re-enter the key for this endpoint.")}lastEndpoint=current;}saveConnections()});
+$("save-keys").onclick=()=>{if(!$("remember").checked){$("remember").checked=true;}saveConnections()};
+$("remember").onchange=async()=>{const revision=++saveRevision;if($("remember").checked){await saveConnections();return}rememberFlag(false);try{await StudioVault.clear();if(revision===saveRevision)vaultStatus("Remember off. Saved keys removed; current tab still works.")}catch{if(revision===saveRevision)vaultStatus("Could not remove saved keys. Clear this site's browser data.",true)}};
+$("forget-keys").onclick=async()=>{const revision=++saveRevision;profiles=Object.create(null);$("key").value="";$("token").value="";restoreProvider(activeProvider);try{await StudioVault.clear();if(revision===saveRevision)vaultStatus("✓ All saved credentials removed.")}catch{if(revision===saveRevision)vaultStatus("Could not remove saved keys. Clear this site's browser data.",true)}};
+
 $("provider").addEventListener("change",providerSet);
 document.querySelectorAll(".toggle").forEach(b=>b.onclick=()=>{const x=$(b.dataset.for);x.type=x.type==="password"?"text":"password";b.textContent=x.type==="password"?"Show":"Hide"});
 function cfg(){const p=$("provider").value,key=$("key").value.trim(),model=$("model").value.trim();if(!key)throw Error("AI API key डालें।");if(!model)throw Error("Provider के dashboard से exact model ID डालें।");let url;
@@ -57,7 +86,7 @@ async function doRender(){const p=validate(plan);ghToken();ticket="studio-"+cryp
  const link=WEB+"/actions/runs/"+run.id;linkResult("Open this render job",link);for(let i=0;i<100;i++){const r=await github("/actions/runs/"+run.id);if(r.status==="completed"){if(r.conclusion!=="success")throw Error("Render finished: "+r.conclusion+". Open the linked job to inspect logs.");const ar=await github("/actions/runs/"+run.id+"/artifacts");const result=ar.artifacts?.find(a=>!a.expired&&a.name.startsWith("Studio-Video-"));if(!result){status("Render succeeded. Open job for artifacts.",100);return}status("Video ready! Download the ZIP from Artifacts (MP4 + plan + QA).",100);$("result").replaceChildren(safeLink("Download video ZIP",link+"/artifacts/"+result.id),safeLink("Open render report",link));return}status("GitHub: "+r.status+" · Rendering 720p / 30 FPS + synced SFX…",r.status==="in_progress"?72:50);await sleep(7000)}
  status("Render still running. Open linked job; it continues even if this tab closes.",75);
 }
-async function controlled(fn){if(busy)return;setBusy(true);try{await catalogReady;await fn()}catch(e){status(errorMsg(e),0,true);$("status").scrollIntoView({behavior:"smooth",block:"nearest"})}finally{setBusy(false)}}
+async function controlled(fn){if(busy)return;setBusy(true);try{await vaultReady;await catalogReady;await fn()}catch(e){status(errorMsg(e),0,true);$("status").scrollIntoView({behavior:"smooth",block:"nearest"})}finally{setBusy(false)}}
 async function generate(render){await controlled(async()=>{cfg();if(render)ghToken();const story=$("story").value.trim();if(mode==="story"&&!story)throw Error("Story mode में कहानी लिखें।");let images=[];if(mode==="reference"){const file=$("reference").files[0];if(!file)throw Error("Reference video चुनें।");status("Sampling video frames on this phone…",9);images=await sampleVideo(file)}
  status("AI planning story, supported actions and scene timing…",15);$("result").replaceChildren();const extra=mode==="reference"?"Analyze these sampled frames for action, pacing and hook. Invent a different original plot using only the catalogue.":mode==="story"?"Adapt the provided story into supported visible actions.":"Invent a fresh original plot with a surprise ending.";
  let raw=await aiCall(cat.guide+"\n"+extra+"\nVariation seed: "+crypto.randomUUID()+"\nUser direction: "+(story||"(none)"),images);let p;try{p=parsePlan(raw)}catch(e){status("Fixing invalid AI scene plan (one retry)…",22);raw=await aiCall(cat.guide+"\nFix the following plan. Error: "+errorMsg(e)+"\nPlan: "+raw.slice(0,10000)+"\nReturn valid JSON only.");p=parsePlan(raw)}
@@ -70,4 +99,4 @@ $("sample-plan").onclick=()=>controlled(async()=>{showPlan(validate(cat.demo));s
 $("apply-plan").onclick=()=>controlled(async()=>{showPlan(parsePlan($("json-plan").value));status("JSON validated. Ready to render.",28)});
 $("download-plan").onclick=()=>{if(!plan){status("Generate or validate a plan first.",0,true);return;}const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:"application/json"}));a.href=u;a.download="Director-Plan.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $("fallback").onclick=()=>controlled(async()=>{status("Requesting V4 automatic render…",30);await github("/actions/workflows/new-video.yml/dispatches","POST",{ref:"main"});status("V4 render requested without AI. Open New Video workflow to find the latest run.",45);linkResult("Open V4 workflow",WEB+"/actions/workflows/new-video.yml")});
-window.addEventListener("pagehide",()=>{$("key").value="";$("token").value="";frames=[]});
+window.addEventListener("pagehide",()=>{frames=[]});
