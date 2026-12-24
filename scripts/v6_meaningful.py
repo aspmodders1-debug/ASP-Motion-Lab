@@ -2,7 +2,7 @@
 Existing CC0 Foley only. Episodic variations change world, companion and palette;
 three individually choreographed stories, not arbitrary stage permutations.
 """
-import argparse, json, math, random, subprocess, tempfile
+import argparse, json, math, random, subprocess, tempfile, os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from v4_assets import WORLDS, tile, tint, blend, cube, creature, gem
@@ -177,6 +177,14 @@ def main():
   if a.foley:
    subprocess.run(['ffmpeg','-v','error','-y','-i',str(a.foley),'-vn','-t',str(DUR),'-af','apad','-ar','48000','-ac','2',str(wav)],check=True)
    m['audio']='User-provided local Foley edit (operator must ensure no music when desired)'
+  elif os.environ.get('USER_SFX_PACK_PATH'):
+   from mix_user_pack import from_private_pack
+   cue_report=Path(temp)/'cues.json'
+   from_private_pack(m,wav,cue_report,Path(temp)/'user-bank',os.environ['USER_SFX_PACK_PATH'])
+   aud=json.loads(cue_report.read_text())
+   m['audio']='User-provided WAV effects + earlier uploaded Minecraft Foley; no music'
+   m['user_sound_cues']=aud['cues']
+   m['user_sound_cue_count']=len(aud['cues'])
   else:mix(m,wav)
   proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r','30','-i','pipe:0','-i',str(wav),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',str(a.output)],stdin=subprocess.PIPE)
   try:

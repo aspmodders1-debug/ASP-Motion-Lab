@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/v4_*.py', 'scripts/v6_*.py', 'scripts/test_v6.py', 'scripts/test_v4.py', '.github/workflows/new-video.yml', 'assets/v4-sfx.zip']
+    paths: ['scripts/v4_*.py', 'scripts/v6_*.py', 'scripts/test_v6.py', 'scripts/mix_user_pack.py', 'scripts/test_v4.py', '.github/workflows/new-video.yml', 'assets/v4-sfx.zip']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,23 @@ jobs:
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
       - name: Test story library coverage and scene rendering
         run: python scripts/test_v6.py
+      - name: Load private user sound bank if configured
+        env:
+          SFX_TOKEN: ${{ secrets.USER_SFX_REPO_TOKEN }}
+        run: |
+          if [ -z "$SFX_TOKEN" ]; then
+            echo "Using bundled Foley until the private sound bank is connected."
+            exit 0
+          fi
+          umask 077
+          mkdir -p "$RUNNER_TEMP/asp-soundbank"
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer $SFX_TOKEN" \
+            -H "Accept: application/vnd.github.raw+json" \
+            "https://api.github.com/repos/aspmodders1-debug/ASP-Motion-SoundBank/contents/private-sfx-pack.zip" \
+            -o "$RUNNER_TEMP/asp-soundbank/private-sfx-pack.zip"
+          python -m zipfile -t "$RUNNER_TEMP/asp-soundbank/private-sfx-pack.zip"
+          echo "USER_SFX_PACK_PATH=$RUNNER_TEMP/asp-soundbank/private-sfx-pack.zip" >> "$GITHUB_ENV"
       - name: Automatically create new story and render
         env:
           SEED: ${{ github.run_id }}
