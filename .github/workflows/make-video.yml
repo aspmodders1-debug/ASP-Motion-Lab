@@ -16,9 +16,6 @@ on:
         type: choice
         options: ['24', '30']
         default: '30'
-  push:
-    branches: [main]
-    paths: ['scripts/render.py', 'scripts/one_more.py', 'assets/**']
 permissions:
   contents: read
 jobs:

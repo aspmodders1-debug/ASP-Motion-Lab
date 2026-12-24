@@ -5,11 +5,13 @@ from PIL import Image, ImageDraw, ImageColor
 import numpy as np
 import one_more as om
 import block_adventure as adventure
+import story_library as library
 from voxel_world import PROFILES, build_world, frame_world
-from render import lerp, smooth, segment, make_audio, rgb, shade, pose
+from render import lerp, smooth, segment, rgb, shade, pose
 W,H,G=360,640,485
 FPS=30
-MODES=('block-adventure','portal','lift','machine','chase')
+LEGACY_MODES=('block-adventure','portal','lift','machine','chase')
+MODES=LEGACY_MODES+library.MECHANICS
 WORLDS=('moon garden','copper ruins','ice cavern','neon workshop','forest shrine','coral station')
 PALETTES=[
  ('#172538','#334c63','#557c84','#83c6ac','#ffba59','#6ce3d3'),
@@ -114,27 +116,29 @@ def build_chase(r):
     ev=[(1,118,G-44),(5.7,202,G),(8,281,G-48),(9.5,245,G-18),(13.7,82,G),(20.4,204,G),(23,255,G-52)]
     if direction<0:ev=[(s,W-x,y) for s,x,y in ev]
     return dict(title=r.choice(['The Uncatchable Spark','Catch It If You Can','Not Again!']),plot='A bouncy spark keeps slipping away. Two friends chase across a spring hurdle and coordinate a final catch, with a seed-selected twist.',A=flip(A),B=flip(B),prop=flip(o),events=ev,hurdle_height=height,ending=ending,direction=direction,sounds=[[s,'pop' if i%2==0 else 'thunk'] for i,(s,x,y) in enumerate(ev)]+[[4.7,'jump'],[12.5,'jump'],[19.7,'jump'],[23,'catch'],[26.5,'chime']])
-def local_audio(plan,dur,speed,seed,path):
-    # Generated melody varies by seed: transposed and shuffled motif, event-specific effects.
-    # Use old synthesizer for synchronized action effects; remix a gentle unique lead.
-    import wave
-    rng=random.Random(seed)
-    sr=44100; n=round(dur*sr)
-    make_audio({'sounds':[[s/speed,k] for s,k in plan['sounds']]},dur,path)
-    with wave.open(str(path),'rb') as f: base=np.frombuffer(f.readframes(f.getnframes()),dtype='<i2').astype(np.float32).reshape(-1,2)/32768
-    lead=np.zeros(n,dtype=np.float32);root=rng.choice([45,47,50,52,55]);pattern=rng.sample([0,3,5,7,10,12],4);beat=rng.choice([.38,.43,.48])
-    for i in range(math.ceil(dur/beat)):
-        st=int(i*beat*sr);m=min(n-st,int(.3*sr))
-        if m<=0:continue
-        x=np.arange(m)/sr;f=440*2**((root+pattern[i%len(pattern)]-69)/12)
-        lead[st:st+m]+=.045*np.sin(2*np.pi*f*x)*np.minimum(x/.01,1)*np.exp(-12*x)
-    y=np.clip(base[:n]+lead[:len(base),None],-.95,.95)
-    with wave.open(str(path),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(sr);f.writeframes((y*32767).astype('<i2').tobytes())
-def render(seed,mode,output,manifest,preview=None,episode=1):
+def mix_existing_sfx(video,cues,duration):
+    bank=Path(__file__).resolve().parents[1]/'assets'/'sfx'
+    events=[(float(c['time']), bank/(c['effect']+'.wav')) for c in cues if (bank/(c['effect']+'.wav')).is_file()]
+    if not events:return False
+    # Mix only existing WAV samples from the licensed/provided bank.
+    output=video.with_name(video.stem+'.sfx.mp4')
+    cmd=['ffmpeg','-y','-v','error','-i',str(video)]
+    for _,path in events:cmd.extend(['-i',str(path)])
+    filters=[]
+    for index,(time,_) in enumerate(events,1):
+        delay=max(0,round(time*1000))
+        filters.append(f'[{index}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.5,adelay={delay}|{delay}[s{index}]')
+    filters.append(''.join(f'[s{i}]' for i in range(1,len(events)+1))+f'amix=inputs={len(events)}:normalize=0,alimiter=limit=0.9,apad,atrim=duration={duration}[mix]')
+    cmd += ['-filter_complex',';'.join(filters),'-map','0:v:0','-map','[mix]','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart',str(output)]
+    subprocess.run(cmd,check=True);output.replace(video);return True
+def render(seed,mode,output,manifest,preview=None,episode=1,stream="manual"):
     r=random.Random(seed);om.USE_IK=True;profile=(episode-1)%len(PROFILES);world=PROFILES[profile][0];palette=PALETTES[(episode-1)%len(PALETTES)];role=r.choice([False,True]);speed=r.uniform(.83,.91)
     world,worldbg,worldfg=build_world(seed,profile);base=frame_world(worldbg,worldfg);c1,c2=palette[4:6];head1,head2=('diamond','round') if role else ('round','diamond')
     length=28
-    if mode=='block-adventure':
+    if mode is None or mode in library.MECHANICS:
+        plan,getframe=library.mk(seed,episode,stream,c1,c2,forced=mode)
+        mode=plan['story_type'];world=plan['environment'];length=library.LENGTH;speed=r.uniform(.84,1.0)
+    elif mode=='block-adventure':
         plan,getframe=adventure.make(seed,profile,c1,c2);length=adventure.LENGTH;speed=r.uniform(.91,1.03);head1,head2='diamond','round'
     elif mode=='machine':
         # approved machine story has a new encounter setting, different palette and burst count.
@@ -191,20 +195,20 @@ def render(seed,mode,output,manifest,preview=None,episode=1):
     if preview:frames=min(frames,max(1,int(preview*FPS)))
     duration=frames/FPS
     output.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        wav=Path(tmp)/'audio.wav';local_audio(plan,duration,speed,seed,wav)
-        cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','360x640','-r',str(FPS),'-i','pipe:0','-i',str(wav),'-vf','scale=720:1280:flags=neighbor','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','144k','-shortest','-movflags','+faststart',str(output)]
-        proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-        try:
-            for i in range(frames):proc.stdin.write(getframe(min(length-.001,i/FPS*speed)).tobytes())
-            proc.stdin.close()
-            if proc.wait()!=0:raise RuntimeError('render failed')
-        except BaseException:proc.kill();proc.wait();raise
+    # No generated soundtrack. Keep timing cues for an authorized SFX bank.
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','360x640','-r',str(FPS),'-i','pipe:0','-vf','scale=720:1280:flags=neighbor','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-an','-movflags','+faststart',str(output)]
+    proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+    try:
+        for i in range(frames):proc.stdin.write(getframe(min(length-.001,i/FPS*speed)).tobytes())
+        proc.stdin.close()
+        if proc.wait()!=0:raise RuntimeError('render failed')
+    except BaseException:proc.kill();proc.wait();raise
     data={k:v for k,v in plan.items() if k not in ('A','B','prop','events','sounds','lift')}
-    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='original synthesized score and synchronized action cues',generator='seeded procedural story grammar v2, original textured voxel-inspired worlds')
+    data.update(seed=seed,episode=episode,story_type=mode,environment=world,palette=palette,cast=[head1,head2],fps=FPS,width=720,height=1280,frames=frames,duration_seconds=duration,dialogue=False,audio='silent; SFX cue sheet included',sound_cues=[{'time':round(t/speed,3),'effect':kind} for t,kind in plan['sounds'] if t/speed<duration],generator='V3 deterministic mechanical story library and original voxel worlds',stream=stream)
+    if mix_existing_sfx(output,data['sound_cues'],duration):data['audio']='authorized existing SFX samples; no generated music'
     manifest.write_text(json.dumps(data,indent=2))
     print(json.dumps(data,indent=2))
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--episode',type=int,default=1);p.add_argument('--mode',choices=MODES);p.add_argument('--output',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--preview',type=float);a=p.parse_args()
-    render(a.seed,a.mode or MODES[(a.episode-1)%len(MODES)],a.output,a.manifest,a.preview,a.episode)
+    p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--episode',type=int,default=1);p.add_argument('--mode',choices=MODES);p.add_argument('--output',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--preview',type=float);p.add_argument('--stream',choices=['manual','daily'],default='manual');a=p.parse_args()
+    render(a.seed,a.mode,a.output,a.manifest,a.preview,a.episode,a.stream)
 if __name__=='__main__':main()

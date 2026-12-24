@@ -5,9 +5,6 @@ on:
     # 01:10 UTC = 06:40 India time. GitHub may delay scheduled starts.
     - cron: '10 1 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/daily-videos.yml']
 permissions:
   contents: read
 concurrency:
@@ -41,20 +38,19 @@ jobs:
           # Sequential episode index per batch -> different archetype and world for all 3.
           EPISODE=$((100000 + (RUN_NUMBER - 1) * 3 + SLOT))
           SEED=$((RUN_ID * 10 + SLOT))
-          python scripts/auto_video.py --seed "$SEED" --episode "$EPISODE" --output "output/Video-$SLOT.mp4" --manifest output/Story.json
+          python scripts/auto_video.py --seed "$SEED" --episode "$EPISODE" --stream daily --output "output/Video-$SLOT.mp4" --manifest output/Story.json
           ffprobe -v error -show_streams -show_format -of json "output/Video-$SLOT.mp4" > output/QA.json
           ffmpeg -v error -i "output/Video-$SLOT.mp4" -f null -
-      - name: Ensure duration, dimensions, frames and audio
+      - name: Ensure duration, dimensions and frames
         run: |
           python - <<'PY'
           import json
           m=json.load(open('output/Story.json'));q=json.load(open('output/QA.json'))
           v=next(x for x in q['streams'] if x['codec_type']=='video')
-          a=next(x for x in q['streams'] if x['codec_type']=='audio')
           assert (v['width'],v['height'],v['avg_frame_rate'])==(720,1280,'30/1')
           assert int(v['nb_frames'])==m['frames']
           assert abs(float(q['format']['duration'])-m['duration_seconds'])<.2
-          assert 30<=m['duration_seconds']<=50 and a['codec_name']=='aac'
+          assert 30<=m['duration_seconds']<=50
           PY
       - uses: actions/upload-artifact@v4
         with:

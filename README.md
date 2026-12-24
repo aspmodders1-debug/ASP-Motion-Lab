@@ -1,8 +1,8 @@
 # ASP Motion Lab
-Original API-free 2D/2.5D stick-figure animation engine, made for short vertical stories. Current starter draws original procedural tile environments, rig poses, tracked props, camera movement, particles and synthesized sound. It is a starter, not an autonomous prompt-to-video generator. It does not contain external footage or credentials.
+Original API-free 2D/2.5D stick-figure animation engine, made for short vertical stories. The current automatic renderer draws original procedural tile environments, rig poses, tracked props, camera movement and particles. It is a starter, not an autonomous prompt-to-video generator. It does not contain external footage or credentials.
 
 ## Mobile workflow
-Give Himi your story/prompt, which can be translated to a timed JSON plan and original motion code. Commit the JSON (under assets/) or new renderer work and use Actions → Make Video → Run workflow with your JSON path. Download the artifact after it succeeds. The workflow also tests/renders the default original story when the main engine is updated. Public repository contents and public job logs/artifacts are visible; do not put private stories, secrets or copyrighted files here.
+Give Himi your story/prompt, which can be translated to a timed JSON plan and original motion code. Commit the JSON (under assets/) or new renderer work and use Actions → Make Video → Run workflow with your JSON path. Download the artifact after it succeeds. The legacy workflow is manual; automatic episodes use New Video and Daily 3 Videos. Public repository contents and public job logs/artifacts are visible; do not put private stories, secrets or copyrighted files here.
 
 ## Local render
 Python 3, Pillow, NumPy, FFmpeg and FFprobe. Install only dependencies, no external AI service.
@@ -17,9 +17,30 @@ See SKILL.md and references/ for plan schema and quality checklist. This starter
 The Make Video workflow now defaults to this 28-second original comedy. Select keyframe for a custom JSON story. Local: `python scripts/one_more.py --output output/one-more.mp4 --fps 30`.
 
 ## Automatic New Video (no prompt)
-Open Actions > New Video > Run workflow. No inputs, API key or Claude are needed. Each run cycles through four distinct story archetypes (portal, lift, machine, chase) and six different procedural worlds, with seeded story branches, cast, prop trajectories, timing, audio variation and titles. A seed reproduces a particular generated episode. The workflow encodes 720x1280 at 30 FPS with synthesized sound effects and an original procedural music bed. Download the artifact's MP4 and Story.json. It is a procedural system, not unlimited open-ended AI; patterns may recur over time and subjective entertainment requires review. No automatic posting.
+Open Actions > New Video > Run workflow. No inputs, API key or Claude are needed. The V3 automatic library is described below. Older V1/V2 stories remain selectable by explicit mode. A seed reproduces a particular generated episode. The workflow encodes 720x1280 at 30 FPS. See V3 sound bank instructions below. Download the artifact's MP4 and Story.json. It is a procedural system, not unlimited open-ended AI; patterns may recur over time and subjective entertainment requires review. No automatic posting.
 
 ## V2: original block worlds and daily 3-video production
 The generator now uses 15 procedural voxel-inspired worlds (original block textures, foliage, terrain and structures), a fifth continuous side-scrolling adventure story family with moving camera and bridge/spring obstacle, 30–50-second output validation, and an optional foot-plant rig. No commercial Minecraft assets or AI keys. The current library still uses a finite number of authored mechanics and seeded story variants, rather than infinite distinct fully authored plots.
 
 **Daily 3 Videos**: automatically starts each day at 06:40 India time (01:10 UTC; actual starts can be delayed by GitHub). Three parallel jobs select different story families, different world indices and unique deterministic seeds. Each artifact contains a video, story manifest and validated technical report. No automatic social publishing. Runs can also be started manually from Actions > Daily 3 Videos > Run workflow. New Video still makes one video on demand.
+
+## V3: 10 new mechanical story families
+Automatic production now selects from magnet, conveyor, crane, balloon, water,
+mirror, bridge, plant, gate and boulder stories. Each has five complication
+states and five visual payoff sequences. This is **50 mechanic/complication
+combinations**, **250 mechanic/complication/payoff combinations**, and
+**3,750 combinations when the 15 world profiles are included**; these are not
+250 independently authored plots. Prior V2 families remain available via
+explicit `--mode`. The default selection is deterministic: each consecutive
+250 daily episodes covers 250 combinations, and a full 3,750-episode cycle
+covers the full combination grid once. Manual and daily streams are separately
+sequenced; avoid claiming global uniqueness across both streams. Seeds change
+visual details, but recognizable patterns will recur. Tests sample every
+combination and verify the sequence. Quality still requires human viewing.
+
+The daily workflow runs at 06:40 IST, 3 parallel videos, no AI APIs, with
+30–50 second portrait MP4 output at 30 FPS. The update does not trigger an
+extra daily batch on push. New Video still supports one-click manual renders.
+V3 ships without newly generated music/sounds; it provides scene-timed SFX cues
+in Story.json and mixes reusable authorized WAV effects if supplied in
+`assets/sfx/`. Without those recordings the video is silent.
