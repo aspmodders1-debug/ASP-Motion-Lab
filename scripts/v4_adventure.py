@@ -234,7 +234,7 @@ def frame_stage(seed,kind,profile,twist,creature_id,stage_i,final,ending,colors)
   if mirror:im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
   return im
  return draw,cues
-def make(seed,episode,stream='daily'):
+def make(seed,episode,stream='daily',custom_plan=None):
  m,j,k,p=selection(episode,stream); title,goal,sequence=FAMILIES[m];r=random.Random(seed)
  # one of five twist stages inserted before resolution, plus genuinely different final action.
  stages=list(sequence[:4])+[TWIST_STAGES[j],sequence[4]]
@@ -245,6 +245,12 @@ def make(seed,episode,stream='daily'):
  colors=[((252,182,76),(80,210,204)),((244,137,101),(114,191,226)),((229,198,97),(144,178,237)),((240,151,193),(117,215,172))]
  c1,c2=colors[(m+k)%len(colors)];creature_id=(m+j+k)%10
  durations=[r.uniform(5.5,6.1) for _ in range(len(stages)-1)]+[r.uniform(5.6,6.2)]
+ if custom_plan:
+  title=custom_plan['title'];goal=custom_plan['plot'];j=custom_plan['twist'];k=custom_plan['ending']
+  stages=[s['action'] for s in custom_plan['scenes']]
+  world_indices=[s['world'] for s in custom_plan['scenes']]
+  p=world_indices[0];creature_id=custom_plan['creature'];c1,c2=colors[custom_plan['palette']]
+  durations=[s['seconds'] for s in custom_plan['scenes']]
  frames_per=[round(d*FPS) for d in durations];frames=sum(frames_per);dur=frames/FPS
  scenes=[];cues=[];timing=[];st=0
  for i,mechanic in enumerate(stages):
@@ -260,7 +266,7 @@ def make(seed,episode,stream='daily'):
  def render_frame(i):
   ix=next(k for k,(_,ss,n) in enumerate(scenes) if ss<=i<ss+n)
   f,ss,n=scenes[ix]; t=(i-ss)/n*6;im=f(t);d=ImageDraw.Draw(im)
-  base_x=206; y=55
+  base_x=(W-len(stages)*44)//2; y=55
   d.rounded_rectangle((base_x-16,y-12,base_x+len(stages)*44+4,y+31),radius=16,fill='#233440',outline='#aabdb6',width=2)
   for a in range(len(stages)):
    x=base_x+a*44; c='#7cc9bc' if a<ix else '#f3c278' if a==ix else '#506670'
@@ -273,10 +279,16 @@ def make(seed,episode,stream='daily'):
     else:gem(d,x+15,y+10,7,(249,229,165))
   return im
  plan={'title':title,'plot':goal+' Twist: '+TWISTS[j]+'. Ending: '+ENDINGS[k]+'.','story_type':'chamber-adventure' if m in (4,7,8) else 'multi-world-speedrun','story_id':f'{m+1:02}-{j+1}-{k+1}','combination_id':f'{m+1:02}-{j+1}-{k+1}-{p+1:02}','family':title,'twist':TWISTS[j],'ending':ENDINGS[k],'stages':stages,'worlds':[WORLDS[x][0] for x in world_indices],'environment':WORLDS[p][0],'seed':seed,'episode':episode,'stream':stream,'fps':FPS,'width':W,'height':H,'frames':frames,'duration_seconds':dur,'dialogue':False,'audio':'CC0 Foley and short expressive reaction recordings; no music','scene_timing':timing,'sound_cues':sorted(cues,key=lambda x:x['time']),'version':'4.0'}
+ if custom_plan:
+  plan.update({"version":"5.0","title":title,"plot":goal,"story_type":"directed-scene-plan","story_id":"custom","combination_id":"custom","family":"AI or manual director","director_plan":custom_plan})
  return plan,render_frame
 def main():
- p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--episode',type=int,required=True);p.add_argument('--stream',default='daily',choices=['daily','manual']);p.add_argument('--output',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--preview',type=float);a=p.parse_args()
- plan,frame=make(a.seed,a.episode,a.stream);n=plan['frames']
+ p=argparse.ArgumentParser();p.add_argument('--seed',type=int,required=True);p.add_argument('--episode',type=int,required=True);p.add_argument('--stream',default='daily',choices=['daily','manual']);p.add_argument('--output',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--preview',type=float);p.add_argument('--plan',type=Path);a=p.parse_args()
+ custom=None
+ if a.plan:
+  from v5_plan import load
+  custom=load(a.plan)
+ plan,frame=make(a.seed,a.episode,a.stream,custom);n=plan['frames']
  if a.preview:n=min(n,round(a.preview*FPS));plan['frames']=n;plan['duration_seconds']=n/FPS
  a.output.parent.mkdir(parents=True,exist_ok=True)
  from v4_foley import mix

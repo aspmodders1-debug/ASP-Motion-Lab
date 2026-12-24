@@ -1,0 +1,67 @@
+name: Studio Render
+run-name: Studio • ${{ inputs.ticket || 'smoke-test' }}
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        description: Studio job identifier
+        required: true
+        type: string
+      plan:
+        description: Validated JSON scene plan (public workflow; no secrets)
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/workflows/studio-render.yml','scripts/v5_*.py','scripts/test_v5.py','examples/v5-demo.json']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install renderer
+        run: |
+          python -m pip install -r requirements.txt
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Validate plan engine
+        run: python scripts/test_v5.py
+      - name: Render data-only plan
+        env:
+          PLAN_JSON: ${{ inputs.plan }}
+          SEED: ${{ github.run_id }}
+          EPISODE: ${{ github.run_number }}
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import os,sys,json
+          sys.path.insert(0,'scripts')
+          from v5_plan import validate
+          raw=os.environ.get('PLAN_JSON','')
+          if len(raw)>16000: raise ValueError('Plan too large')
+          plan=validate(json.loads(raw) if raw else json.load(open('examples/v5-demo.json')))
+          with open('output/Director-Plan.json','w') as f: json.dump(plan,f)
+          PY
+          python scripts/v4_adventure.py --seed "$SEED" --episode "$EPISODE" --stream manual --plan output/Director-Plan.json --output output/Studio-Video.mp4 --manifest output/Story.json
+          ffprobe -v error -show_streams -show_format -of json output/Studio-Video.mp4 > output/QA.json
+          ffmpeg -v error -i output/Studio-Video.mp4 -f null -
+          python - <<'PY'
+          import json
+          q=json.load(open('output/QA.json'));m=json.load(open('output/Story.json'))
+          v=next(x for x in q['streams'] if x['codec_type']=='video')
+          assert (v['width'],v['height'],v['avg_frame_rate'])==(720,1280,'30/1')
+          assert any(x['codec_type']=='audio' and x['codec_name']=='aac' for x in q['streams'])
+          assert int(v['nb_frames'])==m['frames']
+          assert 30 <= m['duration_seconds'] <= 50
+          assert abs(float(q['format']['duration'])-m['duration_seconds'])<.2
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Studio-Video-${{ github.run_number }}
+          path: output/
+          retention-days: 7

@@ -72,3 +72,13 @@ environment ambience and occasional expressive voice reactions, with no
 background music and no AI API. See assets/V4-SFX-LICENSE.md and the archive
 provenance. V3 remains available locally as an older renderer. Visual quality
 and viewer retention still require review.
+
+## V5 Studio — optional AI director
+The browser Studio lives in `studio/` (buildless HTML/CSS/JS; also hosted privately for the owner). It calls Gemini native or an OpenAI-compatible HTTPS chat-completions endpoint using the owner's key only in tab memory. Some providers block browser CORS or restrict free/vision models; use manual JSON import or V4 fallback if that happens. Reference mode samples up to 18 timestamped visual frames from a local reference file, not audio, and sends those frames to the selected AI. Keys/reference files are never uploaded to this public repo; generated scene plans and renders **are public workflow data**, so don't use confidential stories. No model-generated Python, code execution, or arbitrary URLs are accepted by the renderer.
+
+Use modes Auto, Story, Reference, then Plan & Render: the AI returns a constrained data-only scene plan for the existing original mechanics, worlds and characters. This is not general text-to-video; unsupported choreography is adapted to the supported library. The 720×1280 30fps render includes the existing recorded Foley and character reactions, never music. A repository-scoped fine-grained GitHub PAT with **Actions read/write + Metadata read** triggers Studio Render and reads artifact status. Store no keys in the source. A plan can also be submitted through the Studio Render workflow manually.
+
+### Optional daily AI while Studio is closed
+Set Actions repository secret `DIRECTOR_API_KEY` (not a public variable). Repository variables `DIRECTOR_PROVIDER` (gemini default, or openai-compatible), `DIRECTOR_MODEL` (Gemini default gemini-3.5-flash-lite), and for compatible providers `DIRECTOR_ENDPOINT` (full HTTPS chat-completions URL). Select an actual free-tier model in your provider dashboard; no billing changes are made. Each daily slot attempts one validated AI plan. No key, invalid response, quota or service error falls back to built-in V4. AI-created stories may still resemble one another; the V4 fallback preserves the existing distinct daily schedule.
+
+Tests: `python scripts/test_v5.py`; local: `python scripts/v4_adventure.py --seed 42 --episode 1 --stream manual --plan examples/v5-demo.json --output sample.mp4 --manifest sample.json`.
