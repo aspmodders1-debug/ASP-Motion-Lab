@@ -5,7 +5,7 @@ three individually choreographed stories, not arbitrary stage permutations.
 import argparse, json, math, random, subprocess, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from v4_assets import WORLDS, tile, tint, blend, cube, chest, creature, gem
+from v4_assets import WORLDS, tile, tint, blend, cube, creature, gem
 from v4_rig import actor, xy
 from render import segment, smooth, lerp
 from v4_foley import mix
@@ -28,41 +28,49 @@ def track(points):return [(t,x,G+y,s,f) for t,x,y,s,f in points]
 def font(size):
  try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',size)
  except OSError:return ImageFont.load_default()
-def draw_world(seed,profile):
- name,sky,far,earth,top,kind=WORLDS[profile];rng=random.Random(seed)
- im=Image.new('RGB',(WW,H));d=ImageDraw.Draw(im)
- for y in range(H):d.line((0,y,WW,y),fill=blend(sky,far,min(.66,y/H)))
- if kind not in ('chamber','moon'):
-  d.ellipse((1200,135,1325,260),fill=blend(sky,(255,218,141),.78))
+from v6_voxel_detail import draw_world
+def chest(d,x,y,opened,scale=1):
+ w=round(72*scale);h=round(46*scale);dep=round(17*scale);l=x-w//2;r=x+w//2;top=y-h
+ d.polygon([(r,top),(r+dep,top-dep//2),(r+dep,y-dep//2),(r,y)],fill='#62412e',outline='#382b24',width=2)
+ d.rectangle((l,top,r,y),fill='#a36939',outline='#392d26',width=3)
+ for j in range(4):
+  yy=top+5+j*max(5,h//5)
+  d.line((l+4,yy,r-3,yy),fill='#7c4e2f',width=2)
+  d.line((l+5,yy+2,r-4,yy+2),fill='#c48e4d',width=2)
+ for xx in (l+2,r-9):
+  d.rectangle((xx,top+1,xx+7,y-2),fill='#614b37',outline='#3d332a',width=1)
+  for yy in (top+6,y-7):d.rectangle((xx+2,yy,xx+4,yy+2),fill='#debc7c')
+ if opened:
+  d.polygon([(l,top),(l+dep,top-dep//2),(r+dep,top-dep//2),(r,top)],fill='#252b2a',outline='#64412e',width=2)
+  d.polygon([(l,top),(l+dep,top-dep//2-23),(r+dep,top-dep//2-23),(r,top)],fill='#996c42',outline='#3d3028',width=3)
+  d.line((l+dep,top-dep//2-23,r+dep,top-dep//2-23),fill='#edc18a',width=3)
  else:
-  for y in range(110,680,44):
-   for x in range(12,WW,62):
-    if rng.random()<.15:d.rectangle((x,y,x+5,y+5),fill=tint(far,1.65))
- for i in range(3):
-  c=blend(far,earth,i*.17);baseline=600+i*70
-  for x in range(0,WW,44):
-   y=baseline-rng.randrange(65,200)-int(30*math.sin(x/180+i))
-   d.rectangle((x,y,x+44,G),fill=c);d.line((x,y,x+44,y),fill=tint(c,1.12),width=3)
- for x in range(80,WW,365):
-  for y in range(G-260,G,26):im.paste(tile(tint(earth,.85),x%16,'wood' if kind not in ('moon','chamber') else 'stone',26),(x,y))
-  for xx in range(x-60,x+102,26):
-   for yy in range(G-315,G-235,26):
-    im.paste(tile(tint(top,.8+rng.random()*.22),rng.randrange(16),'stone',26),(xx,yy))
- for y in range(G,H,40):
-  for x in range(0,WW,40):im.paste(tile(earth if y<G+100 else tint(earth,.77),rng.randrange(16),'stone',40),(x,y))
- d.rectangle((0,G-4,WW,G+5),fill=top);d.line((0,G+9,WW,G+9),fill=tint(top,.58),width=4)
- for x in range(15,WW,47):
-  if rng.random()<.68:d.line((x,G-5,x-8,G-rng.randint(12,25)),fill=top,width=5)
- return im
+  d.polygon([(l,top),(l+dep,top-dep//2),(r+dep,top-dep//2),(r,top)],fill='#bc874e',outline='#473426',width=2)
+  d.line((l+6,top-1,l+dep+6,top-dep//2),fill='#dfac66',width=2)
+  d.line((r-9,top-1,r+dep-9,top-dep//2),fill='#6d4a32',width=3)
+ d.rectangle((x-8,top-2,x+8,top+13),fill='#d0b584',outline='#705b43',width=2)
+ d.rectangle((x-2,top+3,x+2,top+7),fill='#594a3b')
 def lever(d,x,y,on):
- d.rounded_rectangle((x-20,y-40,x+20,y),radius=5,fill='#4c6168',outline='#c8c9a8',width=2)
- d.line((x,y-30,x+(-13 if on else 13),y-62),fill='#e4cc9d',width=8)
- d.ellipse((x+(-20 if on else 6),y-70,x+(-6 if on else 20),y-54),fill='#86d3a2' if on else '#e7866f')
+ d.polygon([(x-20,y-39),(x-8,y-48),(x+31,y-48),(x+20,y-39)],fill='#9caa9d',outline='#47605d',width=2)
+ d.rectangle((x-20,y-39,x+20,y),fill='#586c70',outline='#b1bbad',width=2)
+ d.polygon([(x+20,y-39),(x+31,y-48),(x+31,y-9),(x+20,y)],fill='#3a5057',outline='#4e6667',width=2)
+ for i in range(4):
+  yy=y-31+i*8;d.line((x-16,yy,x+12,yy),fill='#506267',width=1)
+ d.line((x,y-30,x+(-13 if on else 13),y-62),fill='#cdb586',width=8)
+ d.ellipse((x+(-20 if on else 6),y-70,x+(-6 if on else 20),y-54),fill='#86d3a2' if on else '#e7866f',outline='#324d4b',width=2)
 def gate(d,x,open):
- d.rectangle((x-52,G-160,x+52,G),fill='#2e4648',outline='#b4c6bc',width=4)
+ # solid stone/metal housing stays grounded, the bars physically lift.
+ d.rectangle((x-52,G-160,x+52,G),fill='#294246',outline='#93a5a1',width=3)
+ for xx in (x-58,x+46):
+  d.rectangle((xx,G-177,xx+13,G),fill='#6b8583',outline='#344e53',width=2)
+  d.polygon([(xx,G-177),(xx+10,G-184),(xx+23,G-184),(xx+13,G-177)],fill='#a6b6ab')
+  for yy in range(G-170,G,23):d.line((xx+2,yy,xx+10,yy),fill='#9cb0a2',width=1)
+ d.rectangle((x-59,G-178,x+59,G-160),fill='#819a92',outline='#3a5558',width=2)
  for j in range(6):
-  y=-150*open
-  d.rectangle((x-48+j*18,G-147+y,x-41+j*18,G+y),fill='#789995',outline='#b8cbbc',width=2)
+  y=-150*open;xx=x-48+j*18
+  d.rectangle((xx,G-147+y,xx+7,G+y),fill='#829e9a',outline='#bed0c5',width=1)
+  d.polygon([(xx+7,G-147+y),(xx+11,G-150+y),(xx+11,G-3+y),(xx+7,G+y)],fill='#49676b')
+  for yy in range(round(y+G-138),round(y+G),23):d.line((xx+2,yy,xx+5,yy),fill='#607d7c',width=1)
 def plate(d,x,on):
  d.rectangle((x-45,G-15,x+45,G+2),fill='#586970',outline='#b1bcb1',width=3)
  d.rectangle((x-39,G-14 if on else G-23,x+39,G-7 if on else G-15),fill='#82d59b' if on else '#dd9373')
@@ -88,8 +96,13 @@ def make(seed,episode,stream):
   cam=[(0,225,740,1.7),(3,380,740,1.34),(8,380,740,1.34),(15,390,740,1.38),(20,300,740,1.42),(24,400,735,1.34),(28,560,740,1.46),(32,680,740,1.82),(38,680,740,1.82)]
   events=[(2,'gasp_amber',-17),(5.4,'tap',-11),(6,'metal',-13),(9,'hmm_amber',-15),(16.7,'tap',-12),(18,'metal',-12),(22.5,'tap',-10),(23,'tap',-10),(23.2,'gate',-9),(24.2,'yay_teal',-15),(31.2,'latch',-10),(32,'catch',-12),(34,'catch',-12),(35,'yay_amber',-15)]
  base=draw_world(seed,profile)
+ rng=random.Random(seed+72);floaters=[(rng.randrange(WW),rng.randrange(G-340,G-80),rng.random()*6,rng.choice((2,3,4))) for _ in range(24)]
  def frame(i):
   t=i/FPS;im=base.copy();d=ImageDraw.Draw(im)
+  # restrained pixel particles in the background for living atmosphere
+  for px,py,ph,sz in floaters:
+   xx=(px+t*4+12*math.sin(t*.5+ph))%WW;yy=py+8*math.sin(t*.8+ph)
+   if math.sin(t*1.1+ph)>.25:d.rectangle((xx,yy,xx+sz,yy+sz),fill=blend(WORLDS[profile][1],(246,235,165),.52))
   if k==0:
    gate(d,385,unit(t,6.6,7.6));lever(d,305,G-10,t>=6.6)
    d.line((692,G-33,770,G-33,770,G-202,840,G-202),fill='#8bbfac' if t>=22.7 else '#5b716b',width=5)
@@ -124,6 +137,8 @@ def make(seed,episode,stream):
    gate(d,560,unit(t,23,24));chest(d,758,G,t>=31.2,1.2)
    if 31.2<t<34:gem(d,758,G-68,15)
   ax,ay=xy(a,t);bx,by=xy(b,t)
+  for xx,yy in [(ax,ay),(bx,by)]:
+   d.ellipse((xx-26,yy-4,xx+26,yy+5),fill=(53,64,50))
   hand=actor(d,a,t,0,c1,(204,101,61),'amber')
   handb=actor(d,b,t,0,c2,(117,151,213),'teal')
   if k==1:
@@ -152,7 +167,7 @@ def make(seed,episode,stream):
    for ii in range(n):
     cues.append({'time':p[0]+(q[0]-p[0])*(ii+.2)/n,'name':'stone'+str(j%4),'gain':-20 if p[3]=='run' else -23,'pan':-.2 if tr is a else .2});j+=1
  ambience='room' if WORLDS[profile][5] in ('chamber','moon') else 'wind'
- manifest={'version':'6.0','title':title,'lesson':moral,'plot':plot,'cause_and_effect':cause,'template':k,'world':WORLDS[profile][0],'seed':seed,'episode':episode,'stream':stream,'frames':FPS*DUR,'duration_seconds':DUR,'width':W,'height':H,'fps':FPS,'dialogue':False,'audio':'Previously recorded CC0 Foley only; no music or synthesized effects','scene_timing':[{'start':t,'end':min(t+3,DUR),'ambience':ambience} for t in range(0,DUR,3)],'sound_cues':sorted(cues,key=lambda x:x['time'])}
+ manifest={'version':'6.1','visuals':'Original textured voxel perspective, layered scenery, cast/contact shadows','title':title,'lesson':moral,'plot':plot,'cause_and_effect':cause,'template':k,'world':WORLDS[profile][0],'seed':seed,'episode':episode,'stream':stream,'frames':FPS*DUR,'duration_seconds':DUR,'width':W,'height':H,'fps':FPS,'dialogue':False,'audio':'Previously recorded CC0 Foley only; no music or synthesized effects','scene_timing':[{'start':t,'end':min(t+3,DUR),'ambience':ambience} for t in range(0,DUR,3)],'sound_cues':sorted(cues,key=lambda x:x['time'])}
  return manifest,frame
 def main():
  p=argparse.ArgumentParser();p.add_argument('--seed',required=True,type=int);p.add_argument('--episode',required=True,type=int);p.add_argument('--stream',default='daily',choices=('daily','manual'));p.add_argument('--output',required=True,type=Path);p.add_argument('--manifest',required=True,type=Path);p.add_argument('--foley',type=Path,help='Optional locally edited, rights-cleared full-length Foley audio instead of bundled sounds.');a=p.parse_args()
