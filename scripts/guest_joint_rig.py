@@ -472,7 +472,7 @@ def ability_fx(p,name,h,head,t,amount=1):
    off=i*10;q.curve([(4+off,-10-i*3),((15+off,-9),(15+off,9),(4+off,10+i*3))],'#ffe29a' if name=='chhota_bheem' else '#ffa774',w=2.4,close=False)
  # Shinchan's kick and SpongeBob's red karate glove are solely physical silhouettes.
 
-def draw_guest(im,name,x,y,face,p0,p1,u,t,height=116,ability=False):
+def draw_guest(im,name,x,y,face,p0,p1,u,t,height=116,ability=False,hand_target=None,far_hand_target=None,foot_targets=None):
  """Draw a character and return world-space head/hand/feet anchors.
  p0,p1 : poses, u : continuous transition [0,1], t : animation time seconds.
  height : nominal standing height (consistent scale across poses).
@@ -498,6 +498,48 @@ def draw_guest(im,name,x,y,face,p0,p1,u,t,height=116,ability=False):
   j=add(r,vec(d.leglen*.53,aa));f=add(j,vec(d.leglen*.47,bb));legs.append((r,j,f))
  for r,aa,bb in ((shoulders[0],b0,b1),(shoulders[1],a0,a1)):
   j=add(r,vec(d.arm*.49,aa));h=add(j,vec(d.arm*.51,bb));arms.append((r,j,h))
+ # Convert requested world-space prop contacts into the actual local arm
+ # geometry. Use fixed arm lengths; report reachable contact via anchors.
+ extra={'sonic':10,'pikachu':26,'goku':18,'naruto':18,'tom':8,'oggy':7}
+ nominal=(d.torso+d.leglen+d.headh+extra.get(name,0)+6) if d.style!='sponge' else (d.torso+d.leglen+8)
+ scale=height/nominal
+ support=max(legs[0][2][1],legs[1][2][1])+5
+ q=ease(u);air=lerp(float(p0 in ('JUMP','CLIMB','FALL','SPIN')),float(p1 in ('JUMP','CLIMB','FALL','SPIN')),q)
+ floor=lerp(support,149+d.leglen+5,air)
+ locked_floor=floor if foot_targets is not None else None
+ if foot_targets is not None:
+  # Both ankle contacts are supplied in world coordinates by scene choreography.
+  # Preserve the same fixed floor reference when rendering, otherwise anchoring
+  # would move the target as the opposite leg swings.
+  desireds=[(hip[0]+(tar[0]-x)/scale*(1 if face>=0 else -1),floor+(tar[1]-y)/scale) for tar in foot_targets]
+  # Lower the pelvis only enough to make the planted stride reachable.
+  lower=0.
+  for idx,dst in enumerate(desireds):
+   joint=hips[idx];dx,dy=sub(dst,joint)
+   maxdy=math.sqrt(max(0,(d.leglen-.2)**2-min(abs(dx),d.leglen-.21)**2))
+   lower=max(lower,dy-maxdy)
+  lower=min(9,max(0,lower))
+  if lower:
+   shift=(0,lower);hip=add(hip,shift);torso=p.local(hip,tilt)
+   hips=[add(v,shift) for v in hips];shoulders=[add(v,shift) for v in shoulders]
+   arms=[tuple(add(v,shift) for v in chain) for chain in arms]
+  for idx,dst in enumerate(desireds):
+   joint=hips[idx];dx,dy=sub(dst,joint);dist=max(.001,math.hypot(dx,dy));L1,L2=d.leglen*.53,d.leglen*.47
+   dd=clamp(dist,abs(L1-L2)+.001,L1+L2-.001);ux,uy=dx/dist,dy/dist
+   projection=(L1*L1-L2*L2+dd*dd)/(2*dd);bend=math.sqrt(max(0,L1*L1-projection*projection))
+   knee=(joint[0]+ux*projection+uy*bend,joint[1]+uy*projection-ux*bend)
+   foot=(joint[0]+ux*dd,joint[1]+uy*dd);legs[idx]=(joint,knee,foot)
+ for idx,target in enumerate((far_hand_target,hand_target)):
+  if target is None:continue
+  desired=(hip[0]+(target[0]-x)/scale*(1 if face>=0 else -1),floor+(target[1]-y)/scale)
+  shoulder=shoulders[idx];dx,dy=sub(desired,shoulder);dist=max(.0001,math.hypot(dx,dy));L1,L2=d.arm*.49,d.arm*.51
+  dd=clamp(dist,abs(L1-L2)+.001,L1+L2-.001);ux,uy=dx/dist,dy/dist
+  projection=(L1*L1-L2*L2+dd*dd)/(2*dd);bend=math.sqrt(max(0,L1*L1-projection*projection))
+  # elbow bends down/back rather than through the torso
+  elbow=(shoulder[0]+ux*projection-uy*bend,shoulder[1]+uy*projection+ux*bend)
+  arm_end=(shoulder[0]+ux*dd,shoulder[1]+uy*dd)
+  arms[idx]=(shoulder,elbow,arm_end)
+
  # actual head coordinate, with character-specific overlap.
  overlap=5 if name in ('doraemon','pikachu','sonic','shinchan','tom','oggy') else 1
  head=add(hip,rot((0,-d.torso-d.headh*.45+overlap),tilt))
@@ -528,7 +570,7 @@ def draw_guest(im,name,x,y,face,p0,p1,u,t,height=116,ability=False):
  support=max(legs[0][2][1],legs[1][2][1])+5
  q=ease(u);air=lerp(float(p0 in ('JUMP','CLIMB','FALL','SPIN')),float(p1 in ('JUMP','CLIMB','FALL','SPIN')),q)
  # in air use constant reference ankle plane, preserving relative leg poses.
- floor=lerp(support,149+d.leglen+5,air)
+ floor=locked_floor if locked_floor is not None else lerp(support,149+d.leglen+5,air)
  # Spin is a continuous articulated roll. All joints have tightened first, then
  # the whole composed geometry rotates around body mass, not a swapped photo.
  spin=lerp(float(p0=='SPIN'),float(p1=='SPIN'),q) if name=='sonic' else 0
