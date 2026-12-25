@@ -50,7 +50,7 @@ def contact_tip(s1,s2,t,angle):
    target=((h[0]+h2[0])/2,(h[1]+h2[1])/2-35);a=math.atan2(target[1]-h[1],(target[0]-h[0])*s1[2])
    return lerp(angle,a,1-abs(t-c)/.095)
  return angle
-def draw_actor(d,s,is_hero,angle,kind=0,hitflash=False):
+def draw_actor(d,s,is_hero,angle,kind=0,hitflash=False,weapon=True):
  x,y,f,theta,ps,_=s;hip,sh,h,e1,h1,e2,h2,k1,f1,k2,f2=ps
  d.ellipse((x-26,y-4,x+26,y+4),fill='#243944')
  if is_hero:
@@ -61,7 +61,7 @@ def draw_actor(d,s,is_hero,angle,kind=0,hitflash=False):
   d.rounded_rectangle((hx-10,hy-5,hx+10,hy+5),radius=3,fill='#16313a');d.rectangle((hx-6,hy-3,hx-3,hy+3),fill='#fff0d0');d.rectangle((hx+3,hy-3,hx+6,hy+3),fill='#fff0d0')
   pixline(d,[(sh[0]-6,sh[1]+3),(sh[0]+7,sh[1]+3),(sh[0]-f*18,sh[1]+12)],(204,101,61),4)
   for xx,yy in (h1,h2):d.ellipse((xx-4,yy-4,xx+4,yy+4),fill='#fed894',outline=ed,width=1)
-  return blade(d,h2,angle,f,'#6cdce0')
+  return blade(d,h2,angle,f,'#6cdce0') if weapon else h2
  else:
   c=(138,167,130) if kind==0 else (186,194,179);cloth=(93,122,105) if kind==0 else (108,110,127);border='#30474c'
   if hitflash:c=(226,167,139)

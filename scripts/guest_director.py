@@ -8,6 +8,7 @@ from v6_character_catalog import draw_creature,draw_prop
 from render import segment,smooth,lerp
 from guest_pose_bank import GuestPoseBank,SIGNATURES
 from combat_pose_rig import sample,draw_actor,sparks
+from guest_joint_rig import draw_guest,DESIGNS
 from mix_user_pack import from_private_pack
 W,H,FPS,DUR=720,1280,30,30
 WW,HH=1360,1450
@@ -80,7 +81,7 @@ class Film:
    if pose in ('RUN','WALK'):y-=abs(math.sin(t*12))*3
    if pose in ('TALK','IDLE','WALK') and abs(y-h[1])<30 and abs(x-h[0])<68:
     x=h[0]+(68 if x>=h[0] else -68)
-   self.bank.draw(im,self.guest,pose,x,y,face,standing_height=116,tilt=math.sin(t*9)*2 if pose=='RUN' else 0)
+   draw_guest(im,self.guest,x,y,face,a[3],b[3],u,t,height=137)
    d=ImageDraw.Draw(im)
    if pose=='ATTACK':
     c={'pikachu':'#fff0a1','goku':'#a6eaff','naruto':'#9be9ff','ben10':'#aaf2a1'}.get(self.guest,'#bbdff8')
@@ -119,7 +120,7 @@ class Film:
   for t in (4.12,5.85,9.42,10.45,11.55,13.15,16.02,19.48,20.45,24.5,25.6,26.05,28):cues.append((t,'fast_motion',-20))
   for t in (.65,2.1,3.1,4.49,9.13,10.9,11.75,14.6,16.95,20.45,23,26.05):cues.append((t,'landing',-17))
   cues.extend([(15.45,'chest',-15),(23.4,'reward',-16),(24.05,'switch',-15),(24.5,'cinematic_motion',-22)])
-  return {'version':'guest-1','title':'The Blue Dash Rescue' if self.guest=='sonic' else 'Vault Team-Up','lead':'yellow-hero','guest':self.guest,'signature':SIGNATURES[self.guest],'guest_pose_timeline':[{'time':k[0],'pose':k[3]} for k in self.g],'duration_seconds':30,'frames':900,'width':720,'height':1280,'fps':30,'dialogue':False,'scene_timing':[{'start':0,'end':30,'ambience':'room'}],'sound_cues':[{'time':t,'name':n,'gain':g,'pan':0} for t,n,g in sorted(cues)]}
+  return {'version':'guest-2-joint','title':'The Blue Dash Rescue' if self.guest=='sonic' else 'Vault Team-Up','lead':'yellow-hero','guest':self.guest,'signature':SIGNATURES[self.guest],'guest_pose_timeline':[{'time':k[0],'pose':k[3]} for k in self.g],'duration_seconds':30,'frames':900,'width':720,'height':1280,'fps':30,'dialogue':False,'scene_timing':[{'start':0,'end':30,'ambience':'room'}],'sound_cues':[{'time':t,'name':n,'gain':g,'pan':0} for t,n,g in sorted(cues)]}
 def main():
  p=argparse.ArgumentParser();p.add_argument('--guest',default='sonic');p.add_argument('--pose-pack',required=True,type=Path);p.add_argument('--sound-pack',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--preview',action='store_true');a=p.parse_args()
  f=Film(GuestPoseBank(a.pose_pack),a.guest);a.output.parent.mkdir(parents=True,exist_ok=True)

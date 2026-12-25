@@ -1,39 +1,34 @@
-# ASP Motion Lab — guest character pose-lock mode
+# ASP Motion Lab — articulated guest mode (V2)
 
-This is the **private-render** mode for the user's 2D vertical pixel-world adventure shorts.
-The permanent lead is the original orange-yellow visor/scarf hero. A guest is optional.
-Each scene uses the exact labeled reference pose; no outfit, palette, face, body
-proportion or character feature is fabricated. The 8 supported pose labels are
-IDLE, WALK, RUN, JUMP, SLIDE, CLIMB, ATTACK and TALK. TALK can be silent expression.
-Guest art is a reference-sprite layer with constant character scale and animated
-root movement, not a fully articulated guest skeleton; the lead and enemies use
-the articulated combat rig.
+The lead stays the original orange-yellow visor/scarf hero. Nine guests are now
+drawn as consistent 2D vector characters, with independently animated shoulders,
+elbows, hands, hips, knees, feet, body lean and expressive faces. The animation
+interpolates joint angles and repeats continuous run/walk/climb cycles instead
+of replacing eight whole reference-sheet pictures. These are simplified
+redraws based on the user references, not pixel-identical reproductions.
+The private reference bank remains separate. No user-supplied source images
+or sound effects are committed to the repository.
 
-The private bank currently contains nine supplied sheets (72 poses): Sonic,
-SpongeBob, Tom, Naruto, Goku, Pikachu, Oggy, Shinchan, Ben 10. Four requested
-guest sheets are not supplied: Doraemon, Motu, Patlu, Chhota Bheem. Missing
-references fail explicitly, rather than inventing an outfit. The original
-hero is always available through code.
+Supported: Sonic, SpongeBob, Tom, Naruto, Goku, Pikachu, Oggy, Shinchan, Ben 10.
+Requested but not yet rigged: Doraemon, Motu, Patlu, Chhota Bheem (reference sheets
+not supplied). The original eight pose labels remain supported; new expressive
+SAD, SCARED and HUG states are available.
 
-The story engine chooses the labeled pose and enacts the guest's signature
-attack in the team's action, synchronizing supplied sound effects. Scene planning
-metadata is saved automatically; no copy-paste prompt is required.
+## Stories
 
-## Render
+Five independently authored non-combat plots: friendship (bridge), learning
+(heavy stone), emotional (little light), horror (shadow reveal), comedy (spring).
+The separate combat director retains the vault fight. These are templates,
+not unlimited automatically generated stories.
 
-Run on an authorized private computer with the private user-supplied pose and
-sound-bank ZIPs present:
-
+Render with privately supplied sound bank ZIP:
 ```sh
-python scripts/guest_director.py --guest sonic --pose-pack /private/guest-poses.zip --sound-pack /private/user-sfx.zip --output /private/guest-short.mp4
+python scripts/guest_story.py --guest sonic --genre friendship --sound-pack /private/user-sfx.zip --output /private/guest-short.mp4
 ```
-
-The output is vertical 720x1280, exact 30 seconds at 30 FPS, silent expressive
-dialogue poses and existing supplied SFX only. The sample choreography uses
-sword clashes, low-trap slide, jump, climbing and a chest encounter.
-The regular GitHub Daily 3 workflow is not changed: a public runner cannot
-safely access or publish the private reference pack. Raw input images, extracted
-sprites, sound bank and demo renders must stay private; the public repository
-contains only source and a synthetic test.
-
-Run `python scripts/test_guest_pose_bank.py` to verify the source-only mode.
+Combat (private reference bank still required for the legacy validation layer):
+```sh
+python scripts/guest_director.py --guest sonic --pose-pack /private/guest-poses.zip --sound-pack /private/user-sfx.zip --output /private/combat-short.mp4
+```
+720×1280, 30 seconds, 30 FPS, action-matched SFX, no added music or spoken dialogue.
+Daily 3 and Studio web app workflows are not changed by this private-render
+upgrade. Raw reference sheets and supplied effects stay private.
