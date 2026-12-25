@@ -44,3 +44,24 @@ Private commands:
 All real recorded Foley is supplied separately through the private sound bank
 and mixer. No raw user reference photos, audio source recordings, private QA
 video, or private contact sheets were committed to the public repository.
+
+## Latest actual internal QA
+- Source branch commit f9e08de2372fe559b0fac20af67fe951340c0778.
+- 14 ability-contact distance checks: maximum 7 world px at sampled impact
+  (hand/toe center to target surface), not proof every preceding frame contacts.
+- Ability V5 private 67.2 s 720x1280 30fps AAC decode verified, 51 matched Foley
+  cues zero skipped; no score deliberately for isolated test. Near-silence 72.3%,
+  -32.7 LUFS and -10.9 dBTP are not acceptable for a narrative track; only this
+  test intentionally isolates foreground Foley. V12 story mix remains separate.
+- 14 clearance tests x124 sampled pose frames = 1736. Slide fits beam with
+  >=31 world px safety allowance, jump apex clears 48px obstacle by >=62px.
+  This is an apex/pose clearance check, not a proof of every frame of a full path.
+- 14 ladder rig tests, 1904 planted world contacts, maximum error 0.48 world px.
+  Contact sheets visually inspected; still stylized articulation, not full
+  human-level quality.
+- Corrected Cheer face obstruction, added independent folded Pikachu ears/tail.
+  988 pose/anchor cases, 130 motion differences, 13 mirrors passed after changes.
+- V5 encoded contact/recovery frames visually reviewed; final story remains
+  unreleased. Actual listening unavailable. Avoid repeated automated rerenders
+  without new perceptual evidence or creative direction. Paused daily delivery
+  and the superseded ability-validation one-off, as user requested no previews.
