@@ -1,0 +1,150 @@
+{
+  "world_render_samples": [
+    {
+      "theme": "woodland",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "17cf94a1340e14f68d276875153834f70e758389ea1c5577f6a2c8ff1c9f5234",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "crystal_mine",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "375d3e2764ef7aedd36f2e8578743b72bb615a5ac2ee45687bde59ddc075826f",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "snow_peak",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "34ba758135be2bc4192b95974d1ea3b2e16b6a2a2ae3b52c020a2bda350b3c6b",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "sandstone_ruins",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "0f7ec30603f45ce0038ff2098d9972cf3903a81380bc58db6565838c9e21d4c1",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "lava_forge",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "d86f8514abb8910a99c8d6e31d04338b526570fe57381b6ce6d5761157bc79b5",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "sky_islands",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "43471de544cebfb523980f96140a9e82b59c0148a9f8b391a8bf54f82309d4ee",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "haunted_woods",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "d68eec71abb8f56600a4d90daed670de3996b6615abd14719b4bc2fbc9d59a80",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "village",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "26133588cb953e933030f88804252a77330b02a0a09b7e61f48a601896ce64cf",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    },
+    {
+      "theme": "sunken_ruins",
+      "crop": [
+        60,
+        204,
+        580,
+        1130
+      ],
+      "size": [
+        720,
+        1280
+      ],
+      "source_render_sha256": "3b66889d88d791724947520b5a77c9f0caa68c048bb8d8e3d87eba6e3bbba189",
+      "animated_frames_differ": true,
+      "required_subjects_fit": true
+    }
+  ],
+  "camera_fit_cases": 693,
+  "quality_limit": "Actual human character recognition, earphone comfort, and viewer retention remain review questions, not measured by this test."
+}

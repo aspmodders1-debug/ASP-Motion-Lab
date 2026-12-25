@@ -1,0 +1,27 @@
+{
+  "planted_foot_test": [
+    {
+      "pose": "WALK",
+      "contacts": 350,
+      "max_world_anchor_error_px": 5.684341886080802e-14
+    },
+    {
+      "pose": "RUN",
+      "contacts": 350,
+      "max_world_anchor_error_px": 5.684341886080802e-14
+    }
+  ],
+  "hand_contacts": [
+    {
+      "time": 5,
+      "hand_contact_error": 0.0
+    },
+    {
+      "time": 9.8,
+      "hand_contact_error": 0.0
+    }
+  ],
+  "story_contract_negative_cases": 3,
+  "off_stage_subject_rejected": true,
+  "limit": "Anchor constraints and story manifest checks only; visually perceived motion, story readability, actual retention and headphone comfort need separate review."
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "crystal_choice",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "snow_puzzle",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "courier_comedy",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "lantern_mystery",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "forge_teamwork",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "sky_race",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "sand_riddle",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "underwater_light",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  },
+  {
+    "id": "forest_mimic",
+    "plan_valid": true,
+    "errors": [],
+    "duration": 30.0,
+    "beats": 7,
+    "distinct_changes": 7,
+    "perceptual_review_required": [
+      "Can a viewer describe the goal, reveal and ending muted?",
+      "Do character faces, hand contact and movement read clearly?",
+      "Is each vocal/sound on the matching action?",
+      "Is music comfortable in earphones?",
+      "Actual audience retention is not predicted by this gate."
+    ]
+  }
+]

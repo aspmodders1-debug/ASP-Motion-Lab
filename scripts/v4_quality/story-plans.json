@@ -1,0 +1,1170 @@
+[
+  {
+    "id": "crystal_choice",
+    "world": "crystal_mine",
+    "cast": [
+      "yellow_hero",
+      "fox"
+    ],
+    "hook": "Fox slips into a pit next to a glowing diamond",
+    "goal": "Get the fox back safely before the ledge crumbles",
+    "duration": 30,
+    "lesson_or_payoff": "Kindness brings its own reward",
+    "initial_state": [
+      "pit_visible"
+    ],
+    "payoff_requires": [
+      "fox_safe",
+      "exit_open"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Fox slips off cracked ledge; Hero sees gem and danger",
+        "change": "fox stranded",
+        "requires": [
+          "pit_visible"
+        ],
+        "establishes": [
+          "fox_trapped"
+        ],
+        "focus": [
+          "yellow_hero",
+          "fox"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Hero reaches for diamond but hears fox scratching beneath platform",
+        "change": "hero recognizes trapped friend",
+        "requires": [
+          "fox_trapped"
+        ],
+        "establishes": [
+          "choice"
+        ],
+        "focus": [
+          "fox",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero slides diamond into counterweight basket instead of keeping it",
+        "change": "counterweight loads",
+        "requires": [
+          "choice"
+        ],
+        "establishes": [
+          "basket_loaded"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Basket descends and linked elevator raises fox to ground",
+        "change": "fox reaches safety",
+        "requires": [
+          "basket_loaded"
+        ],
+        "establishes": [
+          "fox_safe"
+        ],
+        "focus": [
+          "fox",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Old gate opens; a rolling stone blocks exit",
+        "change": "second obstacle",
+        "requires": [
+          "fox_safe"
+        ],
+        "establishes": [
+          "gate_blocked"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Hero dodges stone while fox finds the release switch",
+        "change": "exit reopened",
+        "requires": [
+          "gate_blocked"
+        ],
+        "establishes": [
+          "exit_open"
+        ],
+        "focus": [
+          "fox",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Fox brings Hero a second unclaimed little gem and both leave together",
+        "change": "kindness returned",
+        "requires": [
+          "fox_safe",
+          "exit_open"
+        ],
+        "establishes": [
+          "reward"
+        ],
+        "focus": [
+          "yellow_hero",
+          "fox"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snow_puzzle",
+    "world": "snow_peak",
+    "cast": [
+      "yellow_hero",
+      "pikachu"
+    ],
+    "hook": "Bridge melts before friend crosses",
+    "goal": "Build a safe route across the cold ravine",
+    "duration": 30,
+    "lesson_or_payoff": "Think before acting",
+    "initial_state": [],
+    "payoff_requires": [
+      "crossed",
+      "ice_cracked"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Hero jumps onto cracked ice and slides toward gap",
+        "change": "danger established",
+        "requires": [],
+        "establishes": [
+          "ice_fragile"
+        ],
+        "focus": [
+          "yellow_hero",
+          "pikachu"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Pikachu catches Hero with an anchored rope",
+        "change": "Hero recovers",
+        "requires": [
+          "ice_fragile"
+        ],
+        "establishes": [
+          "rope"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero tries heavier stone but fragile ice cracks further",
+        "change": "wrong solution fails",
+        "requires": [
+          "rope"
+        ],
+        "establishes": [
+          "ice_cracked"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Pikachu charges visible switch; wooden bridge extends half way",
+        "change": "bridge extends",
+        "requires": [
+          "ice_cracked"
+        ],
+        "establishes": [
+          "bridge_half"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Wind swings hanging platform; Hero steadies it using rope",
+        "change": "platform secured",
+        "requires": [
+          "rope",
+          "bridge_half"
+        ],
+        "establishes": [
+          "platform_safe"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Both cross controlled bridge one by one",
+        "change": "friends safe",
+        "requires": [
+          "platform_safe"
+        ],
+        "establishes": [
+          "crossed"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Hero stops another creature before it reaches cracked ice and points to bridge",
+        "change": "lesson shown",
+        "requires": [
+          "crossed",
+          "ice_cracked"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "pikachu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "courier_comedy",
+    "world": "village",
+    "cast": [
+      "yellow_hero",
+      "patlu"
+    ],
+    "hook": "A bread basket rolls downhill without its courier",
+    "goal": "Return all food to the village table",
+    "duration": 30,
+    "lesson_or_payoff": "Honesty and caring for others",
+    "initial_state": [],
+    "payoff_requires": [
+      "bakery"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Hero is carrying three loaves when cart rolls away",
+        "change": "cart escapes",
+        "requires": [],
+        "establishes": [
+          "bread_lost"
+        ],
+        "focus": [
+          "yellow_hero",
+          "patlu"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Patlu blocks a side lane with wooden staff",
+        "change": "cart redirected",
+        "requires": [
+          "bread_lost"
+        ],
+        "establishes": [
+          "safe_lane"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Cart jumps ramp and bread flies into a hay pile",
+        "change": "loaves scatter",
+        "requires": [
+          "safe_lane"
+        ],
+        "establishes": [
+          "scatter"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Hero gathers bread but one rolls toward tiny hungry creature",
+        "change": "last loaf endangered",
+        "requires": [
+          "scatter"
+        ],
+        "establishes": [
+          "last_loaf"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Patlu steadies cart while Hero gives hungry creature last loaf",
+        "change": "good choice",
+        "requires": [
+          "last_loaf"
+        ],
+        "establishes": [
+          "shared"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Creature leads them to bakery where fresh loaves are brought",
+        "change": "new food discovered",
+        "requires": [
+          "shared"
+        ],
+        "establishes": [
+          "bakery"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Friends return food and smile as creature rides empty cart",
+        "change": "kindness rewarded",
+        "requires": [
+          "bakery"
+        ],
+        "establishes": [
+          "returned"
+        ],
+        "focus": [
+          "yellow_hero",
+          "patlu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lantern_mystery",
+    "world": "haunted_woods",
+    "cast": [
+      "yellow_hero",
+      "doraemon"
+    ],
+    "hook": "A spooky floating lamp moves on its own",
+    "goal": "Find the missing friend",
+    "duration": 30,
+    "lesson_or_payoff": "Do not judge by appearances",
+    "initial_state": [],
+    "payoff_requires": [
+      "rescued"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "A lantern rises behind gravestone, Hero recoils",
+        "change": "mystery established",
+        "requires": [],
+        "establishes": [
+          "strange_lamp"
+        ],
+        "focus": [
+          "yellow_hero",
+          "doraemon"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Doraemon light reveals paw prints instead of ghost tracks",
+        "change": "clue discovered",
+        "requires": [
+          "strange_lamp"
+        ],
+        "establishes": [
+          "prints"
+        ],
+        "focus": [
+          "doraemon",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero and Doraemon follow prints; gate collapses behind",
+        "change": "path blocked",
+        "requires": [
+          "prints"
+        ],
+        "establishes": [
+          "blocked"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Doraemon uses air cannon to clear lightweight branches",
+        "change": "path restored",
+        "requires": [
+          "blocked"
+        ],
+        "establishes": [
+          "path_open"
+        ],
+        "focus": [
+          "doraemon",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Lantern swings from trapped animal under cloth",
+        "change": "cause revealed",
+        "requires": [
+          "prints",
+          "path_open"
+        ],
+        "establishes": [
+          "animal_trapped"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Hero lifts cloth; frightened animal becomes friendly",
+        "change": "animal rescued",
+        "requires": [
+          "animal_trapped"
+        ],
+        "establishes": [
+          "rescued"
+        ],
+        "focus": [
+          "doraemon",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Tiny creature wears lantern as a hat and friends laugh",
+        "change": "funny harmless payoff",
+        "requires": [
+          "rescued"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "doraemon"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forge_teamwork",
+    "world": "lava_forge",
+    "cast": [
+      "yellow_hero",
+      "motu"
+    ],
+    "hook": "A gate shuts as friend is trapped behind hot rocks",
+    "goal": "Free the partner with cooperative machinery",
+    "duration": 30,
+    "lesson_or_payoff": "Teamwork beats brute force",
+    "initial_state": [],
+    "payoff_requires": [
+      "both_free"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "A wooden support drops and closes gate on Motu",
+        "change": "trap closes",
+        "requires": [],
+        "establishes": [
+          "partner_trapped"
+        ],
+        "focus": [
+          "yellow_hero",
+          "motu"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Motu punches stuck gate, gear visibly fails",
+        "change": "solo effort fails",
+        "requires": [
+          "partner_trapped"
+        ],
+        "establishes": [
+          "jam"
+        ],
+        "focus": [
+          "motu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero follows link to fallen lever",
+        "change": "mechanical clue",
+        "requires": [
+          "jam"
+        ],
+        "establishes": [
+          "lever_found"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Hero moves lever but missing weight prevents it staying down",
+        "change": "second obstacle",
+        "requires": [
+          "lever_found"
+        ],
+        "establishes": [
+          "weight_needed"
+        ],
+        "focus": [
+          "motu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Motu holds gate while Hero rolls counterweight in place",
+        "change": "mechanism engaged",
+        "requires": [
+          "weight_needed"
+        ],
+        "establishes": [
+          "gate_engaged"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Gate lifts and two friends run from falling blocks",
+        "change": "both free",
+        "requires": [
+          "gate_engaged"
+        ],
+        "establishes": [
+          "both_free"
+        ],
+        "focus": [
+          "motu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Motu shares snack with Hero before safe exit",
+        "change": "teamwork paid off",
+        "requires": [
+          "both_free"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "motu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sky_race",
+    "world": "sky_islands",
+    "cast": [
+      "yellow_hero",
+      "sonic"
+    ],
+    "hook": "Speedy racer nearly leaves friend behind on a broken bridge",
+    "goal": "Finish together rather than win alone",
+    "duration": 30,
+    "lesson_or_payoff": "Friendship matters more than winning",
+    "initial_state": [],
+    "payoff_requires": [
+      "both_cross",
+      "ribbon_gone"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Sonic and Hero race, bridge abruptly breaks under Hero",
+        "change": "friend in danger",
+        "requires": [],
+        "establishes": [
+          "hero_stuck"
+        ],
+        "focus": [
+          "yellow_hero",
+          "sonic"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Sonic sees glowing trophy across final gap",
+        "change": "temptation",
+        "requires": [
+          "hero_stuck"
+        ],
+        "establishes": [
+          "trophy"
+        ],
+        "focus": [
+          "sonic",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Sonic turns back instead of touching trophy",
+        "change": "choice to help",
+        "requires": [
+          "trophy"
+        ],
+        "establishes": [
+          "help"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Sonic pushes suspended plank toward Hero",
+        "change": "rescue route built",
+        "requires": [
+          "help"
+        ],
+        "establishes": [
+          "plank"
+        ],
+        "focus": [
+          "sonic",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Hero crosses plank and braces it while Sonic crosses",
+        "change": "balanced rescue",
+        "requires": [
+          "plank"
+        ],
+        "establishes": [
+          "both_cross"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "They reach trophy as a tiny flying bird steals ribbon",
+        "change": "comic twist",
+        "requires": [
+          "both_cross"
+        ],
+        "establishes": [
+          "ribbon_gone"
+        ],
+        "focus": [
+          "sonic",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Both share trophy and laugh rather than chase bird",
+        "change": "friendship payoff",
+        "requires": [
+          "both_cross",
+          "ribbon_gone"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "sonic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sand_riddle",
+    "world": "sandstone_ruins",
+    "cast": [
+      "yellow_hero",
+      "patlu"
+    ],
+    "hook": "Three treasure doors appear; wrong one shoots darts",
+    "goal": "Use visible clues to find a safe exit",
+    "duration": 30,
+    "lesson_or_payoff": "Observe before rushing",
+    "initial_state": [],
+    "payoff_requires": [
+      "map",
+      "dart_trap"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Hero touches bright wrong gate; darts fire overhead",
+        "change": "wrong door triggered",
+        "requires": [],
+        "establishes": [
+          "dart_trap"
+        ],
+        "focus": [
+          "yellow_hero",
+          "patlu"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Patlu points at repeated diamond pattern on pillars",
+        "change": "clue spotted",
+        "requires": [
+          "dart_trap"
+        ],
+        "establishes": [
+          "pattern"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero tests plain door while Patlu shields with staff, locked",
+        "change": "wrong choice excluded",
+        "requires": [
+          "pattern"
+        ],
+        "establishes": [
+          "locked"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Patlu aligns pattern on floor wheel",
+        "change": "pattern matched",
+        "requires": [
+          "locked"
+        ],
+        "establishes": [
+          "matched"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Actual safe gate opens and old trap closes",
+        "change": "safe route opened",
+        "requires": [
+          "matched"
+        ],
+        "establishes": [
+          "opened"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Hero catches falling map before leaving",
+        "change": "map recovered",
+        "requires": [
+          "opened"
+        ],
+        "establishes": [
+          "map"
+        ],
+        "focus": [
+          "patlu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "They use map to avoid second identical trap",
+        "change": "lesson paid off",
+        "requires": [
+          "map",
+          "dart_trap"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "patlu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "underwater_light",
+    "world": "sunken_ruins",
+    "cast": [
+      "yellow_hero",
+      "pikachu"
+    ],
+    "hook": "Water gate shuts and the warning lamp goes dark",
+    "goal": "Restore power and guide friend out",
+    "duration": 30,
+    "lesson_or_payoff": "Stay calm and use strengths responsibly",
+    "initial_state": [],
+    "payoff_requires": [
+      "escaped"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Flooded doorway closes, guide lamp blinks out",
+        "change": "trapped in ruin",
+        "requires": [],
+        "establishes": [
+          "dark_gate"
+        ],
+        "focus": [
+          "yellow_hero",
+          "pikachu"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Hero finds intact insulated switch on dry platform",
+        "change": "safe control found",
+        "requires": [
+          "dark_gate"
+        ],
+        "establishes": [
+          "switch"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Pikachu powers only switch; lamp lights green",
+        "change": "light restored",
+        "requires": [
+          "switch"
+        ],
+        "establishes": [
+          "lamp"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "Illuminated arrow shows a blocked passage",
+        "change": "direction clue",
+        "requires": [
+          "lamp"
+        ],
+        "establishes": [
+          "blocked"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Hero moves lightweight stone with lever and creates space",
+        "change": "passage cleared",
+        "requires": [
+          "blocked"
+        ],
+        "establishes": [
+          "clear"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Both escape through dry upper exit",
+        "change": "safe escape",
+        "requires": [
+          "clear"
+        ],
+        "establishes": [
+          "escaped"
+        ],
+        "focus": [
+          "pikachu",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "They place warning marker for the next traveler",
+        "change": "help others",
+        "requires": [
+          "escaped"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "pikachu"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forest_mimic",
+    "world": "woodland",
+    "cast": [
+      "yellow_hero",
+      "oggy"
+    ],
+    "hook": "A picnic basket snaps its lid like a creature",
+    "goal": "Locate hidden friend and enjoy picnic",
+    "duration": 30,
+    "lesson_or_payoff": "Look carefully; not everything scary is dangerous",
+    "initial_state": [],
+    "payoff_requires": [
+      "shared",
+      "mimic"
+    ],
+    "beats": [
+      {
+        "start": 0,
+        "end": 2,
+        "action": "Hero opens basket; lid suddenly snaps shut",
+        "change": "basket mystery",
+        "requires": [],
+        "establishes": [
+          "mimic"
+        ],
+        "focus": [
+          "yellow_hero",
+          "oggy"
+        ]
+      },
+      {
+        "start": 2,
+        "end": 6.5,
+        "action": "Oggy attempts swatter but basket moves away",
+        "change": "basket escapes",
+        "requires": [
+          "mimic"
+        ],
+        "establishes": [
+          "chase"
+        ],
+        "focus": [
+          "oggy",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 6.5,
+        "end": 11,
+        "action": "Hero notices tiny trail of crumbs",
+        "change": "clue found",
+        "requires": [
+          "chase"
+        ],
+        "establishes": [
+          "crumbs"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 15.5,
+        "action": "The basket snags on tree root",
+        "change": "basket stuck",
+        "requires": [
+          "crumbs"
+        ],
+        "establishes": [
+          "stuck"
+        ],
+        "focus": [
+          "oggy",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 15.5,
+        "end": 20,
+        "action": "Oggy lifts lid revealing hungry little rabbit",
+        "change": "rabbit reveal",
+        "requires": [
+          "stuck"
+        ],
+        "establishes": [
+          "rabbit"
+        ],
+        "focus": [
+          "yellow_hero",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 20,
+        "end": 25,
+        "action": "Hero offers carrot instead of threatening rabbit",
+        "change": "rabbit befriended",
+        "requires": [
+          "rabbit"
+        ],
+        "establishes": [
+          "shared"
+        ],
+        "focus": [
+          "oggy",
+          "visible relevant prop or obstacle"
+        ]
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "action": "Rabbit hides in basket again but now opens it to share food",
+        "change": "friendly comic payoff",
+        "requires": [
+          "shared",
+          "mimic"
+        ],
+        "establishes": [
+          "payoff"
+        ],
+        "focus": [
+          "yellow_hero",
+          "oggy"
+        ]
+      }
+    ]
+  }
+]
