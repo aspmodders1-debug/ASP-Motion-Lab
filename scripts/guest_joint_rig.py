@@ -11,7 +11,7 @@ import math
 from PIL import Image, ImageDraw
 
 INK='#182631'; WHITE='#fff7eb'
-POSE={p:p for p in ('IDLE','WALK','RUN','JUMP','SLIDE','CLIMB','ATTACK','TALK','SAD','SCARED','HUG','CARRY','GRIP','BRACE','CHARGE','SPIN','POINT','FALL')}
+POSE={p:p for p in ('IDLE','WALK','RUN','JUMP','SLIDE','CLIMB','ATTACK','TALK','SAD','SCARED','HUG','CARRY','GRIP','BRACE','CHARGE','SPIN','POINT','FALL','CHEER')}
 REFERENCE_STATUS={n:'redrawn from supplied reference sheet' for n in ('sonic','spongebob','tom','naruto','goku','pikachu','oggy','shinchan','ben10')}
 REFERENCE_STATUS.update({n:'illustrative only: pose sheet missing' for n in ('doraemon','motu','patlu','chhota_bheem')})
 ABILITY_INFO={
@@ -101,7 +101,7 @@ class Painter:
 STATIC={
  'IDLE':(0,8,15,-11,-20,7,-9,-7,9,0),
  'JUMP':(9,134,167,-76,-122,62,-39,-50,55,.09),
- 'SLIDE':(-28,91,78,-122,-76,80,85,52,35,.72),
+ 'SLIDE':(-58,95,86,-110,-82,85,85,75,69,.77),
  'ATTACK':(12,110,88,-38,-52,25,-19,-24,26,.07),
  'TALK':(-2,100,143,-14,-21,8,-5,-6,9,.02),
  'SAD':(-19,8,17,-14,-14,12,-11,-12,12,.18),
@@ -113,7 +113,8 @@ STATIC={
  'CHARGE':(8,80,130,82,125,27,-19,-27,24,.13),
  'SPIN':(33,117,95,-110,-97,94,-85,-79,74,.43),
  'POINT':(-2,136,90,-7,-13,8,-6,-8,6,.02),
- 'FALL':(-22,145,122,-131,-125,64,-48,-40,63,.02)}
+ 'FALL':(-22,145,122,-131,-125,64,-48,-40,63,.02),
+ 'CHEER':(0,104,121,-104,-121,12,-9,-12,9,.04)}
 def pose_values(name,p,t):
  if p in ('WALK','RUN','CLIMB'):
   f=6 if p=='WALK' else 10.8 if p=='RUN' else 7.4
@@ -138,7 +139,11 @@ def pose_values(name,p,t):
   elif name in ('goku','naruto','ben10'):z[3]=106;z[4]=92;z[1]=107+5*s;z[2]=94
   elif name in ('tom','oggy','patlu'):z[1]=135+16*s;z[2]=153+12*s
  elif p=='JUMP':z[1]+=9*s;z[3]-=6*s;z[5]+=8*s;z[7]-=8*s
- elif p=='SLIDE':z[1]+=6*s;z[0]+=4*s;z[5]+=5*s;z[7]-=4*s
+ elif p=='SLIDE':
+  z[1]+=3*s;z[0]+=2*s;z[5]+=3*s;z[7]-=3*s
+  if name=='spongebob':z[0]=-77+2*s;z[1]=105;z[2]=95;z[3]=-110;z[4]=-94
+  elif name=='pikachu':z[0]=63+2*s;z[1]=38;z[2]=27;z[3]=25;z[4]=15;z[5]=-75;z[6]=-78;z[7]=-65;z[8]=-68
+
  elif p=='SAD':z[0]+=2*s;z[-1]+=.015*s
  elif p=='SCARED':z[1]+=8*s;z[3]-=8*s
  elif p in ('HUG','GRIP','BRACE','POINT'):z[1]+=4*s;z[3]+=4*s
@@ -147,6 +152,7 @@ def pose_values(name,p,t):
  elif p=='CHARGE':z[1]+=3*s;z[3]-=3*s;z[-1]+=.025*math.sin(t*7)
  elif p=='SPIN':z[0]+=6*s;z[5]+=8*s;z[7]-=8*s
  elif p=='FALL':z[0]+=8*s;z[1]+=9*s;z[3]-=11*s
+ elif p=='CHEER':z[1]+=5*s;z[3]-=5*s;z[-1]+=.025*abs(s)
  return z
 
 def pose_at(name,p0,p1,u,t):
@@ -221,10 +227,20 @@ def sonic_head(p,expr,t):
 
 def pikachu_head(p,expr,t):
  b='#f9d54e'
- p.curve([(-15,-5),((-20,-19),(-27,-29),(-28,-39)),((-26,-44),(-25,-43),(-21,-40)),((-13,-30),(-7,-19),(-5,-14)),((-5,-9),(-10,-6),(-15,-5))],b)
- p.poly([(-28,-39),(-28,-43),(-24,-44),(-21,-40),(-17,-33),(-22,-29)],INK,None)
- p.curve([(7,-14),((11,-25),(18,-38),(24,-42)),((29,-43),(28,-39),(27,-34)),((25,-23),(20,-12),(17,-5)),((11,-6),(9,-12),(7,-14))],b)
- p.poly([(24,-42),(29,-43),(28,-36),(25,-29),(19,-32)],INK,None)
+ # During a true low slide, fold the two long ears backward at their bases,
+ # preserving each ear's shape and black tip rather than scaling the head.
+ def folded_path(path,base,angle):
+  f=lambda pt:add(base,rot(sub(pt,base),angle))
+  return [f(path[0])]+[tuple(f(pt) for pt in seg) for seg in path[1:]]
+ def folded_poly(path,base,angle):
+  return [add(base,rot(sub(pt,base),angle)) for pt in path]
+ a=-67 if expr=='SLIDE' else 0;c=-92 if expr=='SLIDE' else 0
+ ear1=[(-15,-5),((-20,-19),(-27,-29),(-28,-39)),((-26,-44),(-25,-43),(-21,-40)),((-13,-30),(-7,-19),(-5,-14)),((-5,-9),(-10,-6),(-15,-5))]
+ p.curve(folded_path(ear1,(-12,-9),a),b)
+ p.poly(folded_poly([(-28,-39),(-28,-43),(-24,-44),(-21,-40),(-17,-33),(-22,-29)],(-12,-9),a),INK,None)
+ ear2=[(7,-14),((11,-25),(18,-38),(24,-42)),((29,-43),(28,-39),(27,-34)),((25,-23),(20,-12),(17,-5)),((11,-6),(9,-12),(7,-14))]
+ p.curve(folded_path(ear2,(12,-9),c),b)
+ p.poly(folded_poly([(24,-42),(29,-43),(28,-36),(25,-29),(19,-32)],(12,-9),c),INK,None)
  p.curve([(-21,1),((-25,-12),(-14,-18),(0,-17)),((16,-20),(23,-10),(23,1)),((25,12),(13,17),(1,17)),((-13,18),(-21,11),(-21,1))],b)
  for ex,ey in [(-8,-2),(9,-2)]:
   p.ellipse((ex,ey),3.6,4.6,INK,None);p.highlight((ex-.7,ey-1.8),1.35,1.5)
@@ -379,7 +395,7 @@ def draw_torso(p,name,d,expr,t):
   eye(q,(-6,-1),6.6,9.2,'#68b5da',expression=expr,t=t);eye(q,(7,-1),6.4,9.2,'#68b5da',expression=expr,t=t)
   q.ellipse((5,5),4.6,2.2,d.body,INK,.8);q.ellipse((-13,7),3.5,2.1,mixcol(d.body,'#e98159',.55),None)
   q.ellipse((15,7),3.5,2.1,mixcol(d.body,'#e98159',.55),None)
-  if expr in ('IDLE','ATTACK','TALK','HUG'):
+  if expr in ('IDLE','ATTACK','TALK','HUG','CHEER'):
    q.curve([(-10,9),((-4,10),(4,10),(13,9)),((12,17),(4,19),(-2,16)),((-7,15),(-9,12),(-10,9))],'#743e42')
    q.box((-0.5,11),3.5,4,1,WHITE);q.box((4,11),3.5,4,1,WHITE);q.ellipse((3,16),3.3,1.3,'#e77d7a',None)
   else:mouth(q,3,12,expr,t)
@@ -418,14 +434,14 @@ def draw_torso(p,name,d,expr,t):
  elif name=='shinchan':
   p.line([(-w*.34,-L*.92),(-w*.08,-L*.85),(w*.34,-L*.92)],'#b33b35',1.4)
 
-def draw_tail(p,name,d,hip,t):
+def draw_tail(p,name,d,hip,t,expr='IDLE'):
  if name in ('tom','oggy'):
   q=p.local(hip)
   s=math.sin(t*5)
   q.curve([(-8,-7),((-25,1+s*2),(-34,0),(-34,-13)),((-35,-23),(-25,-27+s*3),(-22,-29+s*3)),((-19,-25+s*3),(-25,-22),(-25,-13)),((-22,-5),(-13,-9),(-8,-11))],d.body,INK,1.3)
   if name=='tom':q.poly([(-34,-17),(-30,-24+s*3),(-22,-29+s*3),(-23,-23+s*3),(-26,-18),(-30,-16)],WHITE,INK,.8)
  elif name=='pikachu':
-  q=p.local(hip);a=math.sin(t*6)*5
+  q=p.local(hip,-38 if expr=='SLIDE' else 0);a=math.sin(t*6)*5
   q.poly([(-11,-6),(-24,-7),(-36,-20),(-27,-26),(-47,-41+a),(-38,-58+a),(-13,-35),(-25,-24),(-16,-15),(-8,-10)],'#f7d04c')
   q.poly([(-8,-10),(-15,-15),(-25,-24),(-28,-20),(-23,-10),(-11,-5)],'#996337',INK,.8)
  elif name=='doraemon':p.ellipse((hip[0]-20,hip[1]-8),5,5,'#d34b43')
@@ -546,7 +562,7 @@ def draw_guest(im,name,x,y,face,p0,p1,u,t,height=116,ability=False,hand_target=N
  if d.style=='sponge':head=add(hip,rot((0,-d.torso*.67),tilt))
  hp=p.local(head,tilt*(.14 if name=='pikachu' else .43)+(math.sin(t*4)*1.4 if expr in ('TALK','IDLE','SAD') else 0))
  ft=t+(sum(ord(c) for c in name)%41)*.115
- draw_tail(p,name,d,hip,t)
+ draw_tail(p,name,d,hip,t,expr)
  draw_leg(p,name,d,legs[0],False,r1)
  draw_arm(p,name,d,arms[0],False,expr,b1,t)
  draw_torso(torso,name,d,expr,t)
