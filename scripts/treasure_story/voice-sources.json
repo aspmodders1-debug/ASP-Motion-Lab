@@ -1,0 +1,62 @@
+{
+  "reaction_gasp": {
+    "source": "https://freesound.org/people/CuboRodante/sounds/812418/",
+    "preview": "https://cdn.freesound.org/previews/812/812418_17517436-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "CuboRodante",
+    "title_description": "Human self-recorded surprised gasp",
+    "sha256": "632fa799ec7f0c285428dd02aaff850cf41521d8340ce83038dcbc12c5853e5c",
+    "bytes": 9575
+  },
+  "reaction_fear": {
+    "source": "https://freesound.org/people/esperar/sounds/171942/",
+    "preview": "https://cdn.freesound.org/previews/171/171942_377731-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "esperar",
+    "title_description": "Several human male gasps",
+    "sha256": "27ce9472df84d1dc532108b1c7ccfd41b05cb7fb507dae9683dbc35163f77c78",
+    "bytes": 333803
+  },
+  "reaction_yay": {
+    "source": "https://freesound.org/people/Sadiquecat/sounds/801292/",
+    "preview": "https://cdn.freesound.org/previews/801/801292_5287430-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Sadiquecat",
+    "title_description": "Human male joyful yay",
+    "sha256": "d455ceaed8161935738c6810cb5dd491e649b7726ca0595b89f087a18dac65e0",
+    "bytes": 21696
+  },
+  "reaction_wow": {
+    "source": "https://freesound.org/people/makkuzu/sounds/555610/",
+    "preview": "https://cdn.freesound.org/previews/555/555610_3431081-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "makkuzu",
+    "title_description": "Human voice wow",
+    "sha256": "cec07f66fc2f8b411669663d94796c5c1f81370883b601fee8eef3b2b85109aa",
+    "bytes": 14298
+  },
+  "reaction_yeah": {
+    "source": "https://freesound.org/people/tonsil5/sounds/416843/",
+    "preview": "https://cdn.freesound.org/previews/416/416843_8247784-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "tonsil5",
+    "title_description": "Human voice excited yeah",
+    "sha256": "88d76c3ec97048b8bc4bb1691144c0b4d3aede0b021c86a0aa2f58061ceac38e",
+    "bytes": 26926
+  },
+  "reaction_group": {
+    "source": "https://freesound.org/people/druki/sounds/320739/",
+    "preview": "https://cdn.freesound.org/previews/320/320739_2559395-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "druki",
+    "title_description": "Multiple real voice recordings of joyful yeah",
+    "sha256": "73def5d8801d41d7d7ed53cc01b96e01753e7bba1850da251a5636fc2617aaa5",
+    "bytes": 94655
+  }
+}

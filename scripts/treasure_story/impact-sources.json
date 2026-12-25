@@ -1,0 +1,42 @@
+{
+  "step_wood_series": {
+    "source": "https://freesound.org/people/Fission9/sounds/521589/",
+    "preview": "https://cdn.freesound.org/previews/521/521589_9395330-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Fission9",
+    "title_description": "Hiking boots walking on wooden planks",
+    "sha256": "f85c345b33d91da886f6c118d1c0c080c39b074c0ac053bcce58f46a6e407e86",
+    "bytes": 39312
+  },
+  "stone_hit_src": {
+    "source": "https://freesound.org/people/xtra1/sounds/858891/",
+    "preview": "https://cdn.freesound.org/previews/858/858891_18963922-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "xtra1",
+    "title_description": "Two stones struck together",
+    "sha256": "d0f9bbab9c822b8c0ee2ac6a73981a21045f62af15eebfd66554e38279523863",
+    "bytes": 402627
+  },
+  "air_burst_src": {
+    "source": "https://freesound.org/people/1histori/sounds/401609/",
+    "preview": "https://cdn.freesound.org/previews/401/401609_3767503-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "1histori",
+    "title_description": "Small real compressed air burst",
+    "sha256": "fb2f6ee249ab2434b68defdbb49d4e9332f382bfb4011e1df9e69aa9fdadadb3",
+    "bytes": 47424
+  },
+  "low_hit_src": {
+    "source": "https://freesound.org/people/npeng/sounds/482267/",
+    "preview": "https://cdn.freesound.org/previews/482/482267_5616430-hq.mp3",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "npeng",
+    "title_description": "Practical pillow impact Foley",
+    "sha256": "0c6316d3f926dfcea638f71105867039736c2446a2c1aa0e2fc69dd4ee4d638b",
+    "bytes": 212688
+  }
+}
