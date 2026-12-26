@@ -1,0 +1,1831 @@
+{
+  "version": 8,
+  "project_title": "The Gate That Would Not Open",
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "duration_sec": 30,
+  "wordless": true,
+  "beats": [
+    {
+      "name": "HOOK",
+      "start_sec": 0,
+      "end_sec": 3
+    },
+    {
+      "name": "CLEVER_FIRST_TRY",
+      "start_sec": 3,
+      "end_sec": 9
+    },
+    {
+      "name": "BACKFIRE",
+      "start_sec": 9,
+      "end_sec": 16.5
+    },
+    {
+      "name": "TEAMWORK_CLIMAX",
+      "start_sec": 16.5,
+      "end_sec": 25.5
+    },
+    {
+      "name": "PAYOFF_TAG",
+      "start_sec": 25.5,
+      "end_sec": 30
+    }
+  ],
+  "color_script": {
+    "curious": {
+      "far": "#1f2b38",
+      "key": "#ffae52"
+    },
+    "danger": {
+      "far": "#2a1b2e",
+      "key": "#ff4d4d"
+    },
+    "climax": {
+      "far": "#141824",
+      "key": "#38e8ff"
+    },
+    "relief": {
+      "far": "#253b3d",
+      "key": "#ffd28c"
+    }
+  },
+  "depth": {
+    "far": 0.2,
+    "play": 1,
+    "foreground": 1.3
+  },
+  "audio_layers": {
+    "ambience": {
+      "world": "industrial_arena",
+      "bed": "quiet machinery room tone and distant air",
+      "target_dbfs": -34
+    },
+    "bgm_progression": [
+      {
+        "from_sec": 0,
+        "to_sec": 3,
+        "mood": "HOOK"
+      },
+      {
+        "from_sec": 3,
+        "to_sec": 9,
+        "mood": "CLEVER_FIRST_TRY"
+      },
+      {
+        "from_sec": 9,
+        "to_sec": 16.5,
+        "mood": "BACKFIRE"
+      },
+      {
+        "from_sec": 16.5,
+        "to_sec": 25.5,
+        "mood": "TEAMWORK_CLIMAX"
+      },
+      {
+        "from_sec": 25.5,
+        "to_sec": 30,
+        "mood": "PAYOFF_TAG"
+      }
+    ],
+    "silence_drops": [
+      [
+        8.6,
+        9
+      ],
+      [
+        16.1,
+        16.5
+      ],
+      [
+        27.3,
+        27.7
+      ]
+    ],
+    "sfx_policy": "Physical actions only, material-matched Foley, no voice. Heavy impacts: whoosh/contact, quiet 65 Hz transient and debris tail."
+  },
+  "shots": [
+    {
+      "shot_id": 1,
+      "scene_index": 0,
+      "time_range_sec": [
+        0,
+        1.45
+      ],
+      "beat": "HOOK",
+      "camera": {
+        "type": "WIDE_ESTABLISH",
+        "zoom_start": 0.76,
+        "zoom_end": 0.8,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "f",
+          "gate"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "curious",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 2,
+      "scene_index": 0,
+      "time_range_sec": [
+        1.45,
+        3
+      ],
+      "beat": "HOOK",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.35,
+        "zoom_end": 1.48,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "f",
+          "gate"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "curious",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 3,
+      "scene_index": 1,
+      "time_range_sec": [
+        3,
+        4.6
+      ],
+      "beat": "CLEVER_FIRST_TRY",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.36,
+        "zoom_end": 1.52,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "gate"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "curious",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 4,
+      "scene_index": 1,
+      "time_range_sec": [
+        4.6,
+        6.8
+      ],
+      "beat": "CLEVER_FIRST_TRY",
+      "camera": {
+        "type": "TRACK_MID",
+        "zoom_start": 1.02,
+        "zoom_end": 1.12,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "d",
+          "gate"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "curious",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 5,
+      "scene_index": 1,
+      "time_range_sec": [
+        6.8,
+        9
+      ],
+      "beat": "CLEVER_FIRST_TRY",
+      "camera": {
+        "type": "WIDE_ESTABLISH",
+        "zoom_start": 0.8,
+        "zoom_end": 0.68,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "d",
+          "gate"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "curious",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 6,
+      "scene_index": 2,
+      "time_range_sec": [
+        9,
+        10.65
+      ],
+      "beat": "BACKFIRE",
+      "camera": {
+        "type": "LOW_HERO",
+        "zoom_start": 1.05,
+        "zoom_end": 1.15,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "g",
+          "h"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "danger",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 7,
+      "scene_index": 2,
+      "time_range_sec": [
+        10.65,
+        12.5
+      ],
+      "beat": "BACKFIRE",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.35,
+        "zoom_end": 1.52,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "g",
+          "h"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "danger",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 8,
+      "scene_index": 3,
+      "time_range_sec": [
+        12.5,
+        14.5
+      ],
+      "beat": "BACKFIRE",
+      "camera": {
+        "type": "TRACK_MID",
+        "zoom_start": 1.02,
+        "zoom_end": 1.14,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "g"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "danger",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 9,
+      "scene_index": 3,
+      "time_range_sec": [
+        14.5,
+        16.5
+      ],
+      "beat": "BACKFIRE",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.35,
+        "zoom_end": 1.46,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "d",
+          "switch"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "danger",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 10,
+      "scene_index": 4,
+      "time_range_sec": [
+        16.5,
+        18.35
+      ],
+      "beat": "TEAMWORK_CLIMAX",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.4,
+        "zoom_end": 1.6,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "g"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "climax",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 11,
+      "scene_index": 4,
+      "time_range_sec": [
+        18.35,
+        20
+      ],
+      "beat": "TEAMWORK_CLIMAX",
+      "camera": {
+        "type": "TRACK_MID",
+        "zoom_start": 1.02,
+        "zoom_end": 1.15,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "d",
+          "switch",
+          "gate"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "climax",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 12,
+      "scene_index": 4,
+      "time_range_sec": [
+        20,
+        21
+      ],
+      "beat": "TEAMWORK_CLIMAX",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.39,
+        "zoom_end": 1.5,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "gate",
+          "f"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "climax",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 13,
+      "scene_index": 5,
+      "time_range_sec": [
+        21,
+        23.2
+      ],
+      "beat": "TEAMWORK_CLIMAX",
+      "camera": {
+        "type": "WIDE_ESTABLISH",
+        "zoom_start": 0.75,
+        "zoom_end": 0.8,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "d",
+          "f",
+          "gate"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "climax",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 14,
+      "scene_index": 5,
+      "time_range_sec": [
+        23.2,
+        25.5
+      ],
+      "beat": "TEAMWORK_CLIMAX",
+      "camera": {
+        "type": "TRACK_MID",
+        "zoom_start": 1.02,
+        "zoom_end": 1.13,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "d",
+          "f"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "climax",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 15,
+      "scene_index": 6,
+      "time_range_sec": [
+        25.5,
+        27.7
+      ],
+      "beat": "PAYOFF_TAG",
+      "camera": {
+        "type": "TRACK_MID",
+        "zoom_start": 1.08,
+        "zoom_end": 1.15,
+        "pan_world_px": [
+          -7,
+          7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "f",
+          "gem"
+        ],
+        "impact_shake_px": 0
+      },
+      "lighting": "relief",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    },
+    {
+      "shot_id": 16,
+      "scene_index": 6,
+      "time_range_sec": [
+        27.7,
+        30
+      ],
+      "beat": "PAYOFF_TAG",
+      "camera": {
+        "type": "CLOSE_IMPACT",
+        "zoom_start": 1.35,
+        "zoom_end": 1.48,
+        "pan_world_px": [
+          7,
+          -7
+        ],
+        "look_ahead": 0.14,
+        "easing": "ease_in_out_cubic",
+        "tilt": 0,
+        "subject_ids": [
+          "h",
+          "d"
+        ],
+        "impact_shake_px": 14
+      },
+      "lighting": "relief",
+      "animation_juice": {
+        "anticipation_frames": 4,
+        "smear_frames": 2,
+        "hitstop_frames": 4,
+        "flash_frames": 1,
+        "particles": "directional",
+        "contact_shadow": true,
+        "squash_stretch": true,
+        "secondary_motion": true
+      }
+    }
+  ],
+  "action_plan": {
+    "version": 7,
+    "title": "The Gate That Would Not Open",
+    "story": "A little fox is trapped behind an iron gate. Yellow Hero and Doraemon try their powers, but the clang wakes a guardian. They improvise: the hero distracts the guardian while Doraemon presses the connected switch. The fox crosses the open gate, then immediately spots a gem and darts toward it. The heroes share a silent double-take.",
+    "lesson": "Clever teamwork is stronger than brute force.",
+    "silent": true,
+    "music": "soft",
+    "scenes": [
+      {
+        "world": "industrial_arena",
+        "seconds": 3.0,
+        "beat": "Hook: a fox behind the locked portcullis leaps and paws at the barrier; hero arrives and sees the trapped animal.",
+        "change": "Fox needs rescue",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              235.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              78.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              108,
+              812
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "stunned"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              522.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "closed",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "off",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "h",
+            "verb": "run",
+            "at": 0.0,
+            "dur": 1.05,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              320.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "d",
+            "verb": "run",
+            "at": 0.08,
+            "dur": 2.65,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              204.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "f",
+            "verb": "jump",
+            "at": 0.13,
+            "dur": 1.2,
+            "emotion": "fear",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              492.0,
+              812.0
+            ],
+            "height": 53.0
+          },
+          {
+            "actor": "h",
+            "verb": "look",
+            "at": 1.1,
+            "dur": 1.65,
+            "emotion": "surprise",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "f"
+          }
+        ],
+        "focus": [
+          "h",
+          "f",
+          "gate"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 6.0,
+        "beat": "Clever first try: hero swings sword at gate; metal does not yield. Doraemon aims air gadget, also fails.",
+        "change": "Two attempts fail and clang wakes the guardian",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              320.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              204.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              108,
+              812
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "stunned"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              492.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "closed",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "off",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "h",
+            "verb": "attack",
+            "at": 0.05,
+            "dur": 1.55,
+            "emotion": "determined",
+            "strength": 0.86,
+            "material": "metal",
+            "target": "gate",
+            "power": "sword"
+          },
+          {
+            "actor": "h",
+            "verb": "react",
+            "at": 1.75,
+            "dur": 1.45,
+            "emotion": "surprise",
+            "strength": 0.65,
+            "material": "metal"
+          },
+          {
+            "actor": "d",
+            "verb": "attack",
+            "at": 2.0,
+            "dur": 1.7,
+            "emotion": "determined",
+            "strength": 0.74,
+            "material": "metal",
+            "target": "gate",
+            "power": "air"
+          },
+          {
+            "actor": "h",
+            "verb": "look",
+            "at": 3.35,
+            "dur": 2.35,
+            "emotion": "thinking",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "gate"
+          },
+          {
+            "actor": "f",
+            "verb": "react",
+            "at": 3.85,
+            "dur": 1.05,
+            "emotion": "fear",
+            "strength": 0.65,
+            "material": "metal"
+          }
+        ],
+        "focus": [
+          "h",
+          "d",
+          "gate"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 3.5,
+        "beat": "Backfire: roaring golem wakes from the noise and charges, then hits hero away from locked gate.",
+        "change": "Gate remains locked; new enemy attacks",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              320.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              204.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              108.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              492.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "closed",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "off",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "g",
+            "verb": "run",
+            "at": 0.0,
+            "dur": 1.05,
+            "emotion": "angry",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              246.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "d",
+            "verb": "react",
+            "at": 0.5,
+            "dur": 2.8,
+            "emotion": "fear",
+            "strength": 0.65,
+            "material": "metal"
+          },
+          {
+            "actor": "g",
+            "verb": "attack",
+            "at": 1.1,
+            "dur": 1.4,
+            "emotion": "angry",
+            "strength": 0.94,
+            "material": "metal",
+            "target": "h",
+            "power": "punch"
+          },
+          {
+            "actor": "h",
+            "verb": "block",
+            "at": 1.15,
+            "dur": 0.75,
+            "emotion": "fear",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "g"
+          },
+          {
+            "actor": "h",
+            "verb": "recoil",
+            "at": 1.95,
+            "dur": 1.1,
+            "emotion": "fear",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              378.0,
+              812.0
+            ]
+          }
+        ],
+        "focus": [
+          "g",
+          "h",
+          "gate"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 4.0,
+        "beat": "Escalation: hero vaults past golem, Doraemon sees the floor switch, and moves around the crate.",
+        "change": "Escape from golem; discover the real gate control",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              378.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              204.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              246.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              492.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "closed",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "off",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "d",
+            "verb": "look",
+            "at": 0.1,
+            "dur": 0.9,
+            "emotion": "thinking",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "switch"
+          },
+          {
+            "actor": "h",
+            "verb": "jump",
+            "at": 0.3,
+            "dur": 1.5,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              120.0,
+              812.0
+            ],
+            "height": 210.0
+          },
+          {
+            "actor": "g",
+            "verb": "attack",
+            "at": 0.38,
+            "dur": 1.25,
+            "emotion": "angry",
+            "strength": 0.66,
+            "material": "metal",
+            "target": "h",
+            "power": "punch"
+          },
+          {
+            "actor": "d",
+            "verb": "run",
+            "at": 1.1,
+            "dur": 1.4,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              300.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "h",
+            "verb": "look",
+            "at": 1.9,
+            "dur": 1.6,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "g"
+          },
+          {
+            "actor": "g",
+            "verb": "react",
+            "at": 2.0,
+            "dur": 1.6,
+            "emotion": "surprise",
+            "strength": 0.65,
+            "material": "metal"
+          }
+        ],
+        "focus": [
+          "h",
+          "g",
+          "d"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 4.5,
+        "beat": "Teamwork: hero distracts and strikes guardian while Doraemon presses its floor switch. The connected gate opens; fox sees escape.",
+        "change": "Guardian stunned and gate opened",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              120.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              300.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              246.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              492.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "closed",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "off",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "h",
+            "verb": "attack",
+            "at": 0.08,
+            "dur": 1.58,
+            "emotion": "determined",
+            "strength": 0.92,
+            "material": "metal",
+            "target": "g",
+            "power": "sword",
+            "effect": [
+              {
+                "target": "g",
+                "state": "stunned"
+              }
+            ]
+          },
+          {
+            "actor": "d",
+            "verb": "press",
+            "at": 1.22,
+            "dur": 1.65,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "switch",
+            "effect": [
+              {
+                "target": "switch",
+                "state": "on"
+              },
+              {
+                "target": "gate",
+                "state": "open"
+              }
+            ]
+          },
+          {
+            "actor": "h",
+            "verb": "react",
+            "at": 2.2,
+            "dur": 1.9,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal"
+          },
+          {
+            "actor": "f",
+            "verb": "look",
+            "at": 2.3,
+            "dur": 1.7,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "gate"
+          }
+        ],
+        "focus": [
+          "h",
+          "g",
+          "d",
+          "switch",
+          "gate"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 4.5,
+        "beat": "Teamwork climax: Doraemon holds gate control and hero guides fox through the lifted bars. Guardian is down.",
+        "change": "Fox crosses the unlocked gate safely",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              120.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              300.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              301.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "stunned"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              492.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "open",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "on",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "h",
+            "verb": "run",
+            "at": 0.0,
+            "dur": 1.7,
+            "emotion": "determined",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              227.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "d",
+            "verb": "look",
+            "at": 0.0,
+            "dur": 4.1,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "f"
+          },
+          {
+            "actor": "f",
+            "verb": "run",
+            "at": 0.3,
+            "dur": 2.5,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              260.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "h",
+            "verb": "react",
+            "at": 2.0,
+            "dur": 2.0,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal"
+          }
+        ],
+        "focus": [
+          "h",
+          "d",
+          "f",
+          "gate"
+        ]
+      },
+      {
+        "world": "industrial_arena",
+        "seconds": 4.5,
+        "beat": "Payoff: safe fox races straight to a gleaming gem, ignoring the heroes; the heroes exchange an incredulous double-take.",
+        "change": "Fox is free and finds a shiny gem; friends laugh silently.",
+        "transition": "continue",
+        "material": "metal",
+        "actors": [
+          {
+            "id": "h",
+            "kind": "hero",
+            "pos": [
+              227.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "d",
+            "kind": "doraemon",
+            "pos": [
+              300.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "visible"
+          },
+          {
+            "id": "g",
+            "kind": "golem",
+            "pos": [
+              301.0,
+              812.0
+            ],
+            "face": 1,
+            "emotion": "neutral",
+            "state": "stunned"
+          },
+          {
+            "id": "f",
+            "kind": "fox",
+            "pos": [
+              260.0,
+              812.0
+            ],
+            "face": -1,
+            "emotion": "neutral",
+            "state": "visible"
+          }
+        ],
+        "objects": [
+          {
+            "id": "gate",
+            "kind": "gate",
+            "pos": [
+              430.0,
+              812.0
+            ],
+            "state": "open",
+            "scale": 1.25
+          },
+          {
+            "id": "switch",
+            "kind": "switch",
+            "pos": [
+              350.0,
+              812.0
+            ],
+            "state": "on",
+            "scale": 1.15
+          },
+          {
+            "id": "crate",
+            "kind": "crate",
+            "pos": [
+              168.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.9
+          },
+          {
+            "id": "gem",
+            "kind": "gem",
+            "pos": [
+              548.0,
+              812.0
+            ],
+            "state": "visible",
+            "scale": 0.95
+          }
+        ],
+        "actions": [
+          {
+            "actor": "h",
+            "verb": "look",
+            "at": 0.2,
+            "dur": 1.4,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "f"
+          },
+          {
+            "actor": "f",
+            "verb": "jump",
+            "at": 0.25,
+            "dur": 1.25,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              515.0,
+              812.0
+            ],
+            "height": 78.0
+          },
+          {
+            "actor": "d",
+            "verb": "look",
+            "at": 0.4,
+            "dur": 1.7,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "target": "f"
+          },
+          {
+            "actor": "f",
+            "verb": "run",
+            "at": 1.6,
+            "dur": 1.7,
+            "emotion": "joy",
+            "strength": 0.65,
+            "material": "metal",
+            "to": [
+              548.0,
+              812.0
+            ]
+          },
+          {
+            "actor": "h",
+            "verb": "react",
+            "at": 2.2,
+            "dur": 1.85,
+            "emotion": "surprise",
+            "strength": 0.65,
+            "material": "metal"
+          },
+          {
+            "actor": "d",
+            "verb": "react",
+            "at": 2.4,
+            "dur": 1.65,
+            "emotion": "surprise",
+            "strength": 0.65,
+            "material": "metal"
+          }
+        ],
+        "focus": [
+          "h",
+          "d",
+          "f",
+          "gem"
+        ]
+      }
+    ]
+  }
+}

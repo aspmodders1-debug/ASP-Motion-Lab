@@ -1,0 +1,55 @@
+name: Director V8 (Wordless test)
+on:
+  workflow_dispatch:
+    inputs:
+      scene_spec:
+        description: 'Optional complete validated V8 scene JSON; leave empty for built-in test. Public repository: no private content.'
+        required: false
+        type: string
+        default: ''
+  push:
+    paths:
+      - 'scripts/v8/**'
+      - '.github/workflows/director-v8.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install Pillow numpy
+          sudo apt-get update -q && sudo apt-get install -y ffmpeg
+      - name: Validate scene input; render preview and video
+        env:
+          SCENE_SPEC: ${{ inputs.scene_spec }}
+        run: |
+          mkdir -p director-output
+          python - <<'PY'
+          import os,json,pathlib
+          raw=os.environ.get('SCENE_SPEC','').strip()
+          if raw:
+              if len(raw)>65000: raise ValueError('Use a smaller scene spec')
+              obj=json.loads(raw)
+          else: obj=json.loads(pathlib.Path('scripts/v8/Scene-Spec.json').read_text())
+          pathlib.Path('director-input.json').write_text(json.dumps(obj))
+          PY
+          python scripts/v8/cinema_v8.py director-input.json --out director-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Director-V8-${{ github.run_number }}
+          path: |
+            director-output/Story-Video.mp4
+            director-output/Story-Preview.jpg
+            director-output/Director-Plan.json
+            director-output/Audio-Sheet.json
+            director-output/Sound-QA.json
+            director-output/Foley-QA.json
+            director-output/QA.json
+          if-no-files-found: error
+          retention-days: 7
