@@ -1,0 +1,91 @@
+name: Custom Story V7
+run-name: V7 • ${{ inputs.ticket || 'source-smoke-test' }}
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        description: 'Job label (no personal information)'
+        type: string
+        required: false
+        default: 'manual'
+      mode:
+        description: 'Plan JSON, your own story with configured free AI, or authored auto example'
+        type: choice
+        options: ['auto','story','plan']
+        default: 'auto'
+      story:
+        description: 'Hindi/English story (public workflow data; never add secrets)'
+        type: string
+        required: false
+      plan:
+        description: 'V7 validated JSON from Studio (public; never add secrets)'
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/v7/**'
+      - '.github/workflows/custom-story-v7.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v7-${{ github.run_id }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install local renderer
+        run: |
+          python -m pip install -r requirements.txt
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Validate actual action semantics and hand contacts
+        run: python scripts/v7/test_v7.py
+      - name: Prepare and render the chosen story
+        env:
+          MODE: ${{ inputs.mode || 'plan' }}
+          STORY_TEXT: ${{ inputs.story }}
+          PLAN_JSON: ${{ inputs.plan }}
+          SEED: ${{ github.run_id }}
+          DIRECTOR_API_KEY: ${{ secrets.DIRECTOR_API_KEY }}
+          DIRECTOR_PROVIDER: ${{ vars.DIRECTOR_PROVIDER || 'gemini' }}
+          DIRECTOR_MODEL: ${{ vars.DIRECTOR_MODEL }}
+          DIRECTOR_ENDPOINT: ${{ vars.DIRECTOR_ENDPOINT }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python - <<'PY'
+          import json,os,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          mode=os.environ.get('MODE','plan');raw=os.environ.get('PLAN_JSON','')
+          if mode=='plan':
+            if not raw and os.environ.get('GITHUB_EVENT_NAME')=='push':
+              raw=pathlib.Path('scripts/v7/city-rescue.json').read_text()
+            if not raw or len(raw)>58000:raise ValueError('Supply a V7 JSON plan up to 58,000 characters.')
+            # Data only, never print raw user input or interpret it as shell/Python.
+            json.loads(raw);(temp/'v7-plan.json').write_text(raw)
+          elif mode=='story':
+            s=os.environ.get('STORY_TEXT','').strip()
+            if not s or len(s)>4000:raise ValueError('Enter non-private story text (max 4,000 characters).')
+            (temp/'v7-story.txt').write_text(s)
+          PY
+          if [ "$MODE" = "plan" ]; then
+            unset DIRECTOR_API_KEY
+            python scripts/v7/run_story.py --mode plan --plan-file "$RUNNER_TEMP/v7-plan.json" --out output --seed "$SEED"
+          elif [ "$MODE" = "story" ]; then
+            python scripts/v7/run_story.py --mode story --story-file "$RUNNER_TEMP/v7-story.txt" --out output --seed "$SEED"
+          elif [ "$MODE" = "auto" ]; then
+            unset DIRECTOR_API_KEY
+            python scripts/v7/run_story.py --mode auto --out output --seed "$SEED"
+          else
+            echo 'Invalid render mode'; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V7-Story-${{ github.run_number }}
+          path: output/
+          retention-days: 7

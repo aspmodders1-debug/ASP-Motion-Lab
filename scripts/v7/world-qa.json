@@ -1,0 +1,170 @@
+{
+  "new_world_tests": [
+    {
+      "theme": "city_street",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "0bc6454f526f1971f84e6a1864b493d85e810cf271d128c936962f79b4378583",
+      "changed_pixel_fraction": 0.000544,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    },
+    {
+      "theme": "classic_neighborhood",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "50efa076a8a5fc705d5f7fbf183a53e49ae1226cc3958bb910fee4d5e9f9b1ee",
+      "changed_pixel_fraction": 0.000321,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    },
+    {
+      "theme": "classic_home",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "d13f4a21234fa3c881f5e62dfb10dd4bce1325046b3c7516afea239ef5ea7a21",
+      "changed_pixel_fraction": 0.000221,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    },
+    {
+      "theme": "superhero_rooftop",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "fe20a845b23b8445a833afca37246508753c3d10d23c5f50c7f95abf2590d0fd",
+      "changed_pixel_fraction": 0.000328,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    },
+    {
+      "theme": "industrial_arena",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "d04bbf3cd53ec1b2f52801860033e3591760056d5341029564e4e05720de9042",
+      "changed_pixel_fraction": 0.000533,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    },
+    {
+      "theme": "block_frontier",
+      "size": [
+        640,
+        1138
+      ],
+      "mode": "RGBA",
+      "floor": 812,
+      "same_seed_same_frame_sha": "46d7b701e84a4110d70129a44cc20f5f5852b45e6d724645690925504beb8b7a",
+      "changed_pixel_fraction": 0.000412,
+      "cast_crop": [
+        55,
+        188,
+        585,
+        1132
+      ],
+      "cast_fit": true,
+      "output": [
+        720,
+        1280
+      ]
+    }
+  ],
+  "legacy_compatible": [
+    "woodland",
+    "crystal_mine",
+    "snow_peak",
+    "sandstone_ruins",
+    "lava_forge",
+    "sky_islands",
+    "haunted_woods",
+    "village",
+    "sunken_ruins",
+    "city_street",
+    "classic_neighborhood",
+    "classic_home",
+    "superhero_rooftop",
+    "industrial_arena",
+    "block_frontier"
+  ],
+  "aliases": {
+    "city": "city_street",
+    "street": "city_street",
+    "classic": "classic_neighborhood",
+    "neighborhood": "classic_neighborhood",
+    "interior": "classic_home",
+    "home": "classic_home",
+    "superhero": "superhero_rooftop",
+    "rooftop": "superhero_rooftop",
+    "arena": "industrial_arena",
+    "industrial": "industrial_arena",
+    "minecraft": "block_frontier",
+    "block": "block_frontier",
+    "voxel": "block_frontier"
+  },
+  "dimensions_and_floor": "all 15 themes return RGBA 640\u00d71138 and each new stage has stable F812",
+  "limits": "Visual staging samples/geometry only; no human viewer retention or aesthetic score asserted. Scenic props are not collision shapes; define interactive props in each story."
+}

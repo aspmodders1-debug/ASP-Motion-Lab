@@ -82,3 +82,7 @@ Use modes Auto, Story, Reference, then Plan & Render: the AI returns a constrain
 Set Actions repository secret `DIRECTOR_API_KEY` (not a public variable). Repository variables `DIRECTOR_PROVIDER` (gemini default, or openai-compatible), `DIRECTOR_MODEL` (Gemini default gemini-3.5-flash-lite), and for compatible providers `DIRECTOR_ENDPOINT` (full HTTPS chat-completions URL). Select an actual free-tier model in your provider dashboard; no billing changes are made. Each daily slot attempts one validated AI plan. No key, invalid response, quota or service error falls back to built-in V4. AI-created stories may still resemble one another; the V4 fallback preserves the existing distinct daily schedule.
 
 Tests: `python scripts/test_v5.py`; local: `python scripts/v4_adventure.py --seed 42 --episode 1 --stream manual --plan examples/v5-demo.json --output sample.mp4 --manifest sample.json`.
+
+## V7 — custom silent story review engine
+
+Open [Custom Story V7](https://github.com/aspmodders1-debug/ASP-Motion-Lab/actions/workflows/custom-story-v7.yml) or the updated owner Studio. Enter your story using an optional configured free AI planner, paste a validated V7 scene JSON, or use one of two authored examples without AI. Actor movement, object carry/contact, effects, expressions and material-specific recorded Foley are actually executed by the new data-only engine. See [V7 guide](scripts/v7/README.md). Human quality review remains required. This new manual workflow does not change or resume daily delivery.

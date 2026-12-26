@@ -1,0 +1,342 @@
+{
+  "faces": [
+    {
+      "actor": "yellow_hero",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "sonic",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "spongebob",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "tom",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "naruto",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "goku",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "pikachu",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "oggy",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "shinchan",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "ben10",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "doraemon",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "motu",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "patlu",
+      "distinct_face_samples": 10
+    },
+    {
+      "actor": "chhota_bheem",
+      "distinct_face_samples": 10
+    }
+  ],
+  "hand_contact_and_attack": [
+    {
+      "actor": "yellow_hero",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "yellow_hero",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "sonic",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "sonic",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "spongebob",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "spongebob",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "tom",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "tom",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "naruto",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "naruto",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "goku",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "goku",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "pikachu",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "pikachu",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "oggy",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "oggy",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "shinchan",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "shinchan",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "ben10",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "ben10",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "doraemon",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "doraemon",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "motu",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "motu",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "patlu",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 5.684341886080802e-14,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "patlu",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 5.684341886080802e-14,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "chhota_bheem",
+      "face": -1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    },
+    {
+      "actor": "chhota_bheem",
+      "face": 1,
+      "near_hand_contact_error_px": 0.0,
+      "far_hand_contact_error_px": 0.0,
+      "attack_phase_samples": 5,
+      "foot_contact_error_px": 0.0,
+      "gaze_only_changes_pixels_and_not_anchors": true
+    }
+  ],
+  "hero_ground": [
+    {
+      "pose": "WALK",
+      "plant_samples": 172,
+      "max_error_px": 5.684341886080802e-14
+    },
+    {
+      "pose": "RUN",
+      "plant_samples": 174,
+      "max_error_px": 2.842170943040401e-14
+    }
+  ],
+  "reference_status": {
+    "sonic": "redrawn from supplied reference sheet",
+    "spongebob": "redrawn from supplied reference sheet",
+    "tom": "redrawn from supplied reference sheet",
+    "naruto": "redrawn from supplied reference sheet",
+    "goku": "redrawn from supplied reference sheet",
+    "pikachu": "redrawn from supplied reference sheet",
+    "oggy": "redrawn from supplied reference sheet",
+    "shinchan": "redrawn from supplied reference sheet",
+    "ben10": "redrawn from supplied reference sheet",
+    "doraemon": "redrawn using supplied December 25 pose sheet",
+    "motu": "redrawn using supplied December 25 pose sheet",
+    "patlu": "redrawn using supplied December 25 pose sheet",
+    "chhota_bheem": "illustrative only: pose sheet missing"
+  },
+  "limits": "Visual source samples and anchor geometry only. Facial emotion recognition and actual viewer satisfaction require human review. No exact Bheem pose sheet. No spoken dialogue or lip-sync; TALK is silent body and mouth gesture. No identity claim beyond reference-guided redraw."
+}

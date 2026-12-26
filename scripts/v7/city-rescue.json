@@ -1,0 +1,816 @@
+{
+  "version": 7,
+  "title": "Strength Is for Helping",
+  "story": "A frightened iron guardian pushes a runaway delivery cart toward a small fox. Yellow Hero stops it, faces the guardian, chooses kindness instead of taking revenge and helps the guardian open a jammed gate. All three go home together.",
+  "lesson": "Real strength protects others. Do not judge someone before seeing why they are afraid.",
+  "silent": true,
+  "music": "soft",
+  "scenes": [
+    {
+      "world": "city_street",
+      "seconds": 4.8,
+      "beat": "A cart is rolling towards a fox cornered at a barrier. Hero sees it and sprints to help.",
+      "change": "Fox endangered by rolling cart",
+      "transition": "cut",
+      "material": "concrete",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            95.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            310.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            555.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "cart",
+          "kind": "cart",
+          "pos": [
+            402.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        },
+        {
+          "id": "wall",
+          "kind": "barrier",
+          "pos": [
+            590.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "g",
+          "verb": "push",
+          "at": 0.0,
+          "dur": 3.3,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "metal",
+          "to": [
+            370.0,
+            812.0
+          ],
+          "target": "cart"
+        },
+        {
+          "actor": "h",
+          "verb": "run",
+          "at": 0.15,
+          "dur": 3.8,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            180.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "f",
+          "verb": "react",
+          "at": 0.7,
+          "dur": 2.7,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "concrete"
+        },
+        {
+          "actor": "h",
+          "verb": "react",
+          "at": 4.0,
+          "dur": 0.6,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "concrete"
+        }
+      ],
+      "focus": [
+        "h",
+        "cart",
+        "f"
+      ]
+    },
+    {
+      "world": "city_street",
+      "seconds": 5.0,
+      "beat": "Hero jumps next to the cart, pulls it back before it reaches the fox; the fox jumps clear.",
+      "change": "Cart stopped and fox saved",
+      "transition": "cut",
+      "material": "concrete",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            180.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            370.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            555.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "cart",
+          "kind": "cart",
+          "pos": [
+            462.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        },
+        {
+          "id": "wall",
+          "kind": "barrier",
+          "pos": [
+            590.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "h",
+          "verb": "jump",
+          "at": 0.0,
+          "dur": 1.5,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            421.0,
+            812.0
+          ],
+          "height": 206.0
+        },
+        {
+          "actor": "g",
+          "verb": "walk",
+          "at": 1.6,
+          "dur": 1.9,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            160.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "pull",
+          "at": 1.65,
+          "dur": 2.0,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "metal",
+          "to": [
+            355.0,
+            812.0
+          ],
+          "target": "cart"
+        },
+        {
+          "actor": "f",
+          "verb": "jump",
+          "at": 2.1,
+          "dur": 1.5,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            510.0,
+            812.0
+          ],
+          "height": 100.0
+        },
+        {
+          "actor": "h",
+          "verb": "look",
+          "at": 3.9,
+          "dur": 0.8,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "target": "f"
+        }
+      ],
+      "focus": [
+        "h",
+        "cart",
+        "f"
+      ]
+    },
+    {
+      "world": "city_street",
+      "seconds": 4.8,
+      "beat": "The scared guardian lunges. Hero blocks rather than attacking the fox and uses one controlled sword strike. Guardian staggers.",
+      "change": "Guardians attack stopped",
+      "transition": "cut",
+      "material": "concrete",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            300.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            473.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            555.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "cart",
+          "kind": "cart",
+          "pos": [
+            130.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        },
+        {
+          "id": "wall",
+          "kind": "barrier",
+          "pos": [
+            590.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "g",
+          "verb": "attack",
+          "at": 0.0,
+          "dur": 1.55,
+          "emotion": "angry",
+          "strength": 0.65,
+          "material": "stone",
+          "target": "h",
+          "power": "punch"
+        },
+        {
+          "actor": "h",
+          "verb": "block",
+          "at": 0.35,
+          "dur": 1.2,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "concrete",
+          "target": "g"
+        },
+        {
+          "actor": "h",
+          "verb": "walk",
+          "at": 1.6,
+          "dur": 0.4,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            350.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "attack",
+          "at": 2.05,
+          "dur": 1.5,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "metal",
+          "target": "g",
+          "power": "sword",
+          "effect": [
+            {
+              "target": "g",
+              "state": "stunned"
+            }
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "react",
+          "at": 3.75,
+          "dur": 0.85,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "concrete"
+        }
+      ],
+      "focus": [
+        "h",
+        "g",
+        "f"
+      ]
+    },
+    {
+      "world": "city_street",
+      "seconds": 5.0,
+      "beat": "Hero notices the guardian is frightened, finds a dropped apple and gives it to the guardian rather than fighting again.",
+      "change": "Hero chooses to help the guardian",
+      "transition": "cut",
+      "material": "concrete",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            350.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            525.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "fear",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            567.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "apple",
+          "kind": "apple",
+          "pos": [
+            375.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        },
+        {
+          "id": "cart",
+          "kind": "cart",
+          "pos": [
+            120.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "g",
+          "verb": "react",
+          "at": 0.0,
+          "dur": 2.2,
+          "emotion": "sad",
+          "strength": 0.65,
+          "material": "concrete"
+        },
+        {
+          "actor": "h",
+          "verb": "pickup",
+          "at": 0.1,
+          "dur": 1.05,
+          "emotion": "thinking",
+          "strength": 0.65,
+          "material": "concrete",
+          "target": "apple"
+        },
+        {
+          "actor": "h",
+          "verb": "walk",
+          "at": 1.25,
+          "dur": 1.2,
+          "emotion": "neutral",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            415.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "give",
+          "at": 2.5,
+          "dur": 1.6,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "target": "apple",
+          "recipient": "g"
+        },
+        {
+          "actor": "g",
+          "verb": "react",
+          "at": 3.0,
+          "dur": 1.6,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete"
+        }
+      ],
+      "focus": [
+        "h",
+        "g",
+        "apple"
+      ]
+    },
+    {
+      "world": "city_street",
+      "seconds": 5.2,
+      "beat": "Guardian lifts the jammed gate by working the lever, so Hero and fox can pass safely.",
+      "change": "Guardian repays kindness by freeing the exit",
+      "transition": "cut",
+      "material": "concrete",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            415.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            510.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "joy",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            570.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "gate",
+          "kind": "gate",
+          "pos": [
+            580.0,
+            812.0
+          ],
+          "state": "closed",
+          "scale": 1.0
+        },
+        {
+          "id": "lever",
+          "kind": "lever",
+          "pos": [
+            480.0,
+            812.0
+          ],
+          "state": "off",
+          "scale": 1.0
+        },
+        {
+          "id": "apple",
+          "kind": "apple",
+          "pos": [
+            510.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0,
+          "owner": "g"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "g",
+          "verb": "press",
+          "at": 0.0,
+          "dur": 1.45,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "concrete",
+          "target": "lever",
+          "effect": [
+            {
+              "target": "gate",
+              "state": "open"
+            }
+          ]
+        },
+        {
+          "actor": "g",
+          "verb": "walk",
+          "at": 1.5,
+          "dur": 1.25,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            250.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "f",
+          "verb": "jump",
+          "at": 1.8,
+          "dur": 1.4,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            552.0,
+            812.0
+          ],
+          "height": 45.0
+        },
+        {
+          "actor": "h",
+          "verb": "run",
+          "at": 2.3,
+          "dur": 1.5,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete",
+          "to": [
+            548.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "cheer",
+          "at": 4.0,
+          "dur": 1.0,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "concrete"
+        }
+      ],
+      "focus": [
+        "g",
+        "gate",
+        "h"
+      ]
+    },
+    {
+      "world": "classic_neighborhood",
+      "seconds": 5.2,
+      "beat": "In safety the guardian and Hero share a snack with the fox. Fox steals the spare piece, a harmless surprise.",
+      "change": "Kindness earns friendship and a comic payoff",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            190.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "g",
+          "kind": "golem",
+          "pos": [
+            470.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            306.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "apple",
+          "kind": "apple",
+          "pos": [
+            190.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0,
+          "owner": "h"
+        },
+        {
+          "id": "carrot",
+          "kind": "carrot",
+          "pos": [
+            416.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        },
+        {
+          "id": "bench",
+          "kind": "bench",
+          "pos": [
+            530.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "h",
+          "verb": "walk",
+          "at": 0.0,
+          "dur": 0.8,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            245.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "g",
+          "verb": "pickup",
+          "at": 0.2,
+          "dur": 1.2,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "carrot"
+        },
+        {
+          "actor": "h",
+          "verb": "give",
+          "at": 0.85,
+          "dur": 1.5,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "apple",
+          "recipient": "f"
+        },
+        {
+          "actor": "f",
+          "verb": "run",
+          "at": 2.4,
+          "dur": 1.05,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            353.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "g",
+          "verb": "react",
+          "at": 2.4,
+          "dur": 0.8,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt"
+        },
+        {
+          "actor": "h",
+          "verb": "cheer",
+          "at": 3.5,
+          "dur": 1.5,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt"
+        }
+      ],
+      "focus": [
+        "h",
+        "f",
+        "g"
+      ]
+    }
+  ]
+}

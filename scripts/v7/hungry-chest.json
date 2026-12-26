@@ -1,0 +1,625 @@
+{
+  "version": 7,
+  "title": "The Hungry Chest",
+  "story": "A birthday picnic chest seems alive in a block forest. Hero and Doraemon fear a monster, investigate, find a lonely hungry fox and share food. The fox cheekily steals the last samosa.",
+  "lesson": "Do not judge by appearances; share food and be kind.",
+  "silent": true,
+  "music": "soft",
+  "scenes": [
+    {
+      "world": "block_frontier",
+      "seconds": 4.5,
+      "beat": "A chest lid jumps open; Hero recoils. Doraemon arrives as the chest shakes.",
+      "change": "A mysterious moving chest appears",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            186.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "d",
+          "kind": "doraemon",
+          "pos": [
+            85.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            438.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "hidden"
+        }
+      ],
+      "objects": [
+        {
+          "id": "c",
+          "kind": "mimic",
+          "pos": [
+            432.0,
+            812.0
+          ],
+          "state": "closed",
+          "scale": 1.0
+        },
+        {
+          "id": "food",
+          "kind": "samosa",
+          "pos": [
+            310.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "h",
+          "verb": "run",
+          "at": 0.0,
+          "dur": 1.3,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            288.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "d",
+          "verb": "run",
+          "at": 0.25,
+          "dur": 2.5,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            185.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "f",
+          "verb": "push",
+          "at": 0.8,
+          "dur": 2.0,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "wood",
+          "to": [
+            510.0,
+            812.0
+          ],
+          "target": "c",
+          "effect": [
+            {
+              "target": "c",
+              "state": "open"
+            }
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "react",
+          "at": 1.4,
+          "dur": 2.0,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "dirt"
+        }
+      ],
+      "focus": [
+        "h",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "world": "block_frontier",
+      "seconds": 4.5,
+      "beat": "Chest slides away. Doraemon and Hero follow the sound; small crumbs hint that it is hungry.",
+      "change": "Chest escapes and a food clue appears",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            288.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "d",
+          "kind": "doraemon",
+          "pos": [
+            185.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            510.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "hidden"
+        }
+      ],
+      "objects": [
+        {
+          "id": "c",
+          "kind": "mimic",
+          "pos": [
+            504.0,
+            812.0
+          ],
+          "state": "open",
+          "scale": 1.0
+        },
+        {
+          "id": "food",
+          "kind": "samosa",
+          "pos": [
+            310.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "f",
+          "verb": "push",
+          "at": 0.0,
+          "dur": 1.9,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "wood",
+          "to": [
+            552.0,
+            812.0
+          ],
+          "target": "c"
+        },
+        {
+          "actor": "h",
+          "verb": "run",
+          "at": 0.0,
+          "dur": 1.85,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            412.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "d",
+          "verb": "run",
+          "at": 0.2,
+          "dur": 1.9,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            290.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "look",
+          "at": 2.05,
+          "dur": 1.8,
+          "emotion": "thinking",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "food"
+        }
+      ],
+      "focus": [
+        "h",
+        "c",
+        "food"
+      ]
+    },
+    {
+      "world": "block_frontier",
+      "seconds": 4.7,
+      "beat": "Hero safely opens the chest. The creature inside is just a scared fox.",
+      "change": "The monster is actually a hungry fox",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            412.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "d",
+          "kind": "doraemon",
+          "pos": [
+            290.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            544.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "hidden"
+        }
+      ],
+      "objects": [
+        {
+          "id": "c",
+          "kind": "chest",
+          "pos": [
+            540.0,
+            812.0
+          ],
+          "state": "closed",
+          "scale": 1.0
+        },
+        {
+          "id": "food",
+          "kind": "samosa",
+          "pos": [
+            360.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "h",
+          "verb": "walk",
+          "at": 0.0,
+          "dur": 1.0,
+          "emotion": "determined",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            474.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "open",
+          "at": 1.1,
+          "dur": 1.8,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "c",
+          "effect": [
+            {
+              "target": "c",
+              "state": "open"
+            },
+            {
+              "target": "f",
+              "state": "visible"
+            }
+          ]
+        },
+        {
+          "actor": "f",
+          "verb": "jump",
+          "at": 2.0,
+          "dur": 1.7,
+          "emotion": "fear",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            500.0,
+            812.0
+          ],
+          "height": 65.0
+        },
+        {
+          "actor": "d",
+          "verb": "react",
+          "at": 2.65,
+          "dur": 1.8,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt"
+        }
+      ],
+      "focus": [
+        "h",
+        "c",
+        "f"
+      ]
+    },
+    {
+      "world": "block_frontier",
+      "seconds": 5.0,
+      "beat": "Doraemon picks up food. Hero calms the fox, and Doraemon shares the snack.",
+      "change": "Kindness replaces fear",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            474.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "d",
+          "kind": "doraemon",
+          "pos": [
+            314.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            500.0,
+            812.0
+          ],
+          "face": -1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "c",
+          "kind": "chest",
+          "pos": [
+            540.0,
+            812.0
+          ],
+          "state": "open",
+          "scale": 1.0
+        },
+        {
+          "id": "food",
+          "kind": "samosa",
+          "pos": [
+            334.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "d",
+          "verb": "pickup",
+          "at": 0.0,
+          "dur": 1.2,
+          "emotion": "thinking",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "food"
+        },
+        {
+          "actor": "h",
+          "verb": "look",
+          "at": 0.6,
+          "dur": 2.0,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "f"
+        },
+        {
+          "actor": "d",
+          "verb": "walk",
+          "at": 1.3,
+          "dur": 1.3,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            438.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "d",
+          "verb": "give",
+          "at": 2.75,
+          "dur": 1.7,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "target": "food",
+          "recipient": "f"
+        }
+      ],
+      "focus": [
+        "h",
+        "d",
+        "f"
+      ]
+    },
+    {
+      "world": "woodland",
+      "seconds": 5.3,
+      "beat": "In the forest picnic the fox walks away with the food; Hero and Doraemon laugh.",
+      "change": "Funny friendship payoff",
+      "transition": "cut",
+      "material": "dirt",
+      "actors": [
+        {
+          "id": "h",
+          "kind": "hero",
+          "pos": [
+            174.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "d",
+          "kind": "doraemon",
+          "pos": [
+            309.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        },
+        {
+          "id": "f",
+          "kind": "fox",
+          "pos": [
+            434.0,
+            812.0
+          ],
+          "face": 1,
+          "emotion": "neutral",
+          "state": "visible"
+        }
+      ],
+      "objects": [
+        {
+          "id": "food",
+          "kind": "samosa",
+          "pos": [
+            434.0,
+            812.0
+          ],
+          "state": "visible",
+          "scale": 1.0,
+          "owner": "f"
+        },
+        {
+          "id": "c",
+          "kind": "chest",
+          "pos": [
+            530.0,
+            812.0
+          ],
+          "state": "open",
+          "scale": 1.0
+        }
+      ],
+      "actions": [
+        {
+          "actor": "f",
+          "verb": "run",
+          "at": 0.0,
+          "dur": 3.0,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt",
+          "to": [
+            549.0,
+            812.0
+          ]
+        },
+        {
+          "actor": "h",
+          "verb": "react",
+          "at": 0.2,
+          "dur": 1.3,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt"
+        },
+        {
+          "actor": "d",
+          "verb": "react",
+          "at": 0.4,
+          "dur": 1.5,
+          "emotion": "surprise",
+          "strength": 0.65,
+          "material": "dirt"
+        },
+        {
+          "actor": "h",
+          "verb": "cheer",
+          "at": 2.0,
+          "dur": 2.8,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt"
+        },
+        {
+          "actor": "d",
+          "verb": "cheer",
+          "at": 2.1,
+          "dur": 2.6,
+          "emotion": "joy",
+          "strength": 0.65,
+          "material": "dirt"
+        }
+      ],
+      "focus": [
+        "h",
+        "d",
+        "f"
+      ]
+    }
+  ]
+}
