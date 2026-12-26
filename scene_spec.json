@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "Dungeon Rush: the Hammer Counter",
+  "duration_seconds": 15,
+  "fps": 30,
+  "resolution": [540, 960],
+  "wordless": true,
+  "style": "2D articulated Yellow Hero in a real 3D voxel dungeon, 3D enemies and objects, original visuals",
+  "beats": [
+    {"range": [0, 1.5], "name": "hook", "action": "Hero is airborne, cyan sword ready, a 3D slime lunges. Hero strikes downward and lands."},
+    {"range": [1.5, 4.5], "name": "first_try", "action": "Hero runs, leaps over a bone guard's sweep, counters with a cyan slash."},
+    {"range": [4.5, 8.25], "name": "backfire", "action": "An armored golem blocks the sword, hits Hero backwards; Hero slides under a second slam."},
+    {"range": [8.25, 12.75], "name": "environment_climax", "action": "Hero jumps onto a stone ledge, switches from sword to hammer, dives and cracks the golem's glowing weak point."},
+    {"range": [12.75, 15], "name": "payoff_tag", "action": "The boss falls apart, Hero raises hammer, a tiny slime bounces up behind him. He turns in surprise."}
+  ],
+  "shots": [
+    {"frames": [1, 45], "mode":"CLOSE_IMPACT", "center":[-3.8,-2.6],"ortho":[5.9,5.45], "look_z":[1.35,1.25], "mood":"amber"},
+    {"frames": [46, 105], "mode":"TRACK_MID", "center":[-2.8,-0.8],"ortho":[6.0,5.8],"look_z":[1.3,1.4],"mood":"teal"},
+    {"frames": [106, 135], "mode":"CLOSE_IMPACT", "center":[-0.45,0.0],"ortho":[5.8,5.25],"look_z":[1.25,1.45],"mood":"amber"},
+    {"frames": [136, 195], "mode":"LOW_HERO", "center":[1.3,2.25],"ortho":[7.6,7.2],"look_z":[1.5,1.5],"mood":"danger"},
+    {"frames": [196, 247], "mode":"WIDE_ESTABLISH", "center":[2.0,1.6],"ortho":[7.2,7.6],"look_z":[1.2,1.2],"mood":"danger"},
+    {"frames": [248, 307], "mode":"TRACK_MID", "center":[1.4,2.7],"ortho":[7.5,7.2],"look_z":[1.2,2.3],"mood":"climax"},
+    {"frames": [308, 367], "mode":"CLOSE_IMPACT", "center":[3.1,3.55],"ortho":[7.3,6.25],"look_z":[2.15,1.55],"mood":"climax"},
+    {"frames": [368, 405], "mode":"TRACK_MID", "center":[3.45,3.65],"ortho":[6.4,6.1],"look_z":[1.5,1.3],"mood":"relief"},
+    {"frames": [406, 450], "mode":"CLOSE_IMPACT", "center":[3.8,3.2],"ortho":[5.8,5.0],"look_z":[1.25,1.1],"mood":"relief"}
+  ],
+  "impacts": [
+    {"frame": 27, "attacker":"hero", "target":"slime", "weapon":"sword", "point":[-3.05,0.05,0.65], "strength":0.76, "hitstop":4, "flash":1},
+    {"frame": 122, "attacker":"hero", "target":"guard", "weapon":"sword", "point":[0.0,0.0,1.15], "strength":0.84, "hitstop":4, "flash":1},
+    {"frame": 181, "attacker":"hero", "target":"golem_shield", "weapon":"sword", "point":[2.35,0.0,1.45], "strength":0.8, "hitstop":4, "flash":1},
+    {"frame": 207, "attacker":"golem", "target":"hero", "weapon":"punch", "point":[1.65,-0.25,1.2], "strength":0.88, "hitstop":4, "flash":1},
+    {"frame": 239, "attacker":"golem", "target":"ground", "weapon":"slam", "point":[2.55,0.0,0.11], "strength":0.83, "hitstop":4, "flash":1},
+    {"frame": 335, "attacker":"hero", "target":"golem_core", "weapon":"mallet", "point":[3.25,0.0,1.8], "strength":0.96, "hitstop":4, "flash":1}
+  ],
+  "physics": {"anticipation_frames":4,"smear_frames":2,"hitstop_frames":4,"flash_frames":1,"contact_shadows":true,"particles":"directional cubic debris","secondary_motion":"scarf trail from articulated pose","squash_stretch":true},
+  "audio": {"ambience":"very soft cave air and distant torch crackle","music":"quiet original instrumental, ducked; no recognizable music", "vocal_clips":false,"silence_drops_seconds":[[5.60,6.0],[10.73,11.13]],"sfx":"material-matched recorded CC0 footsteps, jumps, sword whoosh/clash, body and stone impact, slide, hammer, debris; no reaction voices"}
+}
