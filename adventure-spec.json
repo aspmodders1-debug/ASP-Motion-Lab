@@ -322,7 +322,7 @@
         0.66
       ],
       "strength": 0.85,
-      "hitstop": 4,
+      "hitstop": 3,
       "flash": 1
     }
   ],
@@ -336,8 +336,8 @@
     "depth": "3D voxel mountains, river gorge, pixel textures, moving hinge, camera yaw"
   },
   "audio": {
-    "ambience": "soft cold wind and distant water, no speech",
-    "music": "quiet original procedural score",
+    "ambience": "very soft filtered cave wind; no prolonged creaking",
+    "music": "quiet original score, soft warm isolated chord at safe reunion (frame 399)",
     "vocal_clips": false,
     "silence_drops_seconds": [
       [
@@ -349,5 +349,16 @@
         8.8
       ]
     ]
+  },
+  "polish": {
+    "version": "Frostbridge polish V2",
+    "preserve_world_story_and_camera": true,
+    "bridge_collision": "hero depth lane around upright bridge, conservative geometry AABB collision test each frame",
+    "fox_stop": "ease to x=-1.75, stationary by frame 399, hero final x=-2.90; center gap about 1.15 units",
+    "rig": "solid orange-yellow 2D limb fills with smooth rounded ends, no heavy outline on figure, preserve visor and scarf identity",
+    "fall": "frantic distinctly animated hands and feet with stretch in frames 115-139; 186 landing squash and snow particles",
+    "lever_hit": "3 exact hitstop frames, one white spark, 2 smear frames, subtle camera shake",
+    "audio": "remove long gear and door creak; brief recorded wood and stone contact, soft original warm single chord at safe crossing, subdued cave wind",
+    "fog": "depth-based cool blue-gray mist only on far world geometry"
   }
 }

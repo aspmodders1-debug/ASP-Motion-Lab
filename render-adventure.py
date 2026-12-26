@@ -8,7 +8,7 @@ from pathlib import Path
 from mathutils import Vector
 from math import sin,cos,pi,sqrt,atan2
 ROOT=Path(__file__).resolve().parent
-p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,default=ROOT/'adventure-spec.json');p.add_argument('--output',type=Path,default=Path('output'));p.add_argument('--engine',default='EEVEE',choices=['EEVEE','CYCLES']);p.add_argument('--width',type=int,default=540);p.add_argument('--height',type=int,default=960);p.add_argument('--samples',type=int,default=8);p.add_argument('--preview',action='store_true');p.add_argument('--denoise',action='store_true');p.add_argument('--assemble-only',action='store_true');p.add_argument('--audio-only',action='store_true');p.add_argument('--frames-only',action='store_true');p.add_argument('--start',type=int,default=1);p.add_argument('--end',type=int,default=450);p.add_argument('--v7-dir',type=Path,default=ROOT/'scripts'/'v7');args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,default=ROOT/'adventure-spec.json');p.add_argument('--output',type=Path,default=Path('output'));p.add_argument('--engine',default='EEVEE',choices=['EEVEE','CYCLES']);p.add_argument('--width',type=int,default=540);p.add_argument('--height',type=int,default=960);p.add_argument('--samples',type=int,default=8);p.add_argument('--preview',action='store_true');p.add_argument('--validate-only',action='store_true');p.add_argument('--denoise',action='store_true');p.add_argument('--assemble-only',action='store_true');p.add_argument('--audio-only',action='store_true');p.add_argument('--frames-only',action='store_true');p.add_argument('--start',type=int,default=1);p.add_argument('--end',type=int,default=450);p.add_argument('--v7-dir',type=Path,default=ROOT/'scripts'/'v7');args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 SPEC=json.loads(args.spec.read_text());FPS=SPEC['fps'];FR=int(FPS*SPEC['duration_seconds']);OUT=args.output.resolve();OUT.mkdir(parents=True,exist_ok=True);FOLDER=OUT/'frames';FOLDER.mkdir(exist_ok=True)
 assert SPEC['wordless'] and FPS==30 and FR==450 and len(SPEC['beats'])==5
 assert SPEC['shots'][0]['frames'][0]==1 and SPEC['shots'][-1]['frames'][1]==FR
@@ -155,26 +155,29 @@ snowflakes=[cube('Snow mote',(R.uniform(-9,9),R.uniform(-2,6),R.uniform(.3,7)),(
 flake_base=[tuple(o.location) for o in snowflakes]
 # camera moves in genuine 3D using orthographic projection and low-angle shifts.
 camd=bpy.data.cameras.new('Cinematic camera');camera=bpy.data.objects.new('Cinematic camera',camd);scene.collection.objects.link(camera);camd.type='ORTHO';camd.lens=45;scene.camera=camera;camd.clip_end=100
+# Cool blue-gray depth mist (world-space distance pass, not a foreground wash).
+scene.view_layers[0].use_pass_mist=True;scene.world.mist_settings.start=14.0;scene.world.mist_settings.depth=22.0;scene.world.mist_settings.falloff='LINEAR'
+scene.use_nodes=True;nt=scene.node_tree;nt.nodes.clear();rl=nt.nodes.new('CompositorNodeRLayers');fac=nt.nodes.new('CompositorNodeMath');fac.operation='MULTIPLY';fac.inputs[1].default_value=.66;blend=nt.nodes.new('CompositorNodeMixRGB');blend.blend_type='MIX';blend.inputs[2].default_value=(.30,.43,.54,1);comp=nt.nodes.new('CompositorNodeComposite');nt.links.new(rl.outputs['Mist'],fac.inputs[0]);nt.links.new(fac.outputs[0],blend.inputs[0]);nt.links.new(rl.outputs['Image'],blend.inputs[1]);nt.links.new(blend.outputs[0],comp.inputs['Image'])
 # Flat 2D meshes on XZ planes: local vertices updated each frame.
 def poly_obj(name,n,material):
  m=bpy.data.meshes.new(name+' mesh');m.from_pydata([(0,0,0)]*n,[],[list(range(n))]);m.materials.append(material);o=bpy.data.objects.new(name,m);scene.collection.objects.link(o);return o
 def setpoly(o,pts,y):
  for v,(x,z) in zip(o.data.vertices,pts):v.co=(x,y,z)
  o.data.update()
-def circlepts(x,z,rx,rz,n=28):return [(x+rx*cos(2*pi*i/n),z+rz*sin(2*pi*i/n)) for i in range(n)]
+def circlepts(x,z,rx,rz,n=48):return [(x+rx*cos(2*pi*i/n),z+rz*sin(2*pi*i/n)) for i in range(n)]
 def rectpts(x,z,w,h):return [(x-w/2,z-h/2),(x+w/2,z-h/2),(x+w/2,z+h/2),(x-w/2,z+h/2)]
-def capsulepts(a,b,w,n=10):
+def capsulepts(a,b,w,n=20):
  dx,dz=b[0]-a[0],b[1]-a[1];th=atan2(dz,dx);r=w/2
  return [(a[0]+r*cos(th+pi/2+pi*i/(n-1)),a[1]+r*sin(th+pi/2+pi*i/(n-1))) for i in range(n)]+[(b[0]+r*cos(th-pi/2+pi*i/(n-1)),b[1]+r*sin(th-pi/2+pi*i/(n-1))) for i in range(n)]
 class FlatRig:
  def __init__(self):
   self.parts={};self.shape={};self.y=-.68
   for name in ['far_upper_arm','far_forearm','far_thigh','far_shin','near_thigh','near_shin','torso','near_upper_arm','near_forearm']:
-   self.parts[name]=(poly_obj(name+' outline',20,outline),poly_obj(name+' flat fill',20,goldshade if name.startswith('far') else gold))
-  for name,n,m in [('head_o',28,outline),('head',28,gold),('head_high',28,goldhi),('visor_o',4,outline),('visor',4,visor),('glint',4,visglint),('eye1',4,eye),('eye2',4,eye),('scarf_o',6,outline),('scarf',6,scarf),('scarf_tail_o',6,outline),('scarf_tail',6,scarflight),('sword_o',6,outline),('sword',6,swordcyan),('blade_facet',4,swordlight),('grip',4,hammerwood),('cross',4,hammermat),('mallet_o',4,outline),('mallet',4,hammermat),('mallet_facet',4,swordlight),('mouth',4,outline)]:self.shape[name]=poly_obj(name,n,m)
+   self.parts[name]=(poly_obj(name+' hidden contour',40,outline),poly_obj(name+' seamless solid',40,gold))
+  for name,n,m in [('head_o',48,outline),('head',48,gold),('head_high',48,goldhi),('visor_o',4,outline),('visor',4,visor),('glint',4,visglint),('eye1',4,eye),('eye2',4,eye),('scarf_o',6,outline),('scarf',6,scarf),('scarf_tail_o',6,outline),('scarf_tail',6,scarflight),('sword_o',6,outline),('sword',6,swordcyan),('blade_facet',4,swordlight),('grip',4,hammerwood),('cross',4,hammermat),('mallet_o',4,outline),('mallet',4,hammermat),('mallet_facet',4,swordlight),('mouth',4,outline)]:self.shape[name]=poly_obj(name,n,m)
   self.last_tip=None
  def segment(self,k,a,b,width,layer):
-  o,i=self.parts[k];setpoly(o,capsulepts(a,b,width+.045),self.y-layer);setpoly(i,capsulepts(a,b,width),self.y-layer-.008)
+  o,i=self.parts[k];o.hide_render=True;setpoly(i,capsulepts(a,b,width+.018),self.y-layer-.008)
  def shape_set(self,k,pts,layer,vis=True):
   o=self.shape[k];o.hide_render=not vis
   if vis:setpoly(o,pts,self.y-layer)
@@ -192,13 +195,13 @@ class FlatRig:
   for side,layer in [('far',.015),('near',.040)]:
    self.segment(side+'_thigh',hip,J[side+'_knee'],.19,layer);self.segment(side+'_shin',J[side+'_knee'],J[side+'_foot'],.17,layer+.002)
   self.segment('torso',hip,sh,.29,.062);self.segment('near_upper_arm',sh,el,.165,.08);self.segment('near_forearm',el,hand,.155,.082)
-  hx,hz=head;r=.325;rx=r*scale_x;rz=r*scale_z;self.shape_set('head_o',circlepts(hx,hz,rx+.025,rz+.025),.085);self.shape_set('head',circlepts(hx,hz,rx,rz),.09);self.shape_set('head_high',circlepts(hx-.12*scale_x,hz+.12*scale_z,.085,.026),.096)
+  hx,hz=head;r=.325;rx=r*scale_x;rz=r*scale_z;self.shape_set('head_o',circlepts(hx,hz,rx+.025,rz+.025),.085,False);self.shape_set('head',circlepts(hx,hz,rx,rz),.09);self.shape_set('head_high',circlepts(hx-.12*scale_x,hz+.12*scale_z,.085,.026),.096,False)
   self.shape_set('visor_o',rectpts(hx+face*.025,hz+.025,.517*scale_x,.225*scale_z),.097);self.shape_set('visor',rectpts(hx+face*.025,hz+.025,.48*scale_x,.19*scale_z),.102);self.shape_set('glint',rectpts(hx-.10,hz+.094,.16,.024),.108)
   eh=.105 if emotion=='surprise' else .077 if emotion=='determined' else .035;shift=face*.035
   self.shape_set('eye1',rectpts(hx-.105+shift,hz+.02,.066,eh),.114);self.shape_set('eye2',rectpts(hx+.10+shift,hz+.02,.066,eh),.114)
   self.shape_set('mouth',rectpts(hx+face*.035,hz-.14,.088,.045 if emotion=='surprise' else .02),.11)
-  sx,sz=sh;sc=[(sx-.20,sz+.08),(sx+.20,sz+.08),(sx+.23,sz-.09),(sx+.04,sz-.15),(sx-.12,sz-.12),(sx-.22,sz-.05)];self.shape_set('scarf_o',sc,.100);self.shape_set('scarf',[(sx+(a-sx)*.88,sz+(b-sz)*.82) for a,b in sc],.106)
-  tail=face*(-.48-.12*min(1,abs(scarf_vel)));wave=.11*sin(CURRENT_F*.27);pts=[(sx-face*.08,sz+.02),(sx+tail*.56,sz+.07+wave),(sx+tail,sz+.02+wave),(sx+tail*.84,sz-.09+wave),(sx+tail*.55,sz-.11+wave),(sx-face*.08,sz-.08)];self.shape_set('scarf_tail_o',[(sx+(a-sx)*1.04,sz+(b-sz)*1.15) for a,b in pts],.073);self.shape_set('scarf_tail',pts,.078)
+  sx,sz=sh;sc=[(sx-.20,sz+.08),(sx+.20,sz+.08),(sx+.23,sz-.09),(sx+.04,sz-.15),(sx-.12,sz-.12),(sx-.22,sz-.05)];self.shape_set('scarf_o',sc,.100,False);self.shape_set('scarf',[(sx+(a-sx)*.88,sz+(b-sz)*.82) for a,b in sc],.106)
+  tail=face*(-.48-.12*min(1,abs(scarf_vel)));wave=.11*sin(CURRENT_F*.27);pts=[(sx-face*.08,sz+.02),(sx+tail*.56,sz+.07+wave),(sx+tail,sz+.02+wave),(sx+tail*.84,sz-.09+wave),(sx+tail*.55,sz-.11+wave),(sx-face*.08,sz-.08)];self.shape_set('scarf_tail_o',[(sx+(a-sx)*1.04,sz+(b-sz)*1.15) for a,b in pts],.073,False);self.shape_set('scarf_tail',pts,.078)
   # Weapon remains flat in the hero plane; grip follows wrist, blade/hilt are separate shapes.
   nx,nz=-s,c;wp=lambda along,across:(hand[0]+c*along+nx*across,hand[1]+s*along+nz*across)
   blade=[wp(.08,-.11),wp(.77,-.11),wp(l,0),wp(.77,.11),wp(.08,.11),wp(-.015,0)]
@@ -224,7 +227,7 @@ P={
  'cheer':pose(near_elbow=(.25,1.46),near_hand=(.42,1.77),far_elbow=(-.22,1.47),far_hand=(-.43,1.78)),
  'surprise':pose(shoulder=(-.05,1.2),head=(-.10,1.65),near_elbow=(.20,1.42),near_hand=(.42,1.55),far_elbow=(-.23,1.39),far_hand=(-.42,1.52))}
 rig=FlatRig()
-ROOT_KEYS=[(1,(-3.65,-.0,-.35)),(36,(-3.50,0,-.35)),(45,(-3.3,0,-.35)),(61,(-2.55,0,-.28)),(78,(-1.90,0,-.13)),(87,(-1.45,.25,-.04)),(98,(-.68,1.05,.05)),(112,(.06,.05,.05)),(115,(.10,.0,.05)),(119,(.10,.0,.05)),(133,(.08,-.36,.05)),(139,(-.03,.26,.02)),(157,(-.55,1.04,-.13)),(176,(-1.54,.26,-.26)),(186,(-1.8,0,-.30)),(195,(-1.97,0,-.30)),(207,(-2.42,0,-.32)),(220,(-3.05,0,-.39)),(239,(-3.92,0,-.36)),(251,(-4.05,0,-.30)),(265,(-4.02,0,-.25)),(269,(-4.02,0,-.25)),(290,(-3.94,0,-.34)),(318,(-3.92,0,-.34)),(347,(-3.42,0,-.30)),(377,(-2.9,0,-.26)),(392,(-2.95,0,-.30)),(450,(-2.90,0,-.30))]
+ROOT_KEYS=[(1,(-3.65,-.0,-.35)),(36,(-3.50,0,-.35)),(45,(-3.3,0,-.35)),(61,(-2.55,0,-1.30)),(78,(-1.90,0,-1.40)),(87,(-1.45,.25,-1.40)),(98,(-.68,1.05,-1.40)),(103,(-.40,.79,-.86)),(112,(.06,.05,.05)),(115,(.10,.0,.05)),(119,(.10,.0,.05)),(133,(.08,-.36,.05)),(139,(-.03,.26,.02)),(147,(-.20,.80,-.76)),(157,(-.55,1.04,-1.40)),(176,(-1.54,.26,-1.40)),(186,(-1.8,0,-1.40)),(195,(-1.97,0,-1.40)),(207,(-2.42,0,-1.20)),(220,(-3.05,0,-.39)),(239,(-3.92,0,-.36)),(251,(-4.05,0,-.30)),(265,(-4.02,0,-.25)),(269,(-4.02,0,-.25)),(290,(-3.94,0,-.34)),(318,(-3.92,0,-.34)),(347,(-3.42,0,-.30)),(377,(-2.9,0,-.26)),(392,(-2.95,0,-.30)),(450,(-2.90,0,-.30))]
 POSE_KEYS=[(1,'ready'),(18,'surprise'),(40,'ready'),(46,'runA'),(53,'runB'),(61,'runA'),(68,'runB'),(78,'crouch'),(83,'jump'),(101,'jump'),(115,'crouch'),(119,'crouch'),(128,'recoil'),(133,'crouch'),(139,'jump'),(166,'jump'),(186,'crouch'),(195,'slide'),(205,'ready'),(210,'runA'),(220,'runB'),(230,'runA'),(240,'ready'),(258,'windup'),(261,'windup'),(263,'strike'),(265,'strike'),(269,'strike'),(282,'ready'),(318,'ready'),(333,'runA'),(340,'runB'),(347,'runA'),(357,'runB'),(377,'ready'),(392,'crouch'),(405,'cheer'),(423,'surprise'),(450,'ready')]
 def joints(f):
  for (a,pa),(b,pb) in zip(POSE_KEYS,POSE_KEYS[1:]):
@@ -233,12 +236,15 @@ def joints(f):
  return P[POSE_KEYS[-1][1]]
 ANGLE_KEYS=[(1,.9),(245,1.2),(258,2.5),(261,2.3),(263,.8),(265,-.55),(269,-.55),(281,.2),(335,.2),(377,.55),(405,1.4),(430,.5),(450,.3)]
 particles=[cube('Ice debris',(0,0,-20),(.09,.09,.09),icebright if i%2 else snow[i%3]) for i in range(32)]
-trail=[poly_obj('Hammer smear '+str(i),4,smearmat) for i in range(4)]
+trail=[poly_obj('Hammer curved smear '+str(i),4,smearmat) for i in range(6)]
+land_dust=[cube('Landing snow powder',(0,0,-20),(.08,.08,.08),snow[j%3]) for j in range(22)]
+white_sparks=[cube('Crisp white lever spark',(0,0,-20),(.06,.06,.10),white) for j in range(12)]
+
 shadow=ball('Hero contact shadow',(0,-.35,.009),(.39,.15,.006),edge)
 camera_log=[];contact_log=[];IMPACTS={e['frame']:e for e in SPEC['impacts']}
 def freeze(f):
  for k,e in IMPACTS.items():
-  if 0<=f-k<4:return k,e
+  if 0<=f-k<e['hitstop']:return k,e
  return f,None
 
 def drawfox(x,y,z,face,f,carry=False):
@@ -246,7 +252,7 @@ def drawfox(x,y,z,face,f,carry=False):
  pos=lambda a,b,c:(x+face*a,y+b,z+c)
  centers={'body':pos(0,0,.33),'head':pos(.38,0,.47),'muzzle':pos(.57,0,.39),'ear1':pos(.28,-.10,.69),'ear2':pos(.28,.10,.69),'eye1':pos(.44,-.185,.50),'eye2':pos(.44,.185,.50),'tail':pos(-.48,0,.47),'tip':pos(-.69,0,.53)}
  for j,k in enumerate(['leg0','leg1','leg2','leg3']):
-  df=.065*sin(f*.33+j*pi/2) if 330<=f<=395 else 0;centers[k]=pos((.17 if j<2 else -.18)+df,(-.105 if j%2==0 else .105),.13+abs(df)*.4)
+  df=.065*sin(f*.33+j*pi/2)*clamp((399-f)/13) if 330<=f<399 else 0;centers[k]=pos((.17 if j<2 else -.18)+df,(-.105 if j%2==0 else .105),.13+abs(df)*.4)
  for k,o in fox_parts.items():o.location=centers[k];o.rotation_euler=(0,face*.18*sin(f*.18),0) if k in ('tail','tip') else (0,0,0)
  if carry:gem.location=pos(.66,0,.39)
  else:gem.location=(2.4,.05,.12)
@@ -266,14 +272,23 @@ def motion(f):
  if impact and impact['target']=='bridge_lever':
   tx,ty,tz=impact['point'];y=ty-(tx-x)*math.tan(theta);u=cos(theta)*(tx-x)+sin(theta)*(ty-y);target=(x+u,tz)
  sx=sz=1.
- for k in (115,186,195):
+ for k in (115,195):
   v=1-abs(tf-k)/4
   if v>0:sx=1+.2*v;sz=1-.17*v
+ v=1-abs(tf-186)/6
+ if v>0:sx=1+.26*v;sz=1-.25*v
  for k in (83,139):
   v=1-abs(tf-k)/4
   if v>0:sx=1-.12*v;sz=1+.16*v
  emotion='surprise' if 1<=tf<=36 or 119<=tf<=194 or 414<=tf<=433 else 'joy' if tf>=392 else 'determined'
- rig.pose(x,z,y,face,joints(tf),sx,sz,vel,weapon,angle,target,emotion)
+ j=joints(tf)
+ # The ice block gives way: quickly alternating limb arcs, clear vertical stretch.
+ if 116<=tf<=143:
+  u=(tf-116)/27;blend_fall=sin(pi*clamp(u));phase=(tf-116)*.73
+  sx*=1-.10*blend_fall;sz*=1+.19*blend_fall
+  for name,dx,dz in [('near_elbow',.13,.16),('near_hand',.20,.27),('far_elbow',-.13,.16),('far_hand',-.20,.27),('near_knee',.14,-.09),('near_foot',.20,-.14),('far_knee',-.14,-.09),('far_foot',-.20,-.14)]:
+   a,b=j[name];ph=phase+(pi if name.startswith('far') else 0);j[name]=(a+dx*blend_fall*sin(ph),b+dz*blend_fall*cos(ph))
+ hero_stretch=sz;rig.pose(x,z,y,face,j,sx,sz,vel,weapon,angle,target,emotion)
  # Rotate in the physical XY plane but preserve the exact 2D silhouette. Same rotation
  # applies to every joint, visor, scarf and weapon. Thus camera angle can change freely.
  objs=[o for pair in rig.parts.values() for o in pair]+list(rig.shape.values());ct=cos(theta);st=sin(theta)
@@ -282,12 +297,28 @@ def motion(f):
   for v in o.data.vertices:
    vx,vy,vz=v.co;dx=vx-x;dy=vy-y;v.co=(x+ct*dx-st*dy,y+st*dx+ct*dy,vz)
   o.data.update()
+ # Upright bridge: conservative envelope includes planks, beams and pivot margin.
+ # A real planned depth lane handles passage; final guard enforces zero overlap even during animated poses.
+ body=[o for pair in rig.parts.values() for o in pair if not o.hide_render]+[o for o in rig.shape.values() if not o.hide_render]
+ def bounds():
+  v=[tuple(vertex.co) for obj in body for vertex in obj.data.vertices];return [(min(q[k] for q in v),max(q[k] for q in v)) for k in range(3)]
+ doorx=(-1.70,-1.31);doory=(-.70,.80);doorz=(-.10,3.22);bb=bounds();corr=0.0
+ def overlap(one,two):return one[0]<two[1] and one[1]>two[0]
+ if tf<278 and overlap(bb[0],doorx) and overlap(bb[2],doorz) and overlap(bb[1],doory):
+  corr=-.78-bb[1][1]
+  for o in body:
+   for v in o.data.vertices:v.co.y+=corr
+   o.data.update()
+  y+=corr;bb=bounds()
+ collision=bool(tf<278 and overlap(bb[0],doorx) and overlap(bb[1],doory) and overlap(bb[2],doorz))
+ if collision:raise ValueError('Upright bridge collision at frame '+str(f))
  if target and f==impact['frame']:
+
   tipx,tipz=rig.last_tip;tip=(x+ct*(tipx-x),y+st*(tipx-x),tipz);err=math.dist(tip,impact['point']);contact_log.append({'frame':f,'target':'bridge_lever','blade_tip_error_world':round(err,4)})
  for o in trail:o.hide_render=True
  if 263<=tf<265:
   for j,o in enumerate(trail):
-   tx,tz=rig.last_tip;setpoly(o,[(x+.1,z+1.1+j*.08),(tx,tz+.12*j),(tx+.06,tz+.12*j+.05),(x+.14,z+1.20+j*.08)],y-.20);o.hide_render=False
+   tx,tz=rig.last_tip;cx0=x+.16;cz0=z+1.19;rad=math.hypot(tx-cx0,tz-cz0);ang0=atan2(tz-cz0,tx-cx0);a0=ang0+j*.20;a1=a0+.20;outer=rad+.05;inner=max(.02,rad-.065);setpoly(o,[(cx0+outer*cos(a0),cz0+outer*sin(a0)),(cx0+outer*cos(a1),cz0+outer*sin(a1)),(cx0+inner*cos(a1),cz0+inner*sin(a1)),(cx0+inner*cos(a0),cz0+inner*sin(a0))],y-.20);o.hide_render=False
  # True collapsing ice platform and falling cubic debris; no fake vanish before impact.
  fall=clamp((tf-119)/31);zz=-.30-5.8*fall*fall;step.location.z=zz;step_cap.location.z=zz+.322;step.rotation_euler.y=fall*.5;step_cap.rotation_euler.y=fall*.5;step.hide_render=step_cap.hide_render=tf>150
  # Hinge is real 3D rigid transform. Lever pivots at its base, cable visibly changes state.
@@ -301,9 +332,19 @@ def motion(f):
  for o,d,dy,dz in bridge:
   o.location=(hinge_x+d*cos(ang)+dz*sin(ang),hinge_y+dy,hinge_z-d*sin(ang)+dz*cos(ang));o.rotation_euler.y=ang
  # Fox follows the wood surface only after the bridge is fully horizontal.
- fx=sample([(1,3.15),(40,3.24),(100,3.10),(200,3.13),(329,3.02),(344,2.2),(367,.35),(395,-2.05),(410,-2.25),(450,-2.22)],tf,False)
- fz=.10 if 338<=tf<=385 else .03;fz+=.045*abs(sin(tf*.36)) if 330<=tf<=395 else 0
- drawfox(fx,.07,fz,-1,tf,carry=tf>=330)
+ fx=sample([(1,3.15),(40,3.24),(100,3.10),(200,3.13),(329,3.02),(344,2.2),(367,.35),(385,-1.20),(399,-1.75),(450,-1.75)],tf,True)
+ fz=.10 if 338<=tf<=385 else .03;fz+=.045*abs(sin(tf*.36))*clamp((399-tf)/13) if 330<=tf<399 else 0
+ drawfox(fx,.19,fz,-1,tf,carry=tf>=330)
+ # Conservative per-part fox/hero mesh envelope check through the reunion, not just a root gap.
+ fox_collision=False
+ if tf>=330:
+  for kf in ('body','head','muzzle','leg0','leg1','leg2','leg3'):
+   o=fox_parts[kf];fb=[(o.location[j]-o.scale[j]/2-.006,o.location[j]+o.scale[j]/2+.006) for j in range(3)]
+   for hobj in body:
+    if hobj.name in ('mallet','mallet_o','mallet_facet','grip','sword','sword_o','blade_facet','cross'):continue
+    hb=[(min(v.co[j] for v in hobj.data.vertices),max(v.co[j] for v in hobj.data.vertices)) for j in range(3)]
+    if all(overlap(hb[j],fb[j]) for j in range(3)):fox_collision=True
+ if fox_collision:raise ValueError('Fox/hero body collision at frame '+str(f))
  # Direct contact shadow, hidden in the open canyon except on the real step and bridge.
  shadow.hide_render=not(x< -1.51 or x>1.51 or (108<=tf<=119) or (tf>=330 and -1.5<x<1.5));shadow.location=(x,y,.018);shadow.scale=(.39+min(.12,z*.08),.15,.006)
  # A tiny harmless snow clump drops after the reunion.
@@ -319,10 +360,20 @@ def motion(f):
   for j,o in enumerate(particles):
    if j>= (32 if k==115 else 13):continue
    th=j*2.399;v=.6+(j%6)*.19;o.location=(px+sin(th)*v*dt,py+cos(th)*v*dt*.76,pz+.9*dt-2.6*dt*dt);size=max(.01,(.07+.025*(j%4))*(1-dt));o.scale=(size,size,size);o.rotation_euler=(dt*5+j,dt*3+j,dt*4);o.hide_render=False
+ for o in land_dust:o.hide_render=True
+ if 186<=f<=205:
+  dt=(f-186)/FPS;lx,lz,ly=sample(ROOT_KEYS,186)
+  for j,o in enumerate(land_dust):
+   th=j*2.399;v=.40+(j%6)*.10;o.location=(lx+cos(th)*v*dt,ly+sin(th)*v*dt*.75,max(.04,.03+(.68+(j%4)*.09)*dt-1.5*dt*dt));sz=max(.012,(.055+.014*(j%5))*(1-dt/.75));o.scale=(sz,sz,sz);o.hide_render=False
+ for o in white_sparks:o.hide_render=True
+ if 265<=f<=269:
+  dt=(f-265)/FPS;px,py,pz=IMPACTS[265]['point']
+  for j,o in enumerate(white_sparks):
+   th=j*2.399;r=.09+(1.25+j%3*.4)*dt;o.location=(px+cos(th)*r,py-.15+(j%3)*.035,pz+sin(th)*r);sz=.067 if f==265 else .032*(1-dt*2);o.scale=(sz,sz,sz*1.3);o.rotation_euler.y=th;o.hide_render=False
  impact_light.data.energy=0
  if recent:
   k,e=recent;impact_light.location=e['point'];impact_light.data.energy=(330 if f==k else 70)*math.exp(-(f-k)/4)
- camera_log.append({'frame':f,'center':round(cx,4),'ortho':round(ortho,4),'azimuth':round(theta,4),'shot':shot['mode'],'hitstop':bool(impact),'flash':f in IMPACTS,'bridge_angle_deg':round(math.degrees(ang),2),'fox_x':round(fx,3)})
+ camera_log.append({'frame':f,'center':round(cx,4),'ortho':round(ortho,4),'azimuth':round(theta,4),'shot':shot['mode'],'hitstop':bool(impact),'flash':f in IMPACTS,'bridge_angle_deg':round(math.degrees(ang),2),'fox_x':round(fx,3),'hero_x':round(x,3),'hero_y':round(y,3),'fox_gap':round(fx-x,3),'upright_bridge_overlap':collision,'fox_body_overlap':fox_collision,'collision_guard_shift':round(corr,4),'hero_outline_visible':sum(not o.hide_render for o,_ in rig.parts.values())+int(not rig.shape['head_o'].hide_render),'fall_stretch':round(hero_stretch,3),'landing_dust':186<=f<=205,'lever_white_flash':f==265})
 CURRENT_F=1
 # Export audio sheet before rendering. Actual impact timestamps derive from same frame as physics.
 def audio_sheet():
@@ -336,19 +387,21 @@ def audio_sheet():
  for f in (84,136):add(f,'jump','snow',.60)
  for f in (115,186):add(f,'land','snow',.8)
  add(117,'stone_hit','stone',.67);add(121,'branch_snap','wood',.35);add(128,'slide','ice',.52,.45);add(186,'slide','snow',.65,.41)
- add(261,'dodge','air',.56);add(265,'slam','metal',.8);add(266,'switch_real','metal',.52);add(281,'gear','metal',.52);add(303,'door_creak','wood',.55);add(329,'wood_hit','wood',.55)
+ add(261,'dodge','air',.42);add(265,'wood_hit','wood',.62,.20);add(266,'switch_real','metal',.40,.14);add(329,'wood_hit','wood',.52,.18)
  for f in (334,344,354,364,374,384,394):add(f,'step','wood',.33,actor='fox')
- add(424,'land','snow',.34);add(437,'step','snow',.25,actor='fox');ev.sort(key=lambda a:a['time']);return {'duration_seconds':15,'sound_cues':ev,'no_voice':True,'silence_drops_seconds':SPEC['audio']['silence_drops_seconds'],'impacts':[{'time':(f-1)/FPS,'target':e['target']} for f,e in IMPACTS.items()]}
+ add(424,'land','snow',.34);add(437,'step','snow',.25,actor='fox');ev.sort(key=lambda a:a['time']);return {'duration_seconds':15,'sound_cues':ev,'no_voice':True,'original_chord_cue':{'frame':399,'seconds':(399-1)/FPS,'duration':1.15,'description':'soft original warm isolated piano-like chord'},'removed_creak_events':['gear','door_creak'],'silence_drops_seconds':SPEC['audio']['silence_drops_seconds'],'impacts':[{'time':(f-1)/FPS,'target':e['target']} for f,e in IMPACTS.items()]}
 sheet=audio_sheet();(OUT/'Audio-Sheet.json').write_text(json.dumps(sheet,indent=2))
-if args.preview:
- for f in (12,56,110,125,166,220,265,315,365,425):
+if args.validate_only:
+ for f in range(args.start,args.end+1):motion(f)
+elif args.preview:
+ for f in (87,119,128,139,176,186,195,263,265,267,269,395,405,425):
   scene.frame_set(f);motion(f);scene.render.filepath=str(OUT/f'preview_{f:04}.png');bpy.ops.render.render(write_still=True)
 elif not args.assemble_only and not args.audio_only:
  for f in range(args.start,args.end+1):
   scene.frame_set(f);motion(f);scene.render.filepath=str(FOLDER/f'frame_{f:04}.png');bpy.ops.render.render(write_still=True)
   if f%30==0:print('ASP_FRAME',f,flush=True)
 if not args.assemble_only and not args.audio_only:(OUT/'Motion-QA.json').write_text(json.dumps({'frames_rendered':len(camera_log),'planned_frames':FR,'camera':camera_log,'weapon_contacts':contact_log,'impact_freeze_frames':sum(a['hitstop'] for a in camera_log),'flash_frames':sum(a['flash'] for a in camera_log),'render_engine':scene.render.engine,'resolution':[args.width,args.height]},indent=2))
-if args.preview or args.frames_only:sys.exit(0)
+if args.preview or args.frames_only or args.validate_only:sys.exit(0)
 if not args.assemble_only and not args.audio_only and (args.start!=1 or args.end!=FR):raise ValueError('MP4 export needs full 450 frames; use --frames-only for chunk')
 # Audio: existing verified CC0 real Foley. No music source fetch, no voices.
 V7=args.v7_dir
@@ -369,9 +422,14 @@ for a,b in SPEC['audio']['silence_drops_seconds']:
 save_wave(OUT/'score.wav',bg)
 report=mix(sheet['sound_cues'],15,OUT/'foley.wav',OUT/'Foley-QA.json',music=OUT/'score.wav',strict=True)
 assert all(l['mode']!='voice' for e in report['events'] for l in e['layers'])
-x=readw(OUT/'foley.wav');rng=np.random.default_rng(72);amb=eq(rng.normal(0,1,len(x)),80,600);amb=fade(amb*amp(-36)/max(rms(amb),1e-8),.2,.2);x+=amb[:,None]*.8
+x=readw(OUT/'foley.wav');rng=np.random.default_rng(72);amb=eq(rng.normal(0,1,len(x)),85,490);amod=.80+.12*np.sin(2*pi*.21*np.arange(len(x))/RATE);amb=fade(amb*amod*amp(-35)/max(rms(amb),1e-8),.28,.28);x+=amb[:,None]*.72
 for e in SPEC['impacts']:
  t=np.arange(round(.18*RATE))/RATE;k=round((e['frame']-1)/FPS*RATE);th=np.sin(2*pi*65*t)*np.exp(-t*24)*np.minimum(t/.008,1)*amp(-27);x[k:k+len(th)]+=th[:,None]
+# Single newly composed warm chord; restrained piano-like attack and natural decay.
+start=round((399-1)/FPS*RATE);N=round(1.15*RATE);tt=np.arange(N)/RATE;warm=np.zeros(N)
+for f0,w in [(261.6256,.38),(329.6276,.31),(392.0,.31)]:
+ warm+=w*(np.sin(2*pi*f0*tt)+.11*np.sin(2*pi*2*f0*tt)+.035*np.sin(2*pi*3*f0*tt))*np.exp(-tt*3.4)*np.minimum(tt/.027,1)
+warm=fade(warm, .02,.18);warm*=amp(-24)/max(peak(warm),1e-8);end=min(len(x),start+N);x[start:end]+=warm[:end-start,None]
 x*=min(1,amp(-4)/max(peak(x),1e-8));save_wave(OUT/'mix.wav',x)
 if args.audio_only:print('ASP_AUDIO_OK',len(sheet['sound_cues']));sys.exit(0)
 subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number','1','-i',str(FOLDER/'frame_%04d.png'),'-i',str(OUT/'mix.wav'),'-frames:v',str(FR),'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','144k','-movflags','+faststart',str(OUT/'video.mp4')],check=True)
