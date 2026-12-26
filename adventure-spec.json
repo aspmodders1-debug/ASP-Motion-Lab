@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "title": "Frostbridge Rescue",
+  "duration_seconds": 15,
+  "fps": 30,
+  "resolution": [
+    540,
+    960
+  ],
+  "wordless": true,
+  "style": "Original open-air snowy voxel canyon, textured 3D blocks, animated 2D Yellow Hero, 3D fox; camera travels and changes angle, no reference plot, assets or soundtrack copied.",
+  "beats": [
+    {
+      "name": "hook",
+      "range": [
+        0,
+        1.5
+      ],
+      "action": "An anxious fox is stranded across a canyon. Hero points at it; the raised bridge leaves a visible gap."
+    },
+    {
+      "name": "first_try",
+      "range": [
+        1.5,
+        4.5
+      ],
+      "action": "Hero sprints and jumps onto an icy stepping block, which cracks under his weight."
+    },
+    {
+      "name": "backfire",
+      "range": [
+        4.5,
+        8.25
+      ],
+      "action": "Block falls away. Hero rebounds to the near bank, spots the red bridge lever and prepares a hammer strike."
+    },
+    {
+      "name": "climax",
+      "range": [
+        8.25,
+        12.75
+      ],
+      "action": "Hero strikes the lever; it rotates and its cable lights up. A real hinged bridge lowers onto the far bank. Fox runs across."
+    },
+    {
+      "name": "payoff",
+      "range": [
+        12.75,
+        15
+      ],
+      "action": "Fox rejoins Hero and offers a blue crystal; Hero raises a hand in delight. A tiny snowball bounces beside them."
+    }
+  ],
+  "shots": [
+    {
+      "frames": [
+        1,
+        45
+      ],
+      "mode": "WIDE_ESTABLISH",
+      "center": [
+        -0.15,
+        0.0
+      ],
+      "ortho": [
+        14.5,
+        13.6
+      ],
+      "look_z": [
+        1.3,
+        1.2
+      ],
+      "azimuth": [
+        -0.32,
+        -0.23
+      ],
+      "height": [
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "frames": [
+        46,
+        100
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        -2.65,
+        -0.85
+      ],
+      "ortho": [
+        6.5,
+        6.0
+      ],
+      "look_z": [
+        1.1,
+        1.05
+      ],
+      "azimuth": [
+        -0.15,
+        -0.1
+      ],
+      "height": [
+        2.0,
+        1.9
+      ]
+    },
+    {
+      "frames": [
+        101,
+        135
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -0.45,
+        -0.1
+      ],
+      "ortho": [
+        5.8,
+        5.4
+      ],
+      "look_z": [
+        0.85,
+        0.35
+      ],
+      "azimuth": [
+        -0.1,
+        0.09
+      ],
+      "height": [
+        1.7,
+        1.4
+      ]
+    },
+    {
+      "frames": [
+        136,
+        195
+      ],
+      "mode": "LOW_HERO",
+      "center": [
+        -0.25,
+        -1.8
+      ],
+      "ortho": [
+        7.4,
+        6.4
+      ],
+      "look_z": [
+        0.2,
+        0.9
+      ],
+      "azimuth": [
+        0.11,
+        0.24
+      ],
+      "height": [
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "frames": [
+        196,
+        247
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        -2.1,
+        -3.0
+      ],
+      "ortho": [
+        6.4,
+        5.9
+      ],
+      "look_z": [
+        1.0,
+        1.0
+      ],
+      "azimuth": [
+        0.22,
+        0.18
+      ],
+      "height": [
+        2.0,
+        2.2
+      ]
+    },
+    {
+      "frames": [
+        248,
+        292
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -3.4,
+        -3.18
+      ],
+      "ortho": [
+        6.15,
+        6.25
+      ],
+      "look_z": [
+        1.05,
+        0.95
+      ],
+      "azimuth": [
+        0.12,
+        0.02
+      ],
+      "height": [
+        1.6,
+        1.8
+      ]
+    },
+    {
+      "frames": [
+        293,
+        350
+      ],
+      "mode": "WIDE_ESTABLISH",
+      "center": [
+        0.0,
+        0.1
+      ],
+      "ortho": [
+        13.5,
+        12.4
+      ],
+      "look_z": [
+        0.6,
+        0.65
+      ],
+      "azimuth": [
+        -0.28,
+        -0.12
+      ],
+      "height": [
+        3.3,
+        2.7
+      ]
+    },
+    {
+      "frames": [
+        351,
+        397
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        1.9,
+        -1.7
+      ],
+      "ortho": [
+        7.0,
+        6.3
+      ],
+      "look_z": [
+        0.6,
+        0.8
+      ],
+      "azimuth": [
+        -0.1,
+        0.12
+      ],
+      "height": [
+        2.2,
+        1.8
+      ]
+    },
+    {
+      "frames": [
+        398,
+        450
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -2.25,
+        -2.4
+      ],
+      "ortho": [
+        5.8,
+        5.25
+      ],
+      "look_z": [
+        1.0,
+        1.2
+      ],
+      "azimuth": [
+        0.13,
+        0.26
+      ],
+      "height": [
+        1.4,
+        1.5
+      ]
+    }
+  ],
+  "impacts": [
+    {
+      "frame": 115,
+      "attacker": "hero",
+      "target": "ice_step",
+      "weapon": "land",
+      "point": [
+        0.1,
+        0.05,
+        0.05
+      ],
+      "strength": 0.77,
+      "hitstop": 4,
+      "flash": 1
+    },
+    {
+      "frame": 265,
+      "attacker": "hero",
+      "target": "bridge_lever",
+      "weapon": "mallet",
+      "point": [
+        -3.1,
+        -0.08,
+        0.66
+      ],
+      "strength": 0.85,
+      "hitstop": 4,
+      "flash": 1
+    }
+  ],
+  "physics": {
+    "anticipation_frames": 4,
+    "smear_frames": 2,
+    "hitstop_frames": 4,
+    "flash_frames": 1,
+    "contact_shadows": true,
+    "debris": "3D ice fragments with gravity",
+    "depth": "3D voxel mountains, river gorge, pixel textures, moving hinge, camera yaw"
+  },
+  "audio": {
+    "ambience": "soft cold wind and distant water, no speech",
+    "music": "quiet original procedural score",
+    "vocal_clips": false,
+    "silence_drops_seconds": [
+      [
+        3.4,
+        3.8
+      ],
+      [
+        8.4,
+        8.8
+      ]
+    ]
+  }
+}

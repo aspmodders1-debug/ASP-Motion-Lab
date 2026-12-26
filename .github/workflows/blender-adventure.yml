@@ -1,0 +1,143 @@
+name: Blender 2.5D Outdoor Frostbridge (15s)
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: 'Demo 540x960; high 720x1280 (more CPU time)'
+        type: choice
+        options: [demo, high]
+        default: high
+  push:
+    paths:
+      - 'render-adventure.py'
+      - 'adventure-spec.json'
+      - '.github/workflows/blender-adventure.yml'
+permissions:
+  contents: read
+env:
+  BLENDER_VERSION: 4.3.2
+  BLENDER_SHA256: 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+      - name: Install official CPU Blender
+        if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.cache/asp-blender-4.3.2"
+          curl -fL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/asp-blender-4.3.2"
+      - name: Headless render smoke test
+        run: |
+          "$HOME/.cache/asp-blender-4.3.2/blender" --version
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 --python render-adventure.py -- --engine CYCLES --denoise --samples 8 --width 360 --height 640 --output smoke --frames-only --start 265 --end 265
+          test -s smoke/frames/frame_0265.png
+          python - <<'PY'
+          import json
+          q=json.load(open('smoke/Motion-QA.json'))
+          assert q['frames_rendered']==1
+          assert q['weapon_contacts'][0]['blade_tip_error_world']<.1
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Adventure-smoke-preview
+          path: smoke/frames/frame_0265.png
+          retention-days: 3
+  frames:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+          fail-on-cache-miss: true
+      - name: Render true 30 fps frame chunk
+        env:
+          CHUNK: ${{ matrix.chunk }}
+          QUALITY: ${{ inputs.quality || 'high' }}
+        run: |
+          START=$((CHUNK * 30 + 1)); END=$((START + 29))
+          W=540; H=960; S=8
+          if [ "$QUALITY" = high ]; then W=720; H=1280; S=12; fi
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 --python render-adventure.py -- --engine CYCLES --denoise --samples "$S" --width "$W" --height "$H" --output chunk --frames-only --start "$START" --end "$END"
+          test "$(find chunk/frames -name 'frame_*.png' | wc -l)" -eq 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adventure-chunk-${{ matrix.chunk }}
+          path: |
+            chunk/frames/*.png
+            chunk/Motion-QA.json
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  assemble:
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: adventure-chunk-*
+          path: chunks
+      - name: Validate every rendered frame and physical contact
+        run: |
+          mkdir -p output/frames
+          python - <<'PY'
+          import pathlib,shutil,json
+          root=pathlib.Path('chunks');dest=pathlib.Path('output/frames');cam=[];contacts=[];qfiles=list(root.glob('*/Motion-QA.json'));assert len(qfiles)==15
+          for q in qfiles:
+              data=json.loads(q.read_text());assert data['frames_rendered']==30;cam.extend(data['camera']);contacts.extend(data['weapon_contacts'])
+          for f in root.glob('*/frames/frame_*.png'):
+              out=dest/f.name;assert not out.exists();shutil.copy2(f,out)
+          assert len(list(dest.glob('frame_*.png')))==450
+          assert all((dest/f'frame_{i:04d}.png').stat().st_size>0 for i in range(1,451))
+          cam.sort(key=lambda x:x['frame']);assert [c['frame'] for c in cam]==list(range(1,451))
+          assert sum(c['hitstop'] for c in cam)==8 and sum(c['flash'] for c in cam)==2
+          assert abs(cam[-1]['bridge_angle_deg'])<.1 and cam[-1]['fox_x']<-2.0
+          assert len(contacts)==1 and max(c['blade_tip_error_world'] for c in contacts)<.1
+          pathlib.Path('output/Motion-QA.json').write_text(json.dumps({'frames':450,'camera':cam,'weapon_contacts':contacts,'impact_freeze_frames':8,'flash_frames':2,'render_engine':'CYCLES'},indent=2))
+          PY
+      - name: Original audio mix and full MP4 export
+        env:
+          QUALITY: ${{ inputs.quality || 'high' }}
+        run: |
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+          W=540; H=960; if [ "$QUALITY" = high ]; then W=720; H=1280; fi
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 --python render-adventure.py -- --engine CYCLES --assemble-only --output output --width "$W" --height "$H"
+          cp output/frames/frame_0001.png output/preview.png
+          test -s output/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Frostbridge-Adventure-15s-${{ github.run_number }}
+          path: |
+            output/video.mp4
+            output/preview.png
+            output/Scene-Spec.json
+            output/Audio-Sheet.json
+            output/Motion-QA.json
+            output/Foley-QA.json
+            output/QA.json
+          retention-days: 7
+          if-no-files-found: error

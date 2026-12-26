@@ -1,0 +1,7 @@
+# Frostbridge Rescue — 2.5D outdoor prototype
+
+Original snowy voxel canyon with pixel-generated UV materials, real 3D cliffs, snow, pine trees, gorge, fox, ice debris and working hinged bridge. Permanent Yellow Hero uses the same native articulated flat mesh rig. Smooth world-space camera yaw, depth travel, environmental cause and effect, camera focus and visible bridge rescue rather than static dungeon combat. No footage, textures or music copied from the reference video.
+
+GitHub Actions → **Blender 2.5D Outdoor Frostbridge (15s)** → Run workflow → high (720x1280, 12 samples + denoise) or demo (540x960, 8 samples). The verified cached official CPU Blender renders 450 native frames in 15 chunks and assembles H264/AAC MP4 with real CC0 Foley and a quiet original score. No AI key. Outputs: `output/video.mp4`, preview and QA. Review the actual final video before publishing; no automated social posting or daily job change.
+
+Local: `blender --background --factory-startup --python-exit-code 1 --python render-adventure.py -- --engine CYCLES --denoise --samples 12 --width 720 --height 1280 --output output`. Some distribution Blender builds have no OIDN support; omit --denoise locally. Render fixed authored story; `adventure-spec.json` describes the scene, camera, causal timeline and physical impacts. Future custom stories require actual authored choreography, not merely text changes. Existing fight and V8 Studio remain unchanged.
