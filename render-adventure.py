@@ -55,6 +55,9 @@ stone=[mat(f'Stone {i}',c) for i,c in enumerate([(0.12,.19,.24),(.15,.23,.28),(.
 edge=mat('Dark grout',(.039,.059,.075));topmat=mat('Worn tile',(.21,.28,.31));brickdark=mat('Deep structure',(.055,.10,.14));copper=mat('Copper bands',(.52,.23,.08),.65,.36);iron=mat('Dark steel',(.2,.27,.30),.7,.33);wood=mat('Wood',(.37,.15,.055));bone=mat('Bone',(.76,.79,.68));bone2=mat('Weathered bone',(.43,.52,.45));black=mat('Mob eyes',(.008,.014,.02));green=mat('Slime',(.12,.62,.23),0,.42);green2=mat('Slime flecks',(.33,.84,.35));golem=mat('Golem basalt',(.35,.44,.43),.15,.8);golem2=mat('Golem trim',(.17,.24,.25),.4,.55);amber=mat('Torch light',(1,.33,.045),emit=3.4);cyan=mat('Crystal power',(.05,.7,1),emit=2.3);danger=mat('Danger red',(1,.095,.035),emit=2.8);smearmat=mat('Hit trail',(.4,.93,1),emit=1.6);sparkmat=mat('Impact sparks',(1,.69,.2),emit=2.3);white=mat('Impact white',(1,1,.92),emit=2.6)
 # Flat hero palette. Native mesh polygons, no pasted photo or sprite texture.
 outline=mat('Hero dark outline',(.018,.023,.036),emit=1);gold=mat('Hero warm yellow',(1,.62,.075),emit=1);goldshade=mat('Hero shadow',(.74,.30,.055),emit=1);goldhi=mat('Hero highlight',(1,.84,.35),emit=1);scarf=mat('Hero scarf',(.86,.14,.025),emit=1);scarflight=mat('Scarf edge',(1,.33,.08),emit=1);visor=mat('Black visor',(.012,.03,.052),emit=1);visglint=mat('Visor glint',(.10,.27,.33),emit=1);eye=mat('Square white eyes',(.98,.99,.92),emit=1);swordcyan=mat('Cyan sword',(.05,.77,.87),emit=1);swordlight=mat('Blade glint',(.65,1,1),emit=1);sworddark=mat('Blade darker facet',(.018,.35,.46),emit=1);hammermat=mat('Flat hammer stone',(.43,.56,.62),emit=1);hammerwood=mat('Flat hammer handle',(.53,.23,.07),emit=1)
+# Warm/cool light responds on the flat native hero rather than imposing a heavy outline.
+for m,base,strength in [(gold,(.84,.46,.055),.42),(goldhi,(1,.76,.27),.52),(hammermat,(.36,.46,.53),.32)]:
+ n=m.node_tree.nodes;n.clear();sh=n.new('ShaderNodeBsdfPrincipled');sh.inputs['Base Color'].default_value=(*base,1);sh.inputs['Roughness'].default_value=.72;sh.inputs['Emission Color'].default_value=(*base,1);sh.inputs['Emission Strength'].default_value=strength;out=n.new('ShaderNodeOutputMaterial');m.node_tree.links.new(sh.outputs[0],out.inputs['Surface'])
 # A shared bevel mesh makes real 3D blocks with economical render cost.
 bpy.ops.mesh.primitive_cube_add(size=1);tmp=bpy.context.object;template=tmp.data.copy();bpy.data.objects.remove(tmp,do_unlink=True);meshes={}
 def cube(name,loc,size,material,rot=None):
@@ -104,7 +107,7 @@ for xx in range(-7,9):
   if R.random()<.4:
    z=R.uniform(-4.4,-3.2);cube('Broken river ice',(xx,yy,z),(R.uniform(.4,.95),.85,.19),ice)
 # Far Lands-inspired vast, irregular stepped mountains. Do not copy the reference landscape.
-for layer,y,scale,m0 in [(0,8,1.2,rock),(1,14,1.75,distant),(2,24,2.7,distant)]:
+for layer,y,scale,m0 in [(0,12,1.5,rock),(1,23,2.4,distant),(2,39,3.6,distant)]:
  for ix in range(-11,12):
   x=ix*scale;h=max(2,int(5+3*sin(ix*.53+layer)+2*sin(ix*.97+layer*1.3)+R.uniform(-1,2)));base=-1.5-layer*.3
   if abs(ix)<3:h=max(2,h-3-layer)
@@ -143,6 +146,11 @@ foxorange=pixelmat('Fox orange',(.9,.29,.075),.12,.0,.8);foxcream=pixelmat('Fox 
 fox_parts={};fox_sizes={'body':(.60,.36,.36),'head':(.36,.35,.35),'muzzle':(.19,.22,.15),'ear1':(.12,.10,.19),'ear2':(.12,.10,.19),'eye1':(.045,.045,.065),'eye2':(.045,.045,.065),'tail':(.43,.18,.20),'tip':(.15,.18,.20),'leg0':(.12,.13,.29),'leg1':(.12,.13,.28),'leg2':(.12,.13,.28),'leg3':(.12,.13,.28)}
 for k,v in fox_sizes.items():fox_parts[k]=cube('Fox '+k,(0,0,-10),v,foxcream if k in ('muzzle','tip') else black if k.startswith('eye') else foxdark if k.startswith('leg') else foxorange)
 gem=cube('Fox small crystal',(2.4,.05,.12),(.16,.16,.18),cyan,rot=(.3,.24,.2))
+gemlight=light('Gem actual cyan bounce','POINT',(2.4,-.03,.22),6.5,(.10,.75,1),.24)
+# Local soft front-lit rim accents; subtle physically lit flat figure.
+hero_warm=light('Amber hero key','AREA',(-4,-3,3),95,(1,.55,.22),3.0);aim(hero_warm,(-3,0,1))
+hero_cool=light('Blue hero fill','AREA',(1,-2,3),85,(.20,.62,1),3.1);aim(hero_cool,(-2,0,1))
+
 # Nearby snowball is a soft comedic tag, still voxel-style, not a random cut.
 snowball=cube('Falling snow clump',(-2.2,.9,7),(.25,.25,.25),snow[1]);snowball.hide_render=True
 # Daytime lighting, clear contacts and real shadows in the open world.
@@ -150,14 +158,39 @@ key=light('Mountain sun','SUN',(-4,-6,8),2.35,(1,.83,.62),.12);key.rotation_eule
 rim=light('Cold sky','AREA',(1,4,8),750,(.40,.67,1),7);aim(rim,(0,0,0))
 fill=light('Bounce','AREA',(-2,-5,4),380,(.76,.88,1),6);aim(fill,(0,0,1))
 impact_light=light('Interactive hit','POINT',(0,0,1),0,(.75,.95,1),.45)
-# low density snow particles in the volume, not confetti overlay
-snowflakes=[cube('Snow mote',(R.uniform(-9,9),R.uniform(-2,6),R.uniform(.3,7)),(.035,.035,.035),snow[2]) for _ in range(46)]
-flake_base=[tuple(o.location) for o in snowflakes]
+# Blue-white real atmospheric scattering bounded behind the action; distant light shafts.
+fogmat=bpy.data.materials.new('Far canyon atmospheric scattering');fogmat.use_nodes=True;fn=fogmat.node_tree.nodes;fn.clear();vol=fn.new('ShaderNodeVolumeScatter');vol.inputs['Color'].default_value=(.70,.82,1,1);vol.inputs['Density'].default_value=.007;vol.inputs['Anisotropy'].default_value=.35;out=fn.new('ShaderNodeOutputMaterial');fogmat.node_tree.links.new(vol.outputs['Volume'],out.inputs['Volume'])
+fogbox=cube('Very light atmosphere behind foreground',(0,25,3),(90,39,23),fogmat)
+sunshaft=light('Soft upper canyon shaft','SPOT',(-5,10,18),4000,(.65,.84,1),1.8);sunshaft.data.spot_size=math.radians(25);sunshaft.data.spot_blend=.88;aim(sunshaft,(2,18,-2))
+# Three world-space snow strata. Foreground flakes use smooth radial alpha, not hard blobs.
+snow_far=[cube('Far tiny drifting snow',(R.uniform(-18,18),R.uniform(8,18),R.uniform(.3,12)),(.025,.025,.025),snow[2]) for _ in range(48)]
+snow_mid=[cube('Mid crisp drifting snow',(R.uniform(-10,10),R.uniform(-2,5),R.uniform(.3,7)),(.035,.035,.035),snow[2]) for _ in range(46)]
+def softmat(name,color,opacity,strength):
+ m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;n.clear();ln=m.node_tree.links
+ uv=n.new('ShaderNodeTexCoord');dist=n.new('ShaderNodeVectorMath');dist.operation='DISTANCE';dist.inputs[1].default_value=(.5,.5,0);ln.new(uv.outputs['UV'],dist.inputs[0])
+ ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=0;ramp.color_ramp.elements[0].color=(opacity,opacity,opacity,1);ramp.color_ramp.elements[1].position=.50;ramp.color_ramp.elements[1].color=(0,0,0,1);ramp.color_ramp.interpolation='EASE';ln.new(dist.outputs['Value'],ramp.inputs[0])
+ tr=n.new('ShaderNodeBsdfTransparent');em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(*color,1);em.inputs[1].default_value=strength;mix=n.new('ShaderNodeMixShader');ln.new(ramp.outputs['Color'],mix.inputs[0]);ln.new(tr.outputs[0],mix.inputs[1]);ln.new(em.outputs[0],mix.inputs[2]);out=n.new('ShaderNodeOutputMaterial');ln.new(mix.outputs[0],out.inputs['Surface']);return m
+def softplane(name,loc,scale,material):
+ bpy.ops.mesh.primitive_plane_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.scale=scale;o.data.materials.append(material);return o
+mote=softmat('Lens bokeh snow',(.73,.88,1),.47,1.3)
+snow_near=[softplane('Soft near snow',(R.uniform(-10,10),R.uniform(-8,-4),R.uniform(.1,8)),(.18+R.random()*.19,)*3,mote) for _ in range(24)]
+snow_layers=[(snow_far,[tuple(o.location) for o in snow_far],.004,12),(snow_mid,[tuple(o.location) for o in snow_mid],.009,7),(snow_near,[tuple(o.location) for o in snow_near],.022,8)]
 # camera moves in genuine 3D using orthographic projection and low-angle shifts.
 camd=bpy.data.cameras.new('Cinematic camera');camera=bpy.data.objects.new('Cinematic camera',camd);scene.collection.objects.link(camera);camd.type='ORTHO';camd.lens=45;scene.camera=camera;camd.clip_end=100
 # Cool blue-gray depth mist (world-space distance pass, not a foreground wash).
-scene.view_layers[0].use_pass_mist=True;scene.world.mist_settings.start=14.0;scene.world.mist_settings.depth=22.0;scene.world.mist_settings.falloff='LINEAR'
-scene.use_nodes=True;nt=scene.node_tree;nt.nodes.clear();rl=nt.nodes.new('CompositorNodeRLayers');fac=nt.nodes.new('CompositorNodeMath');fac.operation='MULTIPLY';fac.inputs[1].default_value=.66;blend=nt.nodes.new('CompositorNodeMixRGB');blend.blend_type='MIX';blend.inputs[2].default_value=(.30,.43,.54,1);comp=nt.nodes.new('CompositorNodeComposite');nt.links.new(rl.outputs['Mist'],fac.inputs[0]);nt.links.new(fac.outputs[0],blend.inputs[0]);nt.links.new(rl.outputs['Image'],blend.inputs[1]);nt.links.new(blend.outputs[0],comp.inputs['Image'])
+scene.view_layers[0].use_pass_mist=True;scene.world.mist_settings.start=14.0;scene.world.mist_settings.depth=33.0;scene.world.mist_settings.falloff='LINEAR'
+scene.use_nodes=True;nt=scene.node_tree;nt.nodes.clear();rl=nt.nodes.new('CompositorNodeRLayers');ln=nt.links
+# Distance-weighted far defocus, preserving crisp main play plane.
+fac=nt.nodes.new('CompositorNodeMath');fac.operation='MULTIPLY';fac.inputs[1].default_value=.85;ln.new(rl.outputs['Mist'],fac.inputs[0])
+blur=nt.nodes.new('CompositorNodeBlur');blur.filter_type='GAUSS';blur.size_x=4;blur.size_y=4;ln.new(rl.outputs['Image'],blur.inputs[0])
+defocus=nt.nodes.new('CompositorNodeMixRGB');ln.new(fac.outputs[0],defocus.inputs[0]);ln.new(rl.outputs['Image'],defocus.inputs[1]);ln.new(blur.outputs[0],defocus.inputs[2])
+blend=nt.nodes.new('CompositorNodeMixRGB');blend.inputs[2].default_value=(.46,.61,.75,1);ln.new(fac.outputs[0],blend.inputs[0]);ln.new(defocus.outputs[0],blend.inputs[1])
+glow=nt.nodes.new('CompositorNodeGlare');glow.glare_type='FOG_GLOW';glow.quality='MEDIUM';glow.threshold=1.35;glow.size=8;glow.mix=-.80;ln.new(blend.outputs[0],glow.inputs[0])
+ell=nt.nodes.new('CompositorNodeEllipseMask');ell.x=.5;ell.y=.5;ell.width=.92;ell.height=1.02
+vblur=nt.nodes.new('CompositorNodeBlur');vblur.filter_type='GAUSS';vblur.size_x=max(20,int(args.width*.15));vblur.size_y=max(20,int(args.height*.15));ln.new(ell.outputs[0],vblur.inputs[0])
+inv=nt.nodes.new('CompositorNodeMath');inv.operation='SUBTRACT';inv.inputs[0].default_value=1;ln.new(vblur.outputs[0],inv.inputs[1])
+vign=nt.nodes.new('CompositorNodeMixRGB');vign.blend_type='MULTIPLY';vign.inputs[2].default_value=(.83,.87,.91,1);ln.new(inv.outputs[0],vign.inputs[0]);ln.new(glow.outputs[0],vign.inputs[1])
+comp=nt.nodes.new('CompositorNodeComposite');ln.new(vign.outputs[0],comp.inputs['Image'])
 # Flat 2D meshes on XZ planes: local vertices updated each frame.
 def poly_obj(name,n,material):
  m=bpy.data.meshes.new(name+' mesh');m.from_pydata([(0,0,0)]*n,[],[list(range(n))]);m.materials.append(material);o=bpy.data.objects.new(name,m);scene.collection.objects.link(o);return o
@@ -209,7 +242,7 @@ class FlatRig:
   self.shape_set('grip',[wp(-.19,-.055),wp(.14,-.055),wp(.14,.055),wp(-.19,.055)],.14,weapon!='none');self.shape_set('cross',[wp(.12,-.19),wp(.18,-.19),wp(.18,.19),wp(.12,.19)],.145,weapon=='sword')
   if weapon=='hammer':
    self.shape_set('grip',[wp(-.16,-.055),wp(.82,-.055),wp(.82,.055),wp(-.16,.055)],.14)
-  self.shape_set('mallet_o',[wp(.66,-.32),wp(1.04,-.32),wp(1.04,.32),wp(.66,.32)],.144,weapon=='hammer');self.shape_set('mallet',[wp(.69,-.29),wp(1.02,-.29),wp(1.02,.29),wp(.69,.29)],.149,weapon=='hammer');self.shape_set('mallet_facet',[wp(.71,-.24),wp(.78,-.24),wp(.78,.24),wp(.71,.24)],.153,weapon=='hammer');self.last_tip=wp(l,0)
+  self.shape_set('mallet_o',[wp(.66,-.32),wp(1.04,-.32),wp(1.04,.32),wp(.66,.32)],.144,False);self.shape_set('mallet',[wp(.69,-.29),wp(1.02,-.29),wp(1.02,.29),wp(.69,.29)],.149,weapon=='hammer');self.shape_set('mallet_facet',[wp(.71,-.24),wp(.78,-.24),wp(.78,.24),wp(.71,.24)],.153,weapon=='hammer');self.last_tip=wp(l,0)
 # 2D articulated poses, identical silhouette, animated by continuous joint interpolation.
 BASE={'hip':(0,.73),'shoulder':(0,1.22),'head':(0,1.64),'near_elbow':(.24,1.04),'near_hand':(.45,.92),'far_elbow':(-.22,1.0),'far_hand':(-.2,.80),'near_knee':(.18,.38),'near_foot':(.17,.07),'far_knee':(-.16,.38),'far_foot':(-.16,.07)}
 def pose(**k):return {**BASE,**k}
@@ -240,7 +273,8 @@ trail=[poly_obj('Hammer curved smear '+str(i),4,smearmat) for i in range(6)]
 land_dust=[cube('Landing snow powder',(0,0,-20),(.08,.08,.08),snow[j%3]) for j in range(22)]
 white_sparks=[cube('Crisp white lever spark',(0,0,-20),(.06,.06,.10),white) for j in range(12)]
 
-shadow=ball('Hero contact shadow',(0,-.35,.009),(.39,.15,.006),edge)
+shadow=softplane('Soft radial hero foot contact shadow',(0,-.35,.012),(.72,.29,1),softmat('Soft floor contact shadow',(.014,.026,.04),.25,.5))
+bridge_dust=[cube('Bridge impact snow puff',(0,0,-20),(.08,.08,.08),snow[j%3]) for j in range(20)]
 camera_log=[];contact_log=[];IMPACTS={e['frame']:e for e in SPEC['impacts']}
 def freeze(f):
  for k,e in IMPACTS.items():
@@ -256,6 +290,7 @@ def drawfox(x,y,z,face,f,carry=False):
  for k,o in fox_parts.items():o.location=centers[k];o.rotation_euler=(0,face*.18*sin(f*.18),0) if k in ('tail','tip') else (0,0,0)
  if carry:gem.location=pos(.66,0,.39)
  else:gem.location=(2.4,.05,.12)
+ gemlight.location=gem.location+Vector((0,-.13,.08));gemlight.data.energy=4.6 if carry else 3.0
 
 def motion(f):
  global CURRENT_F
@@ -265,6 +300,10 @@ def motion(f):
  recent=next(((k,e) for k,e in IMPACTS.items() if 0<=f-k<32),None);shake=0
  if recent:
   k,e=recent;shake=.10*e['strength']*math.exp(-(f-k)/5)*sin((f-k)*2.5);cx+=shake;zlook+=shake*.35
+ if f<=45:
+  cx+=.06*sin((f-1)*pi/44);zlook+=.07*sin((f-1)*pi/44)
+ if 329<=f<=336:
+  d=f-329;delta=.065*math.exp(-d/3)*sin(d*2.1);cx+=delta;zlook+=delta*.6
  camera.location=(cx+12*sin(theta),-12*cos(theta),zlook+h);aim(camera,(cx,0,zlook));camd.ortho_scale=ortho
  # Mirror the hero's pose only, and billboard the native flat geometry to camera yaw.
  face=-1 if 136<=tf<=180 or 199<=tf<=245 else 1;weapon='hammer' if tf>=247 else 'none';angle=sample(ANGLE_KEYS,tf)
@@ -346,14 +385,21 @@ def motion(f):
     if all(overlap(hb[j],fb[j]) for j in range(3)):fox_collision=True
  if fox_collision:raise ValueError('Fox/hero body collision at frame '+str(f))
  # Direct contact shadow, hidden in the open canyon except on the real step and bridge.
- shadow.hide_render=not(x< -1.51 or x>1.51 or (108<=tf<=119) or (tf>=330 and -1.5<x<1.5));shadow.location=(x,y,.018);shadow.scale=(.39+min(.12,z*.08),.15,.006)
+ shadow.hide_render=not(x< -1.51 or x>1.51 or (108<=tf<=119) or (tf>=330 and -1.5<x<1.5));shadow.location=(x,y,.018);shadow.scale=(.72+min(.12,abs(z)*.08),.30,1);shadow.hide_render=shadow.hide_render or (abs(x+3.1)<.55 and abs(y+.08)<.5)
  # A tiny harmless snow clump drops after the reunion.
  snowball.hide_render=tf<412
  if 412<=tf<=450:
   k=clamp((tf-412)/14);snowball.location=(-1.85,.55,max(.16,2.8-3.0*k*k)+.18*abs(sin((tf-426)*.40))*math.exp(-max(0,tf-426)/10) if tf>=426 else max(.16,2.8-3*k*k));snowball.rotation_euler=(tf*.1,tf*.06,0)
  # Fine drifting snow in world space gives foreground and background parallax.
- for j,o in enumerate(snowflakes):
-  xx,yy,zz=flake_base[j];o.location=(xx+.20*sin(tf*.025+j),yy,((zz-tf*.008)%7)+.24)
+ for layer,(flakes,base,rate,span) in enumerate(snow_layers):
+  for j,o in enumerate(flakes):
+   xx,yy,zz=base[j];o.location=(xx+(.15+.22*layer)*sin(f*.022+j),yy,((zz-f*rate)%span)+.24)
+   if layer==2:o.rotation_euler=(camera.location-o.location).to_track_quat('Z','Y').to_euler()
+ for o in bridge_dust:o.hide_render=True
+ if 329<=f<=350:
+  dt=(f-329)/FPS
+  for j,o in enumerate(bridge_dust):
+   th=j*2.399;v=.45+.13*(j%5);o.location=(1.48+cos(th)*v*dt,.05+sin(th)*v*dt,.06+max(0,.68*dt-1.4*dt*dt));a=max(.012,.085*(1-dt/.8));o.scale=(a,a,a);o.hide_render=False
  for o in particles:o.hide_render=True
  if recent:
   k,e=recent;px,py,pz=e['point'];dt=(f-k)/FPS
@@ -373,7 +419,7 @@ def motion(f):
  impact_light.data.energy=0
  if recent:
   k,e=recent;impact_light.location=e['point'];impact_light.data.energy=(330 if f==k else 70)*math.exp(-(f-k)/4)
- camera_log.append({'frame':f,'center':round(cx,4),'ortho':round(ortho,4),'azimuth':round(theta,4),'shot':shot['mode'],'hitstop':bool(impact),'flash':f in IMPACTS,'bridge_angle_deg':round(math.degrees(ang),2),'fox_x':round(fx,3),'hero_x':round(x,3),'hero_y':round(y,3),'fox_gap':round(fx-x,3),'upright_bridge_overlap':collision,'fox_body_overlap':fox_collision,'collision_guard_shift':round(corr,4),'hero_outline_visible':sum(not o.hide_render for o,_ in rig.parts.values())+int(not rig.shape['head_o'].hide_render),'fall_stretch':round(hero_stretch,3),'landing_dust':186<=f<=205,'lever_white_flash':f==265})
+ camera_log.append({'frame':f,'center':round(cx,4),'ortho':round(ortho,4),'azimuth':round(theta,4),'shot':shot['mode'],'hitstop':bool(impact),'flash':f in IMPACTS,'bridge_angle_deg':round(math.degrees(ang),2),'fox_x':round(fx,3),'hero_x':round(x,3),'hero_y':round(y,3),'fox_gap':round(fx-x,3),'upright_bridge_overlap':collision,'fox_body_overlap':fox_collision,'collision_guard_shift':round(corr,4),'hero_outline_visible':sum(not o.hide_render for o,_ in rig.parts.values())+int(not rig.shape['head_o'].hide_render),'fall_stretch':round(hero_stretch,3),'landing_dust':186<=f<=205,'lever_white_flash':f==265,'hammer_outline_visible':not rig.shape['mallet_o'].hide_render,'snow_layers':len(snow_layers),'gem_light_energy':gemlight.data.energy,'bridge_dust':329<=f<=350})
 CURRENT_F=1
 # Export audio sheet before rendering. Actual impact timestamps derive from same frame as physics.
 def audio_sheet():
@@ -387,14 +433,14 @@ def audio_sheet():
  for f in (84,136):add(f,'jump','snow',.60)
  for f in (115,186):add(f,'land','snow',.8)
  add(117,'stone_hit','stone',.67);add(121,'branch_snap','wood',.35);add(128,'slide','ice',.52,.45);add(186,'slide','snow',.65,.41)
- add(261,'dodge','air',.42);add(265,'wood_hit','wood',.62,.20);add(266,'switch_real','metal',.40,.14);add(329,'wood_hit','wood',.52,.18)
+ add(261,'dodge','air',.42);add(265,'wood_hit','wood',.71,.20);add(265,'stone_hit','stone',.48,.17);add(329,'wood_hit','wood',.52,.18)
  for f in (334,344,354,364,374,384,394):add(f,'step','wood',.33,actor='fox')
- add(424,'land','snow',.34);add(437,'step','snow',.25,actor='fox');ev.sort(key=lambda a:a['time']);return {'duration_seconds':15,'sound_cues':ev,'no_voice':True,'original_chord_cue':{'frame':399,'seconds':(399-1)/FPS,'duration':1.15,'description':'soft original warm isolated piano-like chord'},'removed_creak_events':['gear','door_creak'],'silence_drops_seconds':SPEC['audio']['silence_drops_seconds'],'impacts':[{'time':(f-1)/FPS,'target':e['target']} for f,e in IMPACTS.items()]}
+ add(424,'land','snow',.34);add(437,'step','snow',.25,actor='fox');ev.sort(key=lambda a:a['time']);return {'duration_seconds':15,'sound_cues':ev,'no_voice':True,'original_chord_cue':{'frame':330,'seconds':(330-1)/FPS,'duration':4.0,'description':'original soft piano and string-like emotional swell during crossing'},'removed_creak_events':['gear','door_creak'],'silence_drops_seconds':SPEC['audio']['silence_drops_seconds'],'impacts':[{'time':(f-1)/FPS,'target':e['target']} for f,e in IMPACTS.items()]}
 sheet=audio_sheet();(OUT/'Audio-Sheet.json').write_text(json.dumps(sheet,indent=2))
 if args.validate_only:
  for f in range(args.start,args.end+1):motion(f)
 elif args.preview:
- for f in (87,119,128,139,176,186,195,263,265,267,269,395,405,425):
+ for f in (1,45,128,186,265,329,365,405):
   scene.frame_set(f);motion(f);scene.render.filepath=str(OUT/f'preview_{f:04}.png');bpy.ops.render.render(write_still=True)
 elif not args.assemble_only and not args.audio_only:
  for f in range(args.start,args.end+1):
@@ -425,14 +471,19 @@ assert all(l['mode']!='voice' for e in report['events'] for l in e['layers'])
 x=readw(OUT/'foley.wav');rng=np.random.default_rng(72);amb=eq(rng.normal(0,1,len(x)),85,490);amod=.80+.12*np.sin(2*pi*.21*np.arange(len(x))/RATE);amb=fade(amb*amod*amp(-35)/max(rms(amb),1e-8),.28,.28);x+=amb[:,None]*.72
 for e in SPEC['impacts']:
  t=np.arange(round(.18*RATE))/RATE;k=round((e['frame']-1)/FPS*RATE);th=np.sin(2*pi*65*t)*np.exp(-t*24)*np.minimum(t/.008,1)*amp(-27);x[k:k+len(th)]+=th[:,None]
-# Single newly composed warm chord; restrained piano-like attack and natural decay.
-start=round((399-1)/FPS*RATE);N=round(1.15*RATE);tt=np.arange(N)/RATE;warm=np.zeros(N)
+# Original quiet piano and bowed-string-like harmonic swell, timed to safe bridge crossing.
+# No recognizable melody or reference soundtrack.
+start=round((330-1)/FPS*RATE);N=min(round(4.0*RATE),len(x)-start);tt=np.arange(N)/RATE;warm=np.zeros(N);strings=np.zeros(N)
 for f0,w in [(261.6256,.38),(329.6276,.31),(392.0,.31)]:
- warm+=w*(np.sin(2*pi*f0*tt)+.11*np.sin(2*pi*2*f0*tt)+.035*np.sin(2*pi*3*f0*tt))*np.exp(-tt*3.4)*np.minimum(tt/.027,1)
-warm=fade(warm, .02,.18);warm*=amp(-24)/max(peak(warm),1e-8);end=min(len(x),start+N);x[start:end]+=warm[:end-start,None]
+ warm+=w*(np.sin(2*pi*f0*tt)+.11*np.sin(2*pi*2*f0*tt)+.035*np.sin(2*pi*3*f0*tt))*np.exp(-tt*1.8)*np.minimum(tt/.028,1)
+ strings+=w*(np.sin(2*pi*f0*tt+.10*np.sin(2*pi*4.7*tt))+.16*np.sin(2*pi*(f0*1.002)*tt)+.065*np.sin(4*pi*f0*tt))
+env=np.sin(pi*np.clip(tt/(N/RATE),0,1))**1.25
+warm=fade(warm,.025,.4);strings*=env
+warm*=amp(-27)/max(peak(warm),1e-8);strings*=amp(-32)/max(peak(strings),1e-8);x[start:start+N]+=(warm+strings)[:,None]
 x*=min(1,amp(-4)/max(peak(x),1e-8));save_wave(OUT/'mix.wav',x)
 if args.audio_only:print('ASP_AUDIO_OK',len(sheet['sound_cues']));sys.exit(0)
 subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number','1','-i',str(FOLDER/'frame_%04d.png'),'-i',str(OUT/'mix.wav'),'-frames:v',str(FR),'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','144k','-movflags','+faststart',str(OUT/'video.mp4')],check=True)
 subprocess.run(['ffmpeg','-v','error','-i',str(OUT/'video.mp4'),'-f','null','-'],check=True)
 ff=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(OUT/'video.mp4')],text=True));v=next(s for s in ff['streams'] if s['codec_type']=='video');assert int(v['nb_frames'])==450 and abs(float(ff['format']['duration'])-15)<.1
 ff['audio_measure']=measure(OUT/'mix.wav');ff['no_voice']=True;ff['audio_cues']=len(sheet['sound_cues']);ff['human_review']='Frame and decode checks only; audience and listening not mechanically proven.';(OUT/'QA.json').write_text(json.dumps(ff,indent=2));print('ASP_HYBRID_DONE',OUT/'video.mp4',flush=True)
+

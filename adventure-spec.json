@@ -1,14 +1,14 @@
 {
-  "version": 1,
+  "version": 3,
   "title": "Frostbridge Rescue",
   "duration_seconds": 15,
   "fps": 30,
   "resolution": [
-    540,
-    960
+    720,
+    1280
   ],
   "wordless": true,
-  "style": "Original open-air snowy voxel canyon, textured 3D blocks, animated 2D Yellow Hero, 3D fox; camera travels and changes angle, no reference plot, assets or soundtrack copied.",
+  "style": "Original open-air snowy voxel canyon, textured 3D blocks, animated 2D Yellow Hero, 3D fox; camera travels and changes angle, no reference plot, assets or soundtrack copied. Cinematic blue-white aerial perspective, local volumetric light, soft foreground flakes, cyan gem bounce, controlled bloom and vignette.",
   "beats": [
     {
       "name": "hook",
@@ -63,20 +63,20 @@
         0.0
       ],
       "ortho": [
-        14.5,
-        13.6
+        13.3,
+        15.0
       ],
       "look_z": [
         1.3,
         1.2
       ],
       "azimuth": [
-        -0.32,
-        -0.23
+        -0.25,
+        -0.34
       ],
       "height": [
-        3.0,
-        2.5
+        2.4,
+        3.2
       ]
     },
     {
@@ -219,26 +219,26 @@
         293,
         350
       ],
-      "mode": "WIDE_ESTABLISH",
+      "mode": "LOW_HERO_BRIDGE",
       "center": [
         0.0,
         0.1
       ],
       "ortho": [
         13.5,
-        12.4
+        12.7
       ],
       "look_z": [
-        0.6,
-        0.65
+        0.95,
+        0.85
       ],
       "azimuth": [
-        -0.28,
-        -0.12
+        -0.19,
+        -0.13
       ],
       "height": [
-        3.3,
-        2.7
+        -0.2,
+        0.55
       ]
     },
     {
@@ -252,7 +252,7 @@
         -1.7
       ],
       "ortho": [
-        7.0,
+        8.1,
         6.3
       ],
       "look_z": [
@@ -264,8 +264,8 @@
         0.12
       ],
       "height": [
-        2.2,
-        1.8
+        1.8,
+        1.5
       ]
     },
     {
@@ -279,8 +279,8 @@
         -2.4
       ],
       "ortho": [
-        5.8,
-        5.25
+        6.15,
+        4.95
       ],
       "look_z": [
         1.0,
@@ -291,8 +291,8 @@
         0.26
       ],
       "height": [
-        1.4,
-        1.5
+        1.55,
+        1.35
       ]
     }
   ],
@@ -337,7 +337,7 @@
   },
   "audio": {
     "ambience": "very soft filtered cave wind; no prolonged creaking",
-    "music": "quiet original score, soft warm isolated chord at safe reunion (frame 399)",
+    "music": "quiet original score and original piano/string-like warm swell during safe crossing",
     "vocal_clips": false,
     "silence_drops_seconds": [
       [
@@ -345,20 +345,29 @@
         3.8
       ],
       [
-        8.4,
+        8.45,
         8.8
       ]
     ]
   },
   "polish": {
-    "version": "Frostbridge polish V2",
-    "preserve_world_story_and_camera": true,
+    "version": "Frostbridge cinematic V3",
+    "preserve_world_story_and_camera": false,
     "bridge_collision": "hero depth lane around upright bridge, conservative geometry AABB collision test each frame",
     "fox_stop": "ease to x=-1.75, stationary by frame 399, hero final x=-2.90; center gap about 1.15 units",
     "rig": "solid orange-yellow 2D limb fills with smooth rounded ends, no heavy outline on figure, preserve visor and scarf identity",
     "fall": "frantic distinctly animated hands and feet with stretch in frames 115-139; 186 landing squash and snow particles",
     "lever_hit": "3 exact hitstop frames, one white spark, 2 smear frames, subtle camera shake",
     "audio": "remove long gear and door creak; brief recorded wood and stone contact, soft original warm single chord at safe crossing, subdued cave wind",
-    "fog": "depth-based cool blue-gray mist only on far world geometry"
+    "fog": "depth-based cool blue-gray mist only on far world geometry",
+    "preserve_story_and_cut_timing": true,
+    "cinematic": {
+      "cliffs": "three deeper layers at y=12,23,39; aerial mist, distant blur and true volumetric shafts",
+      "glow": "real cyan fox gem point light and subtle bloom, hero warm and cool highlights",
+      "snow": "far, mid and softly transparent foreground flakes",
+      "camera": "opening pullback with breathing drift, low bridge slam, reunion push-in",
+      "impact": "borderless hammer, bright arc, 3-frame hitstop, white spark, dust, soft contact shadow",
+      "audio": "continuous soft wind, 0.35s pre-impact dip, recorded crisp clunk, original piano and string-like swell"
+    }
   }
 }

@@ -118,13 +118,15 @@ jobs:
           assert sum(c['hitstop'] for c in cam if 265<=c['frame']<=267)==3
           assert sum(c['lever_white_flash'] for c in cam)==1
           assert not any(c['upright_bridge_overlap'] or c['fox_body_overlap'] for c in cam)
-          assert all(c['hero_outline_visible']==0 for c in cam)
+          assert all(c['hero_outline_visible']==0 and not c['hammer_outline_visible'] for c in cam)
+          assert all(c['snow_layers']==3 and c['gem_light_energy']>0 for c in cam)
+          assert sum(c['bridge_dust'] for c in cam)==22
           assert max(abs(c['collision_guard_shift']) for c in cam)<.03
           assert all(abs(c['fox_x']+1.75)<.001 and 1.05<=c['fox_gap']<=1.25 for c in cam if c['frame']>=399)
           assert max(c['fall_stretch'] for c in cam if 116<=c['frame']<=143)>1.1 and cam[185]['fall_stretch']<.85
           assert abs(cam[-1]['bridge_angle_deg'])<.1 and cam[-1]['fox_x']==-1.75
           assert len(contacts)==1 and max(c['blade_tip_error_world'] for c in contacts)<.1
-          pathlib.Path('output/Motion-QA.json').write_text(json.dumps({'frames':450,'camera':cam,'weapon_contacts':contacts,'impact_freeze_frames':7,'flash_frames':2,'zero_bridge_fox_overlap':True,'hero_outline_visible':False,'render_engine':'CYCLES'},indent=2))
+          pathlib.Path('output/Motion-QA.json').write_text(json.dumps({'frames':450,'camera':cam,'weapon_contacts':contacts,'impact_freeze_frames':7,'flash_frames':2,'zero_bridge_fox_overlap':True,'hero_outline_visible':False,'hammer_outline_visible':False,'snow_layers':3,'gem_light_active':True,'render_engine':'CYCLES'},indent=2))
           PY
       - name: Original audio mix and full MP4 export
         env:
@@ -137,7 +139,7 @@ jobs:
           test -s output/video.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: Frostbridge-Polished-15s-${{ github.run_number }}
+          name: Frostbridge-Cinematic-15s-${{ github.run_number }}
           path: |
             output/video.mp4
             output/preview.png
@@ -148,3 +150,4 @@ jobs:
             output/QA.json
           retention-days: 7
           if-no-files-found: error
+
