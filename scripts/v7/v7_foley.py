@@ -187,6 +187,9 @@ def mix(events,duration_seconds,wav_path,report_path,bank_path=None,music=None,s
       except Exception as e:
         errors.append({'index':idx,'cue':evt,'error':str(e)})
         if strict:raise ValueError(f'Event {idx}: {e}') from e
+    # Keep the physical actions audible on a phone, without lifting the score.
+    # Conservative fixed gain capped by the SFX-only peak; no loudness-normalize upward.
+    foley_gain=min(amp(4.5),amp(-7)/max(peak(dst),1e-8));dst*=foley_gain
     music_info=None
     if music:
         raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(music),'-vn','-f','f32le','-ar',str(RATE),'-ac','2','-'])
@@ -204,7 +207,7 @@ def mix(events,duration_seconds,wav_path,report_path,bank_path=None,music=None,s
         correction=amp(-3.7-tp);dst*=correction;scale*=correction;save_wave(wav_path,dst);meas=measure(wav_path)
     qa={'bank_clips':len(B.c),'bank_public_cc0_only':True,'duration_seconds':D,'sample_count':n,
         'events_requested':len(events),'events_mixed':len(log),'layers_mixed':sum(len(x['layers']) for x in log),
-        'master_attenuation_db':round(db(scale),3),'peak_dbfs':round(db(peak(dst)),3),'rms_dbfs':round(db(rms(dst)),3),
+        'foley_gain_db':round(db(foley_gain),3),'master_attenuation_db':round(db(scale),3),'peak_dbfs':round(db(peak(dst)),3),'rms_dbfs':round(db(rms(dst)),3),
         'loudness_lufs':meas['input_i'],'true_peak_dbtp':meas['input_tp'],'music':music_info,'unknown_or_invalid_events':errors,'events':log,
         'limitations':'Mechanical anchors and level meters checked; actual visual sync depends on authored contact events. Perceived realism and comfort need listening review. Physical Foley proxies, not game-extracted effects or cloned voices.'}
     Path(report_path).write_text(json.dumps(qa,indent=2,ensure_ascii=False));return qa
