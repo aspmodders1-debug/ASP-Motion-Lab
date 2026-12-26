@@ -49,10 +49,10 @@ class Director:
  def freeze(self,sc,t):
   for e in sc.events:
    if e['verb']!='attack' or e['strength']<.65:continue
-   impact=round((e['at']+.58*e['dur'])*FPS)/FPS;dt=t-impact
-   if 0<=dt<.46:
+   impact_frame=round((e['at']+.58*e['dur'])*FPS);impact=impact_frame/FPS;delta_frame=round(t*FPS)-impact_frame;dt=delta_frame/FPS
+   if 0<=delta_frame<14:
     # Actual pose time stops for exactly four frames; then eases back to real time.
-    if dt<4/FPS:return impact,(impact,dt,e['strength'])
+    if delta_frame<4:return impact,(impact,dt,e['strength'])
     q=(dt-4/FPS)/(.46-4/FPS);return impact+dt*E(q),(impact,dt,e['strength'])
   return t,None
  def jump_scale(self,u,d):
@@ -125,8 +125,8 @@ class Director:
    x=(k*137+ox*2+gt*2.8)%720;y=(k*191-gt*(12+k%3*3))%1280;r=1+k%3
    d.ellipse((x-r,y-r,x+r,y+r),fill=(247,199,127,65))
   result=Image.alpha_composite(result,fore)
-  if impact and dt<1/FPS:result=Image.blend(result,Image.new('RGBA',result.size,(255,247,221,255)),.26)
-  log.append({'frame':round(gt*FPS),'shot':shot['shot_id'],'crop':list(crop),'zoom_requested':round(zoom,4),'actual_zoom':round(480/(crop[2]-crop[0]),4),'fit':ok,'hitstop':bool(impact and dt<4/FPS),'flash':bool(impact and dt<1/FPS),'shake':[round(shake_x,3),round(shake_y,3)]})
+  if impact and round(dt*FPS)==0:result=Image.blend(result,Image.new('RGBA',result.size,(255,247,221,255)),.26)
+  log.append({'frame':round(gt*FPS),'shot':shot['shot_id'],'crop':list(crop),'zoom_requested':round(zoom,4),'actual_zoom':round(480/(crop[2]-crop[0]),4),'fit':ok,'hitstop':bool(impact and 0<=round(dt*FPS)<4),'flash':bool(impact and round(dt*FPS)==0),'shake':[round(shake_x,3),round(shake_y,3)]})
   return result
 
 def audio(spec,plan,scenes,starts,out):
@@ -189,6 +189,8 @@ def main():
  for a,b in zip(cam,cam[1:]):
   run=run+1 if a['crop']==b['crop'] and a['shot']==b['shot'] else 1;maxrun=max(maxrun,run)
  if maxrun>75:fail('Static crop exceeds 2.5 seconds')
+ heavy_count=sum(e['verb']=='attack' and e['strength']>=.65 for s in scenes for e in s.events)
+ if sum(x['flash'] for x in cam)!=heavy_count or sum(x['hitstop'] for x in cam)!=4*heavy_count:fail('Impact frame timing failed')
  qa={'frames':len(cam),'shots':len(shots),'max_static_crop_seconds':round(maxrun/FPS,3),'max_contact_error_px':max([q['error_px'] for q in ct],default=0),'contact_samples':len(ct),'hitstop_frames':sum(x['hitstop'] for x in cam),'flash_frames':sum(x['flash'] for x in cam),'smear_frames':sum(x['type']=='smear' for x in phys),'jump_transform_frames':sum(x['type']=='jump_scale' for x in phys),'camera':cam,'physics':phys,'video_decode':'pass','human_comprehension_and_listening':'requires review'}
  (out/'QA.json').write_text(json.dumps(qa,indent=2));print({k:v for k,v in qa.items() if k not in ('camera','physics')})
 if __name__=='__main__':main()
