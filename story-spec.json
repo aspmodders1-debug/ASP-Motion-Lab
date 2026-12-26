@@ -1,0 +1,605 @@
+{
+  "version": 2,
+  "title": "The Weight of Friendship",
+  "duration_seconds": 30,
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "wordless": true,
+  "style": "Original articulated 2D Yellow Hero and original Teal friend in a continuous physical 3D voxel canyon: snowy bank, darker ravine shelf, sunlit grass exit. No copied shots, artwork, or music.",
+  "beats": [
+    {
+      "range": [
+        0,
+        3
+      ],
+      "name": "hook",
+      "action": "Teal leaps toward a glimmering gem on the far bank. A small ice stepping slab collapses with Teal still on it; Yellow Hero turns back to rescue."
+    },
+    {
+      "range": [
+        3,
+        9
+      ],
+      "name": "clever_first_try",
+      "action": "Hero kneels at the near cliff, throws a rope to Teal, who catches it with their hand. Hero braces and pulls Teal up."
+    },
+    {
+      "range": [
+        9,
+        16.5
+      ],
+      "name": "backfire",
+      "action": "The strained rope snaps. Teal falls onto a darker lower shelf. Yellow dives after them and lands. A 3D stone guardian charges; it hits Yellow, who blocks and counters, knocking the guardian down."
+    },
+    {
+      "range": [
+        16.5,
+        25.5
+      ],
+      "name": "teamwork_climax",
+      "action": "Both push a heavy crate beside the far ledge. Teal jumps onto it and up to the grass bank. Teal reaches down; Yellow catches their hand and they pull each other to safety."
+    },
+    {
+      "range": [
+        25.5,
+        30
+      ],
+      "name": "payoff_tag",
+      "action": "Teal picks up the crystal and hands it to Yellow. They celebrate together. A tiny bouncing 3D slime grabs the crystal, giving them a funny silent double-take."
+    }
+  ],
+  "shots": [
+    {
+      "frames": [
+        1,
+        60
+      ],
+      "mode": "WIDE_ESTABLISH",
+      "center": [
+        -0.15,
+        -0.65
+      ],
+      "ortho": [
+        16.5,
+        12.9
+      ],
+      "look_z": [
+        0.6,
+        0.45
+      ],
+      "azimuth": [
+        -0.22,
+        -0.17
+      ],
+      "height": [
+        2.7,
+        2.5
+      ]
+    },
+    {
+      "frames": [
+        61,
+        90
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -0.15,
+        -0.25
+      ],
+      "ortho": [
+        6.3,
+        5.9
+      ],
+      "look_z": [
+        0.15,
+        -0.7
+      ],
+      "azimuth": [
+        -0.17,
+        -0.08
+      ],
+      "height": [
+        1.7,
+        1.4
+      ]
+    },
+    {
+      "frames": [
+        91,
+        150
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        -1.35,
+        -1.05
+      ],
+      "ortho": [
+        7.8,
+        7.3
+      ],
+      "look_z": [
+        0.15,
+        -0.15
+      ],
+      "azimuth": [
+        -0.1,
+        -0.04
+      ],
+      "height": [
+        1.75,
+        1.4
+      ]
+    },
+    {
+      "frames": [
+        151,
+        210
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -1.25,
+        -1.5
+      ],
+      "ortho": [
+        6.8,
+        6.3
+      ],
+      "look_z": [
+        -0.2,
+        -0.05
+      ],
+      "azimuth": [
+        0.03,
+        0.11
+      ],
+      "height": [
+        1.3,
+        1.5
+      ]
+    },
+    {
+      "frames": [
+        211,
+        270
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        -1.5,
+        -1.2
+      ],
+      "ortho": [
+        6.8,
+        7.6
+      ],
+      "look_z": [
+        0,
+        -0.65
+      ],
+      "azimuth": [
+        0.12,
+        0.1
+      ],
+      "height": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "frames": [
+        271,
+        330
+      ],
+      "mode": "LOW_HERO",
+      "center": [
+        -1.2,
+        -0.9
+      ],
+      "ortho": [
+        8.0,
+        7.0
+      ],
+      "look_z": [
+        -0.7,
+        -1.35
+      ],
+      "azimuth": [
+        0.1,
+        0.02
+      ],
+      "height": [
+        0.9,
+        1.2
+      ]
+    },
+    {
+      "frames": [
+        331,
+        390
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        -0.65,
+        -0.05
+      ],
+      "ortho": [
+        7.8,
+        8.0
+      ],
+      "look_z": [
+        -1.3,
+        -1.25
+      ],
+      "azimuth": [
+        0.02,
+        -0.07
+      ],
+      "height": [
+        1.7,
+        1.4
+      ]
+    },
+    {
+      "frames": [
+        391,
+        450
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        -0.15,
+        0.0
+      ],
+      "ortho": [
+        7.3,
+        7.2
+      ],
+      "look_z": [
+        -1.2,
+        -1.2
+      ],
+      "azimuth": [
+        -0.07,
+        -0.13
+      ],
+      "height": [
+        1.0,
+        1.2
+      ]
+    },
+    {
+      "frames": [
+        451,
+        495
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        0.0,
+        0.35
+      ],
+      "ortho": [
+        7.4,
+        7.2
+      ],
+      "look_z": [
+        -1.25,
+        -1.2
+      ],
+      "azimuth": [
+        -0.13,
+        -0.11
+      ],
+      "height": [
+        1.6,
+        2.0
+      ]
+    },
+    {
+      "frames": [
+        496,
+        555
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        0.25,
+        0.65
+      ],
+      "ortho": [
+        6.9,
+        6.8
+      ],
+      "look_z": [
+        -1.1,
+        -1.1
+      ],
+      "azimuth": [
+        -0.08,
+        0.05
+      ],
+      "height": [
+        1.7,
+        1.6
+      ]
+    },
+    {
+      "frames": [
+        556,
+        615
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        0.7,
+        1.3
+      ],
+      "ortho": [
+        6.7,
+        6.5
+      ],
+      "look_z": [
+        -1.05,
+        -0.8
+      ],
+      "azimuth": [
+        0.05,
+        0.11
+      ],
+      "height": [
+        1.6,
+        1.5
+      ]
+    },
+    {
+      "frames": [
+        616,
+        675
+      ],
+      "mode": "LOW_HERO",
+      "center": [
+        1.5,
+        1.8
+      ],
+      "ortho": [
+        7.0,
+        6.6
+      ],
+      "look_z": [
+        -0.45,
+        0.05
+      ],
+      "azimuth": [
+        0.11,
+        0.18
+      ],
+      "height": [
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "frames": [
+        676,
+        735
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        1.75,
+        2.15
+      ],
+      "ortho": [
+        6.4,
+        6.2
+      ],
+      "look_z": [
+        0.15,
+        0.4
+      ],
+      "azimuth": [
+        0.18,
+        0.12
+      ],
+      "height": [
+        1.2,
+        1.35
+      ]
+    },
+    {
+      "frames": [
+        736,
+        765
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        2.4,
+        2.85
+      ],
+      "ortho": [
+        6.7,
+        6.5
+      ],
+      "look_z": [
+        0.5,
+        0.85
+      ],
+      "azimuth": [
+        0.12,
+        0.08
+      ],
+      "height": [
+        1.5,
+        1.7
+      ]
+    },
+    {
+      "frames": [
+        766,
+        825
+      ],
+      "mode": "CLOSE_IMPACT",
+      "center": [
+        3.1,
+        3.65
+      ],
+      "ortho": [
+        6.5,
+        6.0
+      ],
+      "look_z": [
+        1.0,
+        1.1
+      ],
+      "azimuth": [
+        0.08,
+        0.0
+      ],
+      "height": [
+        1.7,
+        1.6
+      ]
+    },
+    {
+      "frames": [
+        826,
+        900
+      ],
+      "mode": "TRACK_MID",
+      "center": [
+        3.85,
+        4.05
+      ],
+      "ortho": [
+        6.6,
+        7.0
+      ],
+      "look_z": [
+        1.0,
+        1.0
+      ],
+      "azimuth": [
+        0,
+        -0.18
+      ],
+      "height": [
+        1.5,
+        1.8
+      ]
+    }
+  ],
+  "impacts": [
+    {
+      "frame": 57,
+      "attacker": "teal",
+      "target": "ice_slab",
+      "weapon": "land",
+      "point": [
+        0.1,
+        0.05,
+        0.05
+      ],
+      "strength": 0.7,
+      "hitstop": 4,
+      "flash": 1
+    },
+    {
+      "frame": 270,
+      "attacker": "rope",
+      "target": "snap",
+      "weapon": "snap",
+      "point": [
+        -1.05,
+        0,
+        -0.14
+      ],
+      "strength": 0.67,
+      "hitstop": 4,
+      "flash": 1
+    },
+    {
+      "frame": 399,
+      "attacker": "golem",
+      "target": "hero",
+      "weapon": "punch",
+      "point": [
+        -0.72,
+        -0.15,
+        -1.18
+      ],
+      "strength": 0.86,
+      "hitstop": 4,
+      "flash": 1
+    },
+    {
+      "frame": 450,
+      "attacker": "hero",
+      "target": "golem_core",
+      "weapon": "sword",
+      "point": [
+        0.75,
+        0.05,
+        -0.96
+      ],
+      "strength": 0.92,
+      "hitstop": 4,
+      "flash": 1
+    }
+  ],
+  "interaction_windows": [
+    {
+      "frames": [
+        126,
+        269
+      ],
+      "type": "rope endpoints held by both actors"
+    },
+    {
+      "frames": [
+        523,
+        580
+      ],
+      "type": "two actors push shared physical crate"
+    },
+    {
+      "frames": [
+        692,
+        745
+      ],
+      "type": "mutual hand grasp and pull onto bank"
+    },
+    {
+      "frames": [
+        799,
+        822
+      ],
+      "type": "physical gem handoff"
+    }
+  ],
+  "physics": {
+    "anticipation_frames": 4,
+    "smear_frames": 2,
+    "hitstop_frames": 4,
+    "flash_frames": 1,
+    "grounded_gait": "distance-phased planted feet with two-bone IK",
+    "hand_contact": "world-space IK target, recorded positional error",
+    "camera": "continuous world geography, smooth cubic paths, perspective parallax",
+    "environment": "real 3D terrain slab, rope, crate, ledge and crystal"
+  },
+  "audio": {
+    "ambience": "low continuous cave air and outside wind",
+    "music": "quiet original instrumental, not reference audio",
+    "vocal_clips": false,
+    "silence_drops_seconds": [
+      [
+        8.6,
+        9.0
+      ],
+      [
+        12.9,
+        13.3
+      ],
+      [
+        14.6,
+        15.0
+      ]
+    ]
+  }
+}
