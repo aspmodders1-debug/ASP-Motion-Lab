@@ -1,0 +1,100 @@
+name: Make Film (GitHub-only pipeline)
+# The one main pipeline: story JSON in -> 1080x1920 film out, entirely on
+# GitHub Actions. AI is optional and only writes the story JSON (free
+# Gemini/Grok via DIRECTOR_API_KEY secret); without a key the built-in
+# story library is used, so no premium subscription is ever required.
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Built-in story (used when AI is off or unavailable)'
+        type: choice
+        options: [gem-rescue, ball-friends, bridge-builder]
+        default: gem-rescue
+      use_ai:
+        description: 'Let free AI write the story JSON (needs DIRECTOR_API_KEY secret)'
+        type: boolean
+        default: false
+      idea:
+        description: 'Story idea for the AI planner'
+        type: string
+        default: ''
+      plan_json:
+        description: 'Or paste a full story plan JSON (overrides story/AI)'
+        type: string
+        default: ''
+      quality:
+        description: 'high = 1080x1920, demo = 540x960'
+        type: choice
+        options: [high, demo]
+        default: high
+permissions:
+  contents: read
+env:
+  BLENDER_VERSION: 4.3.2
+  BLENDER_SHA256: 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      frames: ${{ steps.make.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (validator, action library, no-teleport, planted feet)
+        run: python3 scripts/film/test_film.py
+      - name: Choose and validate the story plan
+        id: make
+        env:
+          DIRECTOR_API_KEY: ${{ secrets.DIRECTOR_API_KEY }}
+          DIRECTOR_API_BASE: ${{ secrets.DIRECTOR_API_BASE }}
+          DIRECTOR_MODEL: ${{ secrets.DIRECTOR_MODEL }}
+          STORY: ${{ inputs.story }}
+          IDEA: ${{ inputs.idea }}
+          USE_AI: ${{ inputs.use_ai }}
+          PLAN_JSON: ${{ inputs.plan_json }}
+        run: |
+          ARGS="--story $STORY --out plan.json"
+          if [ "$USE_AI" = "true" ]; then ARGS="$ARGS --use-ai --idea \"$IDEA\""; fi
+          if [ -n "$PLAN_JSON" ]; then
+            python3 scripts/film/make_film.py --plan-json "$PLAN_JSON" --out plan.json | tee plan-info.json
+          else
+            eval python3 scripts/film/make_film.py $ARGS | tee plan-info.json
+          fi
+          echo "frames=$(python3 -c "import json;print(json.load(open('plan-info.json'))['frames'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+      - name: Install official CPU Blender
+        if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.cache/asp-blender-4.3.2"
+          curl -fL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz \
+            || curl -fL --retry 3 -o /tmp/blender.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/asp-blender-4.3.2"
+      - name: Render smoke frame
+        run: |
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 \
+            --python scripts/film/render_film.py -- --plan plan.json --output smoke \
+            --engine CYCLES --samples 4 --denoise --width 360 --height 640 \
+            --frames-only --start 30 --end 30
+          test -s smoke/frames/frame_0030.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-plan
+          path: |
+            plan.json
+            plan-info.json
+            smoke/frames/frame_0030.png
+          retention-days: 7
+          if-no-files-found: error
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
