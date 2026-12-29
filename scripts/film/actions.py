@@ -142,9 +142,17 @@ def planted_feet(x, z, face, stride=0.70):
         ph = ((dist / stride) + j * .5) % 1
         start = dist - ph * stride
         q = ease(clamp((ph - .56) / .44))
+        # foot target = sole centre; stance sole sits ON the ground (z+.01),
+        # swing foot lifts in an arc. No formula float above the surface.
         out[k] = (face * (start + stride * .25 + q * stride),
-                  z + .06 + .18 * math.sin(math.pi * q))
+                  z + .01 + .22 * math.sin(math.pi * q))
     return out
+
+
+def stance_feet(x, z, face, spread=.17):
+    """Both soles locked on the ground at world x (landing/anticipation)."""
+    return {"near": (x + face * spread, z + .01),
+            "far": (x - face * spread, z + .01)}
 
 
 class ActorState:
@@ -185,6 +193,7 @@ def _idle(s, p, u, t):
     st.joints = blend_pose(POSES["ready"], POSES["ready"], 0)
     st.joints["shoulder"] = (st.joints["shoulder"][0], st.joints["shoulder"][1] + breathe)
     st.joints["head"] = (st.joints["head"][0], st.joints["head"][1] + breathe * 1.4)
+    st.foot_targets = stance_feet(st.x, st.z, st.face)
     return st
 
 
@@ -232,6 +241,7 @@ def _jump(s, p, u, t):
         q = ease(u / .16)
         st.joints = blend_pose(POSES["ready"], POSES["crouch"], q)
         st.squash_x, st.squash_z = 1 + .14 * q, 1 - .16 * q
+        st.foot_targets = stance_feet(s.x, s.z, st.face)  # feet planted to push off
         return st
     if u > .86:  # landing squash + follow-through
         q = ease((u - .86) / .14)
@@ -239,6 +249,11 @@ def _jump(s, p, u, t):
         st.joints = blend_pose(POSES["crouch"], POSES["ready"], q)
         w = math.sin(q * math.pi)
         st.squash_x, st.squash_z = 1 + .16 * w, 1 - .15 * w
+        # feet lock first, body settles after: lead foot lands, then trailing
+        feet = stance_feet(to_x, to_z, st.face)
+        if q < .45:
+            feet["far"] = (feet["far"][0], feet["far"][1] + .16 * (1 - q / .45))
+        st.foot_targets = feet
         return st
     q = (u - .16) / .70
     st.x = lerp(s.x, to_x, q)
@@ -362,6 +377,7 @@ def _fall(s, p, u, t):
         st.joints = blend_pose(POSES["slide"], POSES["crouch"], q)
         w = math.sin(clamp((u - .7) / .3) * math.pi)
         st.squash_x, st.squash_z = 1 + .18 * w, 1 - .17 * w
+        st.foot_targets = stance_feet(to_x, to_z, st.face, .24)
     return st
 
 

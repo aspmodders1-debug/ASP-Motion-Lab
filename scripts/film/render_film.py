@@ -39,7 +39,7 @@ p.add_argument("--start", type=int, default=1)
 p.add_argument("--end", type=int, default=0)
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
-from scripts.film.plan import compile_timeline, validate  # noqa: E402
+from scripts.film.plan import compile_timeline, ground_height, validate  # noqa: E402
 
 PLAN = validate(json.loads(args.plan.read_text()))
 COMPILED = compile_timeline(PLAN)
@@ -206,7 +206,7 @@ def aim(ob, target):
 
 
 # --- voxel world: ground, cliff faces, layered mountains, trees -----------
-for xx in range(-10, 11):
+for xx in range(-10, 11) if not PLAN.get("platforms") else []:
     for yy in range(-2, 4):
         cube("Ground", (xx, yy, -.12), (.995, .995, .24), R.choice(GROUND))
         cube("Earth", (xx, yy, -.74), (.995, .995, 1.0), R.choice(soil))
@@ -231,6 +231,26 @@ for xx, yy, h in [(-7, 2, 2.2), (-4.5, 3, 2.5), (4.5, 3, 2.6), (7.5, 2, 2.4), (-
         cube("Canopy", (xx, yy, h * t), (w, w, .54), pine)
         if THEME == "snow":
             cube("Snow cap", (xx, yy, h * t + .29), (w * .97, w * .97, .07), GROUND[0])
+
+lava_mat = mat("Lava", (1, .32, .02), emit=2.6)
+lava_dark = mat("Lava crust", (.45, .08, .01), emit=1.2)
+for pf in PLAN.get("platforms", []):
+    if pf["type"] == "lava":
+        cube("Lava", (pf["x"], 0, pf["z"] - .1), (pf["w"], 5.5, .2), lava_mat)
+        for _ in range(14):
+            cube("Lava crust", (pf["x"] + R.uniform(-pf["w"] / 2, pf["w"] / 2),
+                                R.uniform(-2, 2.5), pf["z"] + .01),
+                 (R.uniform(.3, .9), R.uniform(.3, .8), .05), lava_dark)
+    else:
+        m = plank if pf["type"] == "wood" else rock[1]
+        cube("Platform", (pf["x"], 0, pf["z"] - pf["h"] / 2),
+             (pf["w"], 4.6, pf["h"]), m)
+        cube("Platform top", (pf["x"], 0, pf["z"] - .035),
+             (pf["w"] + .06, 4.7, .07),
+             mat("Stone top", (.52, .58, .64), emit=.45))
+        # support pillar down into the chasm so platforms read as stone
+        cube("Pillar", (pf["x"], .6, pf["z"] - pf["h"] - 1.6),
+             (pf["w"] * .55, 2.2, 3.2), rock[0])
 
 key = light("Sun", "SUN", (-4, -6, 8), 2.4, (1, .83, .62), .12)
 key.rotation_euler = (.37, -.62, -.38)
@@ -323,7 +343,10 @@ class FlatRig:
                            ("scarf", 6, scarf), ("scarf_tail_o", 6, outline),
                            ("scarf_tail", 6, scarflight), ("sword_o", 6, outline),
                            ("sword", 6, swordcyan), ("blade_facet", 4, swordlight),
-                           ("grip", 4, gripmat), ("cross", 4, iron)]:
+                           ("grip", 4, gripmat), ("cross", 4, iron),
+                           ("near_foot_o", 6, outline), ("near_foot", 6, shade),
+                           ("near_sole", 4, outline), ("far_foot_o", 6, outline),
+                           ("far_foot", 6, shade), ("far_sole", 4, outline)]:
             self.shape[name] = poly_obj(who + name, n, m)
         self.y = -.45
         self.last_hand = (0, 0)
@@ -359,7 +382,8 @@ class FlatRig:
 
         if st.foot_targets:
             for side_name, target in st.foot_targets.items():
-                J[side_name + "_knee"], J[side_name + "_foot"] = ik2(hip, target, .405, face)
+                J[side_name + "_knee"], J[side_name + "_foot"] = ik2(
+                    hip, (target[0], target[1] + .07), .405, face)
         hand, el = J["near_hand"], J["near_elbow"]
         if st.hand_target is not None:
             el, hand = ik2(sh, st.hand_target, .39, face)
@@ -372,6 +396,22 @@ class FlatRig:
             self.segment(side_name + "_thigh", hip, J[side_name + "_knee"], .19, layer)
             self.segment(side_name + "_shin", J[side_name + "_knee"],
                          J[side_name + "_foot"], .17, layer + .002)
+        # visible foot pads with dark soles, toe in facing direction.
+        # Ankle sits .07 above the sole; foot_targets are sole centres.
+        for side_name, layer in (("far", .020), ("near", .045)):
+            ax, az = J[side_name + "_foot"]
+            sole_z = az - .07
+            toe, heel = ax + face * .17, ax - face * .09
+            pad = [(heel, sole_z), (toe, sole_z), (toe + face * .03, sole_z + .045),
+                   (ax + face * .10, sole_z + .11), (ax - face * .05, sole_z + .11),
+                   (heel, sole_z + .06)]
+            self.shape_set(side_name + "_foot_o",
+                           [(ax + (a - ax) * 1.12, sole_z + (b - sole_z) * 1.25)
+                            for a, b in pad], layer)
+            self.shape_set(side_name + "_foot", pad, layer + .004)
+            self.shape_set(side_name + "_sole",
+                           rectpts((toe + heel) / 2, sole_z + .016,
+                                   abs(toe - heel) + .04, .032), layer + .008)
         self.segment("torso", hip, sh, .265, .062)
         self.segment("near_upper_arm", sh, el, .165, .08)
         self.segment("near_forearm", el, hand, .155, .082)
@@ -480,7 +520,7 @@ def draw_frame(f):
                 v.co = (st.x + ct * dx - stn * dy, st.y + stn * dx + ct * dy, vz)
             o.data.update()
         sh = shadows[who]
-        sh.location = (st.x, st.y, .012)
+        sh.location = (st.x, st.y, ground_height(PLAN, st.x, hint=st.z) + .012)
         sh.scale = (.40 + min(.15, abs(st.z) * .04), .16, .006)
         if st.hand_target is not None:
             qa_contacts.append({"frame": f, "actor": who,
@@ -556,6 +596,7 @@ def audio_and_assemble():
           "audio_cues": len(sheet["sound_cues"]), "no_voice": True,
           "audio_measure": measure(OUT / "mix.wav"),
           "hand_contacts_checked": len(qa_contacts),
+          "foot_qa": COMPILED.get("foot_qa"),
           "human_review": "Frame/decode checks only; watch the contact sheet."}
     (OUT / "QA.json").write_text(json.dumps(qa, indent=2))
     print("ASP_FILM_DONE", OUT / "video.mp4", flush=True)
