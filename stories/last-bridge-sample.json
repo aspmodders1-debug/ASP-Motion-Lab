@@ -1,0 +1,138 @@
+{
+  "title": "The Last Bridge - Sample",
+  "duration_seconds": 8,
+  "theme": "cave",
+  "actors": {
+    "yellow": {
+      "x": -3.6,
+      "face": 1
+    },
+    "teal": {
+      "x": 2.6,
+      "face": -1
+    }
+  },
+  "platforms": [
+    {
+      "x": -3.5,
+      "z": 0,
+      "w": 5.0,
+      "h": 0.6,
+      "type": "stone"
+    },
+    {
+      "x": 2.4,
+      "z": 0,
+      "w": 4.0,
+      "h": 0.6,
+      "type": "stone"
+    },
+    {
+      "x": -0.3,
+      "z": -1.9,
+      "w": 1.6,
+      "type": "lava"
+    }
+  ],
+  "props": [
+    {
+      "id": "block",
+      "type": "crate",
+      "x": -2.4,
+      "z": 0
+    }
+  ],
+  "actions": [
+    {
+      "actor": "teal",
+      "verb": "react",
+      "start": 0,
+      "duration": 1.2,
+      "emotion": "fear",
+      "params": {
+        "face": -1
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "push",
+      "start": 0,
+      "duration": 3.0,
+      "emotion": "determined",
+      "params": {
+        "prop": "block",
+        "to_x": -1.55
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "run",
+      "start": 1.4,
+      "duration": 1.4,
+      "emotion": "fear",
+      "params": {
+        "to_x": 1.0
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "jump",
+      "start": 3.1,
+      "duration": 1.2,
+      "emotion": "fear",
+      "params": {
+        "to_x": -0.38,
+        "to_z": 1.1,
+        "height": 0.9
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "jump",
+      "start": 4.5,
+      "duration": 1.2,
+      "emotion": "joy",
+      "params": {
+        "to_x": -1.9,
+        "to_z": 0,
+        "height": 0.8
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "celebrate",
+      "start": 5.9,
+      "duration": 1.8,
+      "emotion": "joy",
+      "params": {}
+    },
+    {
+      "actor": "yellow",
+      "verb": "celebrate",
+      "start": 6.0,
+      "duration": 1.8,
+      "emotion": "joy",
+      "params": {}
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 3.0,
+      "mode": "TRACK",
+      "focus": "yellow"
+    },
+    {
+      "start": 3.0,
+      "end": 5.8,
+      "mode": "CLOSE",
+      "focus": "teal"
+    },
+    {
+      "start": 5.8,
+      "end": 8,
+      "mode": "TRACK",
+      "focus": "mid"
+    }
+  ]
+}

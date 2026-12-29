@@ -88,6 +88,13 @@ def validate(plan):
                     f"action {i} ({verb}): {dist:.1f} units in {adur}s is too fast "
                     f"(max {MAX_SPEED[verb]} u/s) — give it more time")
             pos[actor] = (tx, tz)
+    platforms = []
+    for pf in plan.get("platforms", []):
+        if pf.get("type", "stone") not in ("stone", "lava", "wood"):
+            raise PlanError("platform type must be stone, lava or wood")
+        platforms.append({"x": float(pf["x"]), "z": float(pf.get("z", 0)),
+                          "w": float(pf.get("w", 2)), "h": float(pf.get("h", .5)),
+                          "type": pf.get("type", "stone")})
     shots = plan.get("shots") or []
     for shot in shots:
         if shot.get("mode") not in ("WIDE", "TRACK", "CLOSE", "LOW"):
@@ -105,13 +112,27 @@ def validate(plan):
                    "x": float(p.get("x", 0)), "z": float(p.get("z", 0)),
                    "y": float(p.get("y", 0))} for p in plan.get("props", [])],
         "actions": sorted(actions, key=lambda a: float(a.get("start", 0))),
-        "shots": shots,
+        "shots": shots, "platforms": platforms,
     }
 
 
 # --------------------------------------------------------------------------
 # Compiler: plan -> per-frame states + audio cues + camera track
 # --------------------------------------------------------------------------
+
+def ground_height(plan, x, hint=0.0):
+    """Highest walkable platform top at world x at/below hint+.15.
+
+    No platforms in the plan = the classic flat ground at z=0.
+    Lava is never walkable.
+    """
+    tops = [pf["z"] for pf in plan.get("platforms", [])
+            if pf["type"] != "lava" and abs(x - pf["x"]) <= pf["w"] / 2
+            and pf["z"] <= hint + .15]
+    if tops:
+        return max(tops)
+    return 0.0 if not plan.get("platforms") else hint
+
 
 def compile_timeline(plan):
     plan = validate(plan)
@@ -218,6 +239,7 @@ def compile_timeline(plan):
         return p
 
     timeline = []
+    foot_qa = {"max_penetration": 0.0, "max_stance_error": 0.0, "stance_contacts": 0}
     for f in range(1, frames + 1):
         t = (f - 1) / FPS
         states, active = {}, {}
@@ -241,12 +263,27 @@ def compile_timeline(plan):
                     st.far_target = (pr["x"] - st.face * w / 2, pr["z"] + .78)
                 elif u >= .55:
                     st.hand_target = (pr["x"], pr["z"])
+        for actor in ACTORS:
+            st = states[actor]
+            if st.foot_targets:
+                snapped = {}
+                for side, (fx, fz) in st.foot_targets.items():
+                    g = ground_height(plan, fx, hint=fz)
+                    # stance sole (near ground) locks exactly onto the surface
+                    snapped[side] = (fx, g + .01 if fz - g < .05 else fz)
+                    err = snapped[side][1] - .01 - g
+                    if err < -.001:
+                        foot_qa["max_penetration"] = max(foot_qa["max_penetration"], -err)
+                    if abs(err) < .05:
+                        foot_qa["max_stance_error"] = max(foot_qa["max_stance_error"], abs(err))
+                        foot_qa["stance_contacts"] += 1
+                st.foot_targets = snapped
         timeline.append({"frame": f, "time": round(t, 4), "actors": states,
                          "props": props})
     cues = [c for c in cues if 0 <= c["time"] < dur]
     cues.sort(key=lambda c: c["time"])
     return {"plan": plan, "frames": frames, "timeline": timeline, "cues": cues,
-            "camera": camera_track(plan, timeline)}
+            "foot_qa": foot_qa, "camera": camera_track(plan, timeline)}
 
 
 def camera_track(plan, timeline):
@@ -256,6 +293,13 @@ def camera_track(plan, timeline):
     actors with a slow azimuth drift, tightening for the final payoff.
     """
     dur = plan["duration_seconds"]
+    platforms = []
+    for pf in plan.get("platforms", []):
+        if pf.get("type", "stone") not in ("stone", "lava", "wood"):
+            raise PlanError("platform type must be stone, lava or wood")
+        platforms.append({"x": float(pf["x"]), "z": float(pf.get("z", 0)),
+                          "w": float(pf.get("w", 2)), "h": float(pf.get("h", .5)),
+                          "type": pf.get("type", "stone")})
     shots = plan.get("shots") or []
     if not shots:
         bounds = [0.0]
@@ -267,16 +311,22 @@ def camera_track(plan, timeline):
         shots = [{"start": bounds[i], "end": bounds[i + 1],
                   "mode": modes[i % len(modes)]} for i in range(len(bounds) - 1)]
         shots[-1]["mode"] = "CLOSE"
-    ortho_for = {"WIDE": 9.2, "TRACK": 7.2, "CLOSE": 5.4, "LOW": 6.4}
+    ortho_for = {"WIDE": 5.6, "TRACK": 3.9, "CLOSE": 3.1, "LOW": 3.6}
     track = []
     for entry in timeline:
         t = entry["time"]
         shot = next((s for s in shots if s["start"] <= t < s["end"]), shots[-1])
         ys, ts = entry["actors"]["yellow"], entry["actors"]["teal"]
-        cx = (ys.x + ts.x) / 2
-        cz = (ys.z + ts.z) / 2 + 1.05
+        focus = shot.get("focus", "mid")
+        if focus == "yellow":
+            cx, cz = ys.x, ys.z + 1.05
+        elif focus == "teal":
+            cx, cz = ts.x, ts.z + 1.05
+        else:
+            cx = (ys.x + ts.x) / 2
+            cz = (ys.z + ts.z) / 2 + 1.05
         span = abs(ys.x - ts.x)
-        ortho = max(ortho_for[shot["mode"]], span + 4.2)
+        ortho = ortho_for[shot["mode"]] if focus != "mid" else max(ortho_for[shot["mode"]], min(span + 2.0, 6.4))
         track.append({"frame": entry["frame"], "mode": shot["mode"],
                       "center_x": round(cx, 4), "look_z": round(cz, 4),
                       "ortho": round(ortho, 4),
@@ -385,6 +435,15 @@ LIBRARY = {
         ],
     },
 }
+
+
+# The Last Bridge lives as JSON so it can be edited without touching code.
+try:
+    LIBRARY["last-bridge"] = json.loads(
+        (Path(__file__).resolve().parents[2] / "stories" / "last-bridge.json")
+        .read_text())
+except Exception:
+    pass
 
 
 def library_plan(name):
