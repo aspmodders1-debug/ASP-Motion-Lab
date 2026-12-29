@@ -98,3 +98,98 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-plan
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+          fail-on-cache-miss: true
+      - name: Render frame chunk
+        env:
+          CHUNK: ${{ matrix.chunk }}
+          TOTAL: ${{ needs.plan.outputs.frames }}
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          PER=$(( (TOTAL + 19) / 20 )); START=$((CHUNK * PER + 1)); END=$((START + PER - 1))
+          if [ "$END" -gt "$TOTAL" ]; then END=$TOTAL; fi
+          if [ "$START" -gt "$TOTAL" ]; then mkdir -p chunk/frames; echo '{"frames_rendered":0}' > chunk/Motion-QA.json; exit 0; fi
+          W=540; H=960; if [ "$QUALITY" = high ]; then W=1080; H=1920; fi
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 \
+            --python scripts/film/render_film.py -- --plan plan.json --output chunk \
+            --engine CYCLES --samples 8 --denoise --width "$W" --height "$H" \
+            --frames-only --start "$START" --end "$END"
+          test "$(find chunk/frames -name 'frame_*.png' | wc -l)" -eq $((END - START + 1))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-chunk-${{ matrix.chunk }}
+          path: |
+            chunk/frames/*.png
+            chunk/Motion-QA.json
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: warn
+  assemble:
+    needs: [plan, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: film-chunk-*
+          path: chunks
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/asp-blender-4.3.2
+          key: asp-blender-linux-x64-${{ env.BLENDER_SHA256 }}
+          fail-on-cache-miss: true
+      - name: Collect and validate every frame
+        env:
+          TOTAL: ${{ needs.plan.outputs.frames }}
+        run: |
+          mkdir -p output/frames
+          python3 - <<'PY'
+          import os, pathlib, shutil
+          total = int(os.environ["TOTAL"])
+          dest = pathlib.Path("output/frames")
+          for f in pathlib.Path("chunks").glob("*/frames/frame_*.png"):
+              out = dest / f.name
+              assert not out.exists(), f"duplicate {f.name}"
+              shutil.copy2(f, out)
+          missing = [i for i in range(1, total + 1)
+                     if not (dest / f"frame_{i:04d}.png").exists()]
+          assert not missing, f"missing frames {missing[:10]}"
+          print(f"all {total} frames present")
+          PY
+      - name: Foley, score, MP4 and contact sheet
+        env:
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+          python3 -c "import numpy" || pip install numpy
+          W=540; H=960; if [ "$QUALITY" = high ]; then W=1080; H=1920; fi
+          "$HOME/.cache/asp-blender-4.3.2/blender" --background --factory-startup --python-exit-code 1 \
+            --python scripts/film/render_film.py -- --plan plan.json --output output \
+            --engine CYCLES --assemble-only --width "$W" --height "$H"
+          test -s output/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ github.run_number }}
+          path: |
+            output/video.mp4
+            output/contact-sheet.jpg
+            output/plan.json
+            output/Audio-Sheet.json
+            output/Foley-QA.json
+            output/QA.json
+          retention-days: 14
+          if-no-files-found: error
