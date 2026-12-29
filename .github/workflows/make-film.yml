@@ -9,7 +9,7 @@ on:
       story:
         description: 'Built-in story (used when AI is off or unavailable)'
         type: choice
-        options: [gem-rescue, ball-friends, bridge-builder]
+        options: [gem-rescue, ball-friends, bridge-builder, last-bridge]
         default: gem-rescue
       use_ai:
         description: 'Let free AI write the story JSON (needs DIRECTOR_API_KEY secret)'
