@@ -1,0 +1,246 @@
+{
+  "title": "Gem Rescue",
+  "duration_seconds": 30,
+  "theme": "snow",
+  "actors": {
+    "yellow": {
+      "x": -4.2,
+      "face": 1
+    },
+    "teal": {
+      "x": -2.6,
+      "face": 1
+    }
+  },
+  "props": [
+    {
+      "id": "gem",
+      "type": "gem",
+      "x": 3.6,
+      "z": 0
+    },
+    {
+      "id": "crate",
+      "type": "crate",
+      "x": 0.6,
+      "z": 0
+    }
+  ],
+  "actions": [
+    {
+      "actor": "teal",
+      "verb": "run",
+      "start": 0,
+      "duration": 2.2,
+      "emotion": "joy",
+      "params": {
+        "to_x": 0.2
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "jump",
+      "start": 2.2,
+      "duration": 1.1,
+      "emotion": "joy",
+      "params": {
+        "to_x": 1.8,
+        "height": 1.0
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "fall",
+      "start": 3.3,
+      "duration": 1.0,
+      "emotion": "fear",
+      "params": {
+        "to_x": 2.2,
+        "to_z": 0
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "react",
+      "start": 2.6,
+      "duration": 1.0,
+      "emotion": "surprise",
+      "params": {}
+    },
+    {
+      "actor": "yellow",
+      "verb": "run",
+      "start": 3.6,
+      "duration": 2.0,
+      "emotion": "determined",
+      "params": {
+        "to_x": -0.6
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "jump",
+      "start": 5.6,
+      "duration": 1.2,
+      "emotion": "determined",
+      "params": {
+        "to_x": 1.2,
+        "height": 1.2
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "react",
+      "start": 4.6,
+      "duration": 1.2,
+      "emotion": "fear",
+      "params": {}
+    },
+    {
+      "actor": "yellow",
+      "verb": "push",
+      "start": 7.2,
+      "duration": 3.4,
+      "emotion": "determined",
+      "params": {
+        "prop": "crate",
+        "to_x": 2.6
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "walk",
+      "start": 7.2,
+      "duration": 3.4,
+      "emotion": "joy",
+      "params": {
+        "to_x": 3.4
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "climb",
+      "start": 11.0,
+      "duration": 1.8,
+      "emotion": "joy",
+      "params": {
+        "to_x": 3.9,
+        "to_z": 0
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "climb",
+      "start": 13.2,
+      "duration": 1.8,
+      "emotion": "determined",
+      "params": {
+        "to_x": 4.3,
+        "to_z": 0
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "run",
+      "start": 15.4,
+      "duration": 1.6,
+      "emotion": "joy",
+      "params": {
+        "to_x": 3.1
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "pickup",
+      "start": 17.2,
+      "duration": 1.4,
+      "emotion": "joy",
+      "params": {
+        "prop": "gem",
+        "face": 1
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "walk",
+      "start": 18.8,
+      "duration": 1.6,
+      "emotion": "joy",
+      "params": {
+        "to_x": 3.8
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "give",
+      "start": 20.6,
+      "duration": 1.6,
+      "emotion": "joy",
+      "params": {
+        "prop": "gem",
+        "face": 1
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "catch",
+      "start": 20.6,
+      "duration": 1.6,
+      "emotion": "joy",
+      "params": {
+        "prop": "gem",
+        "face": -1
+      }
+    },
+    {
+      "actor": "yellow",
+      "verb": "celebrate",
+      "start": 22.6,
+      "duration": 2.4,
+      "emotion": "joy",
+      "params": {}
+    },
+    {
+      "actor": "teal",
+      "verb": "celebrate",
+      "start": 22.6,
+      "duration": 2.4,
+      "emotion": "joy",
+      "params": {}
+    },
+    {
+      "actor": "yellow",
+      "verb": "look",
+      "start": 25.4,
+      "duration": 2.0,
+      "emotion": "surprise",
+      "params": {
+        "face": 1
+      }
+    },
+    {
+      "actor": "teal",
+      "verb": "react",
+      "start": 25.8,
+      "duration": 1.6,
+      "emotion": "surprise",
+      "params": {}
+    },
+    {
+      "actor": "yellow",
+      "verb": "idle",
+      "start": 27.6,
+      "duration": 2.2,
+      "emotion": "joy",
+      "params": {}
+    },
+    {
+      "actor": "teal",
+      "verb": "idle",
+      "start": 27.6,
+      "duration": 2.2,
+      "emotion": "joy",
+      "params": {}
+    }
+  ]
+}
